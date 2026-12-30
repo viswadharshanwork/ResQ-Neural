@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { useEffect, useState, useRef } from "react";
 import "./style.css";
 import "./console.css";
+import "./refine.css";
 import { Shell } from "./shell";
 import { Graph } from "./graph";
 import type { Land } from "./cartography";
@@ -162,11 +163,13 @@ function App() {
   const [prefs, setPrefs] = useState(readPrefs),
     [focus, locate] = useState<Target | null>(null),
     [highlight, mark] = useState(-1);
+  const [wide, expand] = useState(false);
   const [modal, open] = useState<string | null>(null),
     [busy, loading] = useState(false),
     [error, show] = useState("");
   function go(i: number) {
     setPage(i);
+    expand(false);
     mark(-1);
     document.querySelector("main")?.scrollTo(0, 0);
   }
@@ -232,7 +235,11 @@ function App() {
     );
   const reset = (config: Config) => {
     if (
-      (v.time ||
+      (v.replay ||
+        v.time ||
+        v.calls.some((a) => finished(a)) ||
+        JSON.stringify(v.config) !== JSON.stringify(v.initial) ||
+        v.units.some((u, i) => u.offline !== v.initial.offline[i]) ||
         v.calls.some((a) => a.car) ||
         v.calls.length > v.initial.reports.length) &&
       !confirm("Restart the scenario and discard this run?")
@@ -243,6 +250,8 @@ function App() {
     locate(null);
     send({ type: "reset", config });
   };
+  const resize = (value: number) =>
+    update({ panel: Math.round(Math.min(760, Math.max(340, value))) });
   const active = v.calls.filter((a) => !finished(a)).length;
   const canPlay =
     v.replay ||
@@ -304,7 +313,14 @@ function App() {
       }
       time={clock(v.time)}
     >
-      <main>
+      <main
+        className={wide ? "wide" : ""}
+        style={
+          page === 0 && prefs.panel
+            ? ({ "--panel-width": prefs.panel + "px" } as React.CSSProperties)
+            : undefined
+        }
+      >
         <CityMap
           {...{ g, land, v, c, index, prefs, update, focus, select }}
           selectedEdge={edge}
@@ -326,13 +342,42 @@ function App() {
             mark(i);
           }}
         />
+        {page === 0 && (
+          <button
+            className="splitter"
+            title="Resize mission panel"
+            aria-label="Resize mission panel"
+            onDoubleClick={() => update({ panel: 0 })}
+            onPointerDown={(e) =>
+              e.currentTarget.setPointerCapture(e.pointerId)
+            }
+            onPointerMove={(e) => {
+              if (e.currentTarget.hasPointerCapture(e.pointerId))
+                resize(innerWidth - e.clientX);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft" || e.key === "ArrowRight")
+                resize(
+                  e.currentTarget.nextElementSibling!.clientWidth +
+                    (e.key === "ArrowLeft" ? 24 : -24),
+                );
+              if (e.key === "Home") update({ panel: 0 });
+            }}
+            onClick={(e) => {
+              if (e.detail === 0) update({ panel: 0 });
+            }}
+          />
+        )}
         {page === 0 ? (
           <Mission
+            key={c.id}
             {...{ v, g, c, index, send, create, go, select }}
             setIndex={(i) => chooseUnit(c.rank[i].unit)}
           />
         ) : (
           <Pages
+            wide={wide}
+            expand={expand}
             key={page}
             {...{
               page,
@@ -350,7 +395,10 @@ function App() {
               setEdge,
               highlight,
             }}
-            locate={(node) => locate({ node })}
+            locate={(node) => {
+              locate({ node });
+              document.querySelector("main")?.scrollTo(0, 0);
+            }}
           />
         )}
       </main>
@@ -371,6 +419,7 @@ function App() {
           <RotateCcw />
         </button>
         <button
+          aria-label={v.replay ? "Return live" : "Replay"}
           disabled={!v.end}
           title={v.replay ? "Return to live state" : "Replay"}
           onClick={() => {

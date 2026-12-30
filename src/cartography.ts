@@ -124,11 +124,12 @@ export function drawBase(
   if (traffic)
     for (const e of g.edges) {
       const v = congestion(e, conditions);
-      if (v < 0.43 || !visible(...g.points[e.a])) continue;
+      if (v < 0.35 || !visible(...g.points[e.a])) continue;
       ctx.beginPath();
       trace(ctx, g, e.path);
-      ctx.strokeStyle = v > 0.65 ? "#ee7058aa" : "#efa84988";
-      ctx.lineWidth = 2.2 / z;
+      ctx.strokeStyle =
+        v > 0.65 ? "#ff664fd0" : v > 0.45 ? "#ffac45b0" : "#d5b55965";
+      ctx.lineWidth = (v > 0.65 ? 3.4 : v > 0.45 ? 2.6 : 1.7) / z;
       ctx.stroke();
     }
   ctx.restore();

@@ -9,6 +9,7 @@ export function vehicle(plan: Plan, node: number) {
     distance: 0,
     elapsed: 0,
     priority: [] as number[],
+    traveled: [] as number[],
     done: !plan.ids.length,
     blocked: false,
   };
@@ -41,6 +42,7 @@ export function advance(
     v.wait++;
     return;
   }
+  v.traveled.push(e.id);
   v.node = e.b;
   v.index++;
   v.spent = 0;

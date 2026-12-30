@@ -1,3 +1,5 @@
+import { Lifecycle, Measurements } from "./Lifecycle";
+import { useState } from "react";
 import {
   CarFront,
   HeartPulse,
@@ -60,9 +62,12 @@ export function Compare({
           <div className={saved >= 0 ? "saving" : "saving amber"}>
             {saved === 0
               ? "Equal time"
-              : Math.abs(pct) + "% " + (saved > 0 ? "faster" : "slower")}
+              : Math.abs(pct) +
+                "% " +
+                (saved > 0 ? "shorter" : "longer") +
+                " response time"}
             <small>
-              {duration(Math.abs(saved))} {saved >= 0 ? "saved" : "extra"}
+              {Math.abs(saved)} s {saved >= 0 ? "saved" : "extra"}
             </small>
           </div>
         </div>
@@ -103,6 +108,7 @@ export function Mission({
   select,
   go,
 }: Props) {
+  const [folded, fold] = useState(false);
   const review = c.status === "Review",
     done = finished(c);
   const choice = c.rank[index] ?? c.rank[0];
@@ -123,11 +129,20 @@ export function Mission({
   };
   const current = c.transfer ?? c.car;
   const destination = c.hospital >= 0 ? facilities[c.hospital][0] : c.location;
-  const signals = Object.values(v.lights).filter((l) => l.owner === c.id);
+  const signal = Object.values(v.lights).find((l) => l.owner === c.id);
+  const queued = Object.values(v.lights).some((l) => l.queued?.includes(c.id));
   return (
-    <aside className="mission" key={c.id}>
+    <aside className={"mission" + (folded ? " folded" : "")} key={c.id}>
       <h2>
-        Mission control
+        <span>Mission control</span>
+        <button
+          className="fold"
+          aria-label={folded ? "Open panel" : "Collapse panel"}
+          aria-expanded={!folded}
+          onClick={() => fold(!folded)}
+        >
+          <ChevronDown />
+        </button>
         <button onClick={create} disabled={v.replay}>
           <Plus />
           New incident
@@ -187,52 +202,57 @@ export function Mission({
       </section>
       {review ? (
         <section className="ranking">
-          <div className="row between">
-            <h4>Unit recommendation</h4>
-            <span className="minor">Road ETA</span>
-          </div>
-          {c.rank.slice(0, 3).map(({ unit: i, route }, j) => (
-            <button
-              key={i}
-              onClick={() => setIndex(j)}
-              aria-pressed={j === index}
-            >
-              <Ambulance />
-              <code>{v.units[i].id}</code>
-              {!j && <small className="best">Fastest</small>}
-              <small>{km(route.distance)}</small>
-              <code>{duration(route.eta)}</code>
-            </button>
-          ))}
-          <details>
+          <details open className="recommendation">
             <summary>
-              {choice
-                ? index === 0
-                  ? "Fastest eligible unit by road time"
-                  : "Operator selection • " + unit.id
-                : "No eligible routes"}
+              <div className="row between">
+                <h4>Unit recommendation</h4>
+                <span className="minor">Road ETA</span>
+              </div>
               <ChevronDown />
             </summary>
-            <p>
-              Ranks open, directed routes by traffic-adjusted travel and
-              intersection time. {c.explanation}
-            </p>
-            {c.rank.slice(3).map(({ unit: i, route }, j) => (
-              <button key={i} onClick={() => setIndex(j + 3)}>
-                {v.units[i].id} · {km(route.distance)} · {duration(route.eta)}
+            {c.rank.slice(0, 3).map(({ unit: i, route }, j) => (
+              <button
+                key={i}
+                onClick={() => setIndex(j)}
+                aria-pressed={j === index}
+              >
+                <Ambulance />
+                <code>{v.units[i].id}</code>
+                {!j && <small className="best">Fastest</small>}
+                <small>{km(route.distance)}</small>
+                <code>{duration(route.eta)}</code>
               </button>
             ))}
-            {c.excluded.map((e) => (
-              <p key={e}>{e}</p>
-            ))}
+            <details>
+              <summary>
+                {choice
+                  ? index === 0
+                    ? "Fastest eligible unit by road time"
+                    : "Operator selection • " + unit.id
+                  : "No eligible routes"}
+                <ChevronDown />
+              </summary>
+              <p>
+                Ranks open, directed routes by traffic-adjusted travel and
+                intersection time. {c.explanation}
+              </p>
+              {c.rank.slice(3).map(({ unit: i, route }, j) => (
+                <button key={i} onClick={() => setIndex(j + 3)}>
+                  {v.units[i].id} · {km(route.distance)} · {duration(route.eta)}
+                </button>
+              ))}
+              {c.excluded.map((e) => (
+                <p key={e}>{e}</p>
+              ))}
+            </details>
           </details>
         </section>
       ) : (
         <section>
-          <h4>Assignment</h4>
+          <Lifecycle c={c} />
           {unit && current ? (
             <>
-              <div className="row between subject">
+              <div className="row between subject assigned">
                 <Ambulance />
                 <b>{unit.id}</b>
                 <code className="mint">
@@ -240,7 +260,11 @@ export function Mission({
                     ? "Blocked"
                     : done
                       ? "Closed"
-                      : "ETA " + duration(remaining(g, v, c))}
+                      : c.status === "On scene"
+                        ? "Arrived"
+                        : c.status === "Capacity hold"
+                          ? "Capacity hold"
+                          : "ETA " + duration(remaining(g, v, c))}
                 </code>
               </div>
               <p className="row">
@@ -252,10 +276,7 @@ export function Mission({
                 max={Math.max(1, current.plan.ids.length)}
                 value={current.index}
               />
-              <p>
-                {km(current.distance)} traveled · {current.wait}s waiting ·{" "}
-                {current.priority.length} prioritized
-              </p>
+              <Measurements c={c} time={v.time} />
             </>
           ) : (
             <p>Closed without dispatch</p>
@@ -276,12 +297,16 @@ export function Mission({
           <span className="row mint">
             <RadioTower />
             {review
-              ? "Corridor ready"
-              : signals.some((l) => l.conflict)
-                ? "Queued"
-                : signals.length
-                  ? "Priority active"
-                  : "Normal cycle"}
+              ? choice
+                ? "Corridor ready"
+                : "No route"
+              : queued
+                ? "Priority queued"
+                : !signal
+                  ? "Normal cycle"
+                  : signal.phase === -1
+                    ? "Priority requested"
+                    : "Granted · " + (signal.axis ? "NS" : "EW")}
           </span>
         </section>
       )}
@@ -342,26 +367,29 @@ export function Mission({
         </section>
       )}
       <section className="feed">
-        <div className="row between">
-          <h4 className="row">
-            <Activity className="mint" />
-            Agent activity
-          </h4>
-          <button className="link" onClick={() => go(5)}>
+        <details open>
+          <summary>
+            <ChevronDown />
+            <h4 className="row">
+              <Activity className="mint" />
+              Agent activity
+            </h4>
+          </summary>
+          <button className="link more" onClick={() => go(5)}>
             View log <ArrowRight />
           </button>
-        </div>
-        {v.logs
-          .filter((l) => l.call === c.id)
-          .slice(-6)
-          .reverse()
-          .map((l, i) => (
-            <div key={i}>
-              <code>{clock(l.time)}</code>
-              <i className={"dot " + (l.stage === 4 ? "mint" : "blue")} />
-              {l.output}
-            </div>
-          ))}
+          {v.logs
+            .filter((l) => l.call === c.id)
+            .slice(-6)
+            .reverse()
+            .map((l, i) => (
+              <div key={i}>
+                <code>{clock(l.time)}</code>
+                <i className={"dot " + (l.stage === 4 ? "mint" : "blue")} />
+                {l.output}
+              </div>
+            ))}
+        </details>
       </section>
     </aside>
   );

@@ -89,6 +89,7 @@ function tick() {
   }
 }
 self.onmessage = async ({ data: m }: MessageEvent<Command>) => {
+  const started = performance.now();
   try {
     switch (m.type) {
       case "benchmark":
@@ -159,7 +160,12 @@ self.onmessage = async ({ data: m }: MessageEvent<Command>) => {
     }
     publish();
   } catch (e) {
-    self.postMessage({ error: String(e instanceof Error ? e.message : e) });
+    const message = String(e instanceof Error ? e.message : e);
+    if (m.type === "report" && !live) {
+      engine.log(0, 0, "Report validation", message, started, "Failure");
+      publish();
+    }
+    self.postMessage({ error: message });
   }
 };
 setInterval(() => {

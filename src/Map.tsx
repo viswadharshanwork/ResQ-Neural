@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import {
   Crosshair,
+  ScanLine,
+  LocateFixed,
   Maximize,
   Minimize,
   Plus,
@@ -19,7 +21,8 @@ import {
   type Land,
 } from "./cartography";
 import { Graph, random, at } from "./graph";
-import { pose, normal } from "./motion";
+import { signalState, keyColors } from "./signals";
+import { pose } from "./motion";
 import { facilities, names } from "./scenarios";
 import { duration, incident, remaining, type Prefs } from "./common";
 import { finished, type Call } from "./engine";
@@ -141,8 +144,13 @@ function overlay(
   const places: number[][] = [
     [10, 10, 260, 64],
     [w - 128, 10, w, 68],
-    [w - 70, 76, w, 275],
-    [0, h - 85, Math.min(490, w), h],
+    [w - 70, 76, w, 365],
+    [
+      0,
+      h - (p.traffic ? 112 : w <= 500 ? 65 : 85),
+      Math.min(p.traffic ? 750 : 560, w),
+      h,
+    ],
   ];
   function reserve(x: number, y: number, a: number, b: number) {
     const r = [x - a / 2 - 4, y - b / 2 - 3, x + a / 2 + 4, y + b / 2 + 3];
@@ -223,33 +231,95 @@ function overlay(
       const trip = other.transfer ?? other.car;
       route(trip.plan.ids.slice(trip.index), "#5abff8", 3);
     }
-  route(path, mint, 4);
+  if (c.car) route(c.car.traveled, "#59a8b8", 3);
+  if (c.transfer) route(c.transfer.traveled, "#59a8b8", 3);
+  if (!active?.blocked) route(path, mint, 4.5);
+  if (active?.spent && !active.done) {
+    const edge = g.edges[active.plan.ids[active.index]];
+    const pos = pose(g, active, v.config);
+    const [x, y] = xy([pos.x, pos.y]);
+    ctx.beginPath();
+    ctx.moveTo(...point(edge.a));
+    let best = Infinity,
+      end = 1;
+    for (let j = 1; j < edge.path.length; j++) {
+      const [a, b] = point(edge.path[j - 1]),
+        [u, d] = point(edge.path[j]);
+      const delta =
+        Math.hypot(x - a, y - b) +
+        Math.hypot(x - u, y - d) -
+        Math.hypot(u - a, d - b);
+      if (delta < best) {
+        best = delta;
+        end = j;
+      }
+    }
+    for (let j = 1; j < end; j++) ctx.lineTo(...point(edge.path[j]));
+    ctx.lineTo(x, y);
+    ctx.strokeStyle = "#59a8b8";
+    ctx.lineWidth = 4.5;
+    ctx.stroke();
+  }
   route(v.config.closed, coral, 5, true);
   if (p.traffic) route([p.selectedEdge], "#ffc15e", 5);
   const along = new Set(path.map((id) => g.edges[id].b));
+  const directions: (() => void)[] = [];
   if (prefs.signals)
     for (const n of g.signals) {
       const [x, y] = point(n);
       if (x < 0 || x > w || y < 0 || y > h) continue;
-      const light = v.lights[n],
-        phase = light?.phase ?? normal(n, v.time, v.config);
-      if (along.has(n) || light) {
-        circle(ctx, x, y, 5, "#0d2827", light ? "#fff" : mint, 1.6);
-        circle(ctx, x, y, 2.5, phase === -1 ? "#ffbb4d" : mint);
-      } else if (p.traffic || cam.z > 0.47 || random(n + 4) < 0.22) {
-        circle(
-          ctx,
-          x,
-          y,
-          p.traffic ? 3.5 : 2.2,
-          phase === -1 ? "#f6ba4f" : phase ? "#ea7d76" : "#5cdab1",
-          "#081321",
-        );
-        if (p.traffic) {
-          ctx.font = "10px Inter Variable";
-          ctx.fillStyle = "#fff";
-          ctx.fillText(["EW", "NS"][phase] ?? "STOP", x, y - 10);
-        }
+      const corridor =
+        along.has(n) || !!v.lights[n] || v.restored[n] !== undefined;
+      if (
+        !corridor &&
+        (!prefs.otherSignals ||
+          (!p.traffic && cam.z < 0.47 && random(n + 4) >= 0.22))
+      )
+        continue;
+      const { direction, color, state } = signalState(v, n);
+      if (corridor) {
+        circle(ctx, x, y, 6, "#081421", mint, 1.6);
+        circle(ctx, x, y, 3.5, color);
+      } else circle(ctx, x, y, cam.z > 0.55 ? 3 : 2, color + "c0", "#081321");
+      if (
+        p.traffic &&
+        (cam.z >= 0.62 || (corridor && cam.z >= 0.34) || v.lights[n])
+      ) {
+        const text =
+          state === "Requested"
+            ? "REQ"
+            : direction === "Stop"
+              ? "STOP"
+              : direction === "EW"
+                ? "↔ EW"
+                : "↕ NS";
+        const width = text.length * 6 + 10;
+        const draw = () => {
+          for (const [dx, dy] of [
+            [0, -18],
+            [0, 18],
+            [-30, 0],
+            [30, 0],
+          ]) {
+            if (!reserve(x + dx, y + dy, width, 16)) continue;
+            box(
+              ctx,
+              x + dx - width / 2,
+              y + dy - 8,
+              width,
+              16,
+              3,
+              "#091521f2",
+              color + "99",
+            );
+            ctx.fillStyle = color;
+            ctx.font = "600 10px Inter Variable";
+            ctx.fillText(text, x + dx, y + dy);
+            break;
+          }
+        };
+        if (corridor) directions.unshift(draw);
+        else directions.push(draw);
       }
     }
   const mark = (x: number, y: number, run: () => void) => {
@@ -316,7 +386,13 @@ function overlay(
         label(
           x,
           y,
-          unit.id + "  •  " + duration(remaining(g, v, c, candidate?.route)),
+          unit.id +
+            "  •  " +
+            (active?.blocked
+              ? "Blocked"
+              : active?.done
+                ? "On scene"
+                : duration(remaining(g, v, c, candidate?.route))),
           mint,
         ),
       );
@@ -334,11 +410,24 @@ function overlay(
     ctx.fillText("!", x, y + 0.5);
     labels.unshift(() => label(x, y, incident(call.id), coral));
   }
-  labels.forEach((draw) => draw());
+
+  // Reserve the route between junctions too, so long segments stay readable.
   for (const id of path) {
-    const [x, y] = point(g.edges[id].b);
-    places.push([x - 6, y - 6, x + 6, y + 6]);
+    const line = g.edges[id].path;
+    for (let i = 1; i < line.length; i++) {
+      const [a, b] = point(line[i - 1]),
+        [x, y] = point(line[i]);
+      const count = Math.ceil(Math.hypot(x - a, y - b) / 12);
+      for (let j = 1; j <= count; j++) {
+        const u = a + ((x - a) * j) / count,
+          d = b + ((y - b) * j) / count;
+        if (u >= 0 && d >= 0 && u <= w && d <= h)
+          places.push([u - 4, d - 4, u + 4, d + 4]);
+      }
+    }
   }
+  labels.forEach((draw) => draw());
+  directions.forEach((draw) => draw());
   if (prefs.labels) {
     ctx.textAlign = "center";
     ctx.lineWidth = 3;
@@ -355,10 +444,12 @@ function overlay(
       ctx.letterSpacing = "0px";
     }
     const used = new Set<string>();
-    for (const [level, , name, ...ids] of g.data.streets) {
+    for (const street of g.data.streets) {
+      const level = street[0],
+        name = street[2];
       if (!name || used.has(name) || level < (cam.z > 0.4 ? 1 : 3)) continue;
-      const [a, b] = point(ids[0]),
-        [u, d] = point(ids.at(-1)!);
+      const [a, b] = point(street[3]),
+        [u, d] = point(street.at(-1) as number);
       const x = (a + u) / 2,
         y = (b + d) / 2;
       if (x < 0 || y < 0 || x > w || y > h || Math.hypot(a - u, b - d) < 43)
@@ -403,6 +494,62 @@ export function CityMap(p: Props) {
   const hits = useRef<Hit[]>([]),
     drag = useRef<number[]>([]);
   const { g, c, v, prefs } = p;
+  const [follow, setFollow] = useState(false);
+  const initialized = useRef(false),
+    manual = useRef(false),
+    saved = useRef<Camera | null>(null),
+    animation = useRef(0);
+  const trip = c.transfer ?? c.car;
+  const stop = () => {
+    manual.current = true;
+    cancelAnimationFrame(animation.current);
+    setFollow(false);
+    saved.current = null;
+  };
+  function transition(next: Camera, ms = 380) {
+    cancelAnimationFrame(animation.current);
+    if (!prefs.motion || !ms) {
+      move(next);
+      return;
+    }
+    const start = performance.now();
+    const frame = (now: number) => {
+      const progress = Math.min(1, (now - start) / ms);
+      const t = progress * (2 - progress);
+      move({
+        x: cam.x + (next.x - cam.x) * t,
+        y: cam.y + (next.y - cam.y) * t,
+        z: cam.z + (next.z - cam.z) * t,
+      });
+      if (progress < 1) animation.current = requestAnimationFrame(frame);
+    };
+    animation.current = requestAnimationFrame(frame);
+  }
+  useEffect(() => () => cancelAnimationFrame(animation.current), []);
+  function fitRoute() {
+    const route = trip
+      ? trip.plan.ids.slice(trip.index)
+      : c.rank[p.index]?.route.ids;
+    if (!route?.length) {
+      fit();
+      return;
+    }
+    const pts = route.flatMap((id) => g.edges[id].path.map((n) => g.points[n]));
+    const xs = pts.map((p) => p[0]),
+      ys = pts.map((p) => p[1]);
+    const x0 = Math.min(...xs),
+      x1 = Math.max(...xs),
+      y0 = Math.min(...ys),
+      y1 = Math.max(...ys);
+    transition({
+      x: (x1 + x0) / 2,
+      y: (y1 + y0) / 2,
+      z: Math.max(
+        0.04,
+        Math.min(1.3, (w - 160) / (x1 - x0 + 1), (h - 190) / (y1 - y0 + 1)),
+      ),
+    });
+  }
   const fit = () => {
     const center = g.points[c.node],
       start = g.points[v.units[c.rank[p.index]?.unit ?? 0].node];
@@ -429,15 +576,53 @@ export function CityMap(p: Props) {
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
-    if (w && h) fit();
-  }, [w, h, c.id, c.node, v.initial.index]);
+    manual.current = false;
+    setFollow(false);
+    saved.current = null;
+    cancelAnimationFrame(animation.current);
+  }, [c.id, c.node, v.initial.index]);
+  useEffect(() => {
+    if (
+      w &&
+      h &&
+      !manual.current &&
+      !follow &&
+      (prefs.autoCamera || !initialized.current)
+    ) {
+      initialized.current = true;
+      if (trip && !trip.done) fitRoute();
+      else if (!trip) fit();
+    }
+  }, [w, h, c.id, c.node, v.initial.index, !!c.transfer, !!c.car]);
+  useEffect(() => {
+    if (!prefs.autoCamera) {
+      if (follow) stop();
+      return;
+    }
+    if (follow) {
+      if (!trip || finished(c)) {
+        const destination = saved.current;
+        stop();
+        if (destination) transition(destination);
+        return;
+      }
+      const { x, y } = pose(g, trip, v.config);
+      transition(
+        { x, y, z: Math.max(cam.z, 0.46) },
+        Math.min(400, 900 / v.speed),
+      );
+    }
+  }, [follow, v.time, c.status, prefs.autoCamera]);
+
   useEffect(() => {
     if (p.focus) {
+      stop();
       const [x, y] = g.points[p.focus.node];
       move({ x, y, z: 0.58 });
     }
   }, [p.focus]);
-  const zoom = (factor: number, x = w / 2, y = h / 2) =>
+  const zoom = (factor: number, x = w / 2, y = h / 2) => {
+    stop();
     move((old) => {
       const z = Math.max(0.07, Math.min(2.6, old.z * factor));
       return {
@@ -446,6 +631,7 @@ export function CityMap(p: Props) {
         z,
       };
     });
+  };
   useEffect(() => {
     const el = moving.current!;
     const wheel = (e: WheelEvent) => {
@@ -468,12 +654,47 @@ export function CityMap(p: Props) {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     return ctx;
   }
-  useEffect(() => {
-    if (w)
+  // Render a gutter once so follow mode and short pans translate the road layer.
+  const cached = useRef<{ origin: Camera; key: string } | null>(null);
+  const key = [
+    w,
+    h,
+    prefs.bright,
+    prefs.traffic,
+    p.traffic,
+    v.config.seed,
+    v.config.load,
+  ].join();
+  useLayoutEffect(() => {
+    if (!w || !h) return;
+    const el = base.current!,
+      gutter = 116,
+      ratio = Math.min(devicePixelRatio, 2);
+    const previous = cached.current;
+    const delta = previous
+      ? Math.max(
+          Math.abs(previous.origin.x - cam.x),
+          Math.abs(previous.origin.y - cam.y),
+        ) * cam.z
+      : Infinity;
+    if (
+      !previous ||
+      previous.key !== key ||
+      delta >= gutter ||
+      previous.origin.z !== cam.z
+    ) {
+      const width = w + 2 * gutter,
+        height = h + 2 * gutter;
+      el.width = Math.round(width * ratio);
+      el.height = Math.round(height * ratio);
+      el.style.width = width + "px";
+      el.style.height = height + "px";
+      const context = el.getContext("2d")!;
+      context.scale(ratio, ratio);
       drawBase(
-        surface(base.current!),
-        w,
-        h,
+        context,
+        width,
+        height,
         cam,
         g,
         p.land,
@@ -481,17 +702,16 @@ export function CityMap(p: Props) {
         prefs.traffic || p.traffic,
         prefs.bright,
       );
-  }, [
-    cam,
-    w,
-    h,
-    prefs.bright,
-    prefs.traffic,
-    p.traffic,
-    v.config.closed.join(),
-    v.config.seed,
-    v.config.load,
-  ]);
+      cached.current = { origin: cam, key };
+    }
+    const { origin } = cached.current!;
+    el.style.transform =
+      "translate(" +
+      ((origin.x - cam.x) * cam.z - gutter) +
+      "px," +
+      ((origin.y - cam.y) * cam.z - gutter) +
+      "px)";
+  }, [cam, key]);
   const last = useRef(v),
     prev = useRef(v),
     stamp = useRef(0);
@@ -554,6 +774,7 @@ export function CityMap(p: Props) {
         onKeyDown={(e) => {
           if (e.key === "+" || e.key === "-") zoom(e.key === "+" ? 1.3 : 0.77);
           if (e.key.startsWith("Arrow")) {
+            stop();
             e.preventDefault();
             move({
               ...cam,
@@ -578,12 +799,14 @@ export function CityMap(p: Props) {
         }}
         onPointerMove={(e) => {
           const [x, y, a, b] = drag.current;
-          if (x !== undefined)
+          if (x !== undefined && Math.hypot(e.clientX - x, e.clientY - y) > 3) {
+            stop();
             move({
               x: a - (e.clientX - x) / cam.z,
               y: b - (e.clientY - y) / cam.z,
               z: cam.z,
             });
+          }
         }}
         onPointerCancel={() => (drag.current = [])}
         onPointerUp={(e) => {
@@ -663,6 +886,35 @@ export function CityMap(p: Props) {
         </div>
       )}
       <div className="tools float">
+        <button
+          title="Fit active route"
+          onClick={() => {
+            stop();
+            manual.current = false;
+            fitRoute();
+          }}
+        >
+          <ScanLine />
+        </button>
+        {trip && !finished(c) && (
+          <button
+            disabled={!prefs.autoCamera}
+            title="Follow ambulance"
+            aria-pressed={follow}
+            onClick={() => {
+              if (follow) {
+                const destination = saved.current;
+                stop();
+                if (destination) transition(destination);
+              } else {
+                saved.current = cam;
+                setFollow(true);
+              }
+            }}
+          >
+            <LocateFixed />
+          </button>
+        )}
         {[Plus, Minus, Crosshair, Navigation, full ? Minimize : Maximize].map(
           (Icon, i) => (
             <button
@@ -680,8 +932,15 @@ export function CityMap(p: Props) {
                 [
                   () => zoom(1.35),
                   () => zoom(1 / 1.35),
-                  fit,
-                  () => move({ x: 0, y: 0, z: Math.min(w / 5100, h / 3600) }),
+                  () => {
+                    stop();
+                    manual.current = false;
+                    fit();
+                  },
+                  () => {
+                    stop();
+                    move({ x: 0, y: 0, z: Math.min(w / 5100, h / 3600) });
+                  },
                   () => setFull(!full),
                 ][i]()
               }
@@ -691,29 +950,50 @@ export function CityMap(p: Props) {
           ),
         )}
       </div>
-      <div className="legend float">
-        <span>
-          <i className="dot red" />
-          Incident
-        </span>
-        <span>
-          <i className="dot mint" />
-          Available
-        </span>
-        <span>
-          <b>H</b>Hospital
-        </span>
-        <span>
-          <i className="line" />
-          Optimized
-        </span>
-        {prefs.alternative && (
+      {p.traffic ? (
+        <div className="signalLegend float">
+          {prefs.signals
+            ? Object.entries(keyColors).map(([k, color]) => (
+                <span key={k}>
+                  <i style={{ background: color }} />
+                  {k}
+                </span>
+              ))
+            : "Signals hidden"}
+          <span>Load</span>
+          <span className="swatch" /> <span>High</span>
+        </div>
+      ) : (
+        <div className="legend float">
           <span>
-            <i className="line alt" />
-            Alternative
+            <i className="dot red" />
+            Incident
           </span>
-        )}
-      </div>
+          <span>
+            <i className="dot mint" />
+            Available
+          </span>
+          <span>
+            <b>H</b>Hospital
+          </span>
+          <span>
+            <i className="line" />
+            Optimized
+          </span>
+          {prefs.alternative && (
+            <span>
+              <i className="line alt" />
+              Alternative
+            </span>
+          )}
+          {trip && (
+            <span>
+              <i className="line traveled" />
+              Traveled
+            </span>
+          )}
+        </div>
+      )}
       <div className="credit">
         <span
           style={{

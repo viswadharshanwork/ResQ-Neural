@@ -33,6 +33,9 @@ export type Call = Report & {
   hospital: number;
   start: number;
   arrival: number;
+  created: number;
+  transferStart?: number;
+  closed?: number;
   car?: Vehicle;
   base?: Vehicle;
   transfer?: Vehicle;
@@ -63,10 +66,12 @@ export type Log = {
   input: string;
   output: string;
   ms: number;
+  outcome: "Success" | "Fallback" | "Failure";
   call: number;
 };
 export class Engine {
   lights: Lights = {};
+  restored: Record<number, number> = {};
   time = 0;
   calls: Call[] = [];
   logs: Log[] = [];
@@ -88,6 +93,7 @@ export class Engine {
     input: string,
     output: string,
     since = performance.now(),
+    outcome: Log["outcome"] = "Success",
   ) {
     this.logs.push({
       time: this.time,
@@ -96,6 +102,7 @@ export class Engine {
       input,
       output,
       ms: performance.now() - since,
+      outcome,
     });
   }
   rank(c: Call) {
@@ -123,6 +130,7 @@ export class Engine {
         time: this.time,
         call: c.id,
         ms: r.timing[i],
+        outcome: !first && i === 2 ? "Failure" : "Success",
       }),
     );
   }
@@ -141,6 +149,7 @@ export class Engine {
         status: "Review",
         start: 0,
         arrival: -1,
+        created: this.time,
         hospital: -1,
         unit: -1,
         rank: [],
@@ -155,6 +164,7 @@ export class Engine {
         a.reportStart === undefined
           ? undefined
           : performance.now() - a.reportStart,
+        c.source.includes("fallback") ? "Fallback" : "Success",
       );
       this.log(
         c.id,
@@ -169,11 +179,21 @@ export class Engine {
     }
     if (a.type === "availability") {
       const u = this.units[a.unit];
-      if (!u.assignment) u.offline = !u.offline;
+      if (!u || u.assignment)
+        throw Error("Only unassigned units can change availability.");
+      u.offline = !u.offline;
       this.refresh();
       return;
     }
     if (a.type === "capacity") {
+      if (
+        !Number.isInteger(a.hospital) ||
+        !facilities[a.hospital] ||
+        !Number.isInteger(a.value) ||
+        a.value < 0 ||
+        a.value > 20
+      )
+        throw Error("Choose a facility and 0–20 free spaces.");
       cfg.capacity[a.hospital] = a.value;
       return;
     }
@@ -222,6 +242,9 @@ export class Engine {
     } else if (a.type === "reroute") {
       this.reroute(c, true);
     } else {
+      if ((a.type === "reject") !== (c.status === "Review"))
+        throw Error("Assignment changed. Review the current incident.");
+      c.closed = this.time;
       if (c.unit >= 0) {
         const u = this.units[c.unit];
         u.node = (c.transfer ?? c.car)!.node;
@@ -229,13 +252,18 @@ export class Engine {
         if (c.hospital >= 0)
           cfg.capacity[c.hospital] = Math.min(20, cfg.capacity[c.hospital] + 1);
       }
-      for (const light of Object.values(this.lights))
+      for (const light of Object.values(this.lights)) {
         if (light.owner === c.id) {
+          light.queued = [];
           light.owner = 0;
           light.phase = -1;
           light.until = this.time + 2;
           light.conflict = false;
+        } else if (light.queued) {
+          light.queued = light.queued.filter((id) => id !== c.id);
+          light.conflict = light.queued.length > 0;
         }
+      }
       c.status = a.type === "reject" ? "Rejected" : "Cancelled";
       this.log(c.id, 4, "Operator", c.status);
       this.refresh();
@@ -324,6 +352,13 @@ export class Engine {
           start,
         );
     }
+    for (const key of Object.keys(this.restored))
+      if (this.time - this.restored[+key] > 5) delete this.restored[+key];
+    for (const key of Object.keys(previous))
+      if (!this.lights[+key]) {
+        this.restored[+key] = this.time;
+        this.log(0, 5, this.graph.label(+key), "Normal cycle restored", start);
+      }
     const priority = (node: number, axis: number) =>
       (this.lights[node]?.phase ?? normal(node, this.time, this.config)) ===
       axis;
@@ -360,6 +395,7 @@ export class Engine {
         u.node = c.transfer.node;
         if (c.transfer.done) {
           c.status = "Complete";
+          c.closed = this.time;
           u.assignment = 0;
           this.log(
             c.id,
@@ -378,6 +414,7 @@ export class Engine {
           c.hospital = hospital.i;
           c.transfer = vehicle(hospital.plan, c.node);
           c.status = "Transfer";
+          c.transferStart = this.time;
           this.log(
             c.id,
             6,
@@ -387,7 +424,14 @@ export class Engine {
           );
         } else if (c.status !== "Capacity hold") {
           c.status = "Capacity hold";
-          this.log(c.id, 6, "Capacity", "No eligible destination", requested);
+          this.log(
+            c.id,
+            6,
+            "Capacity",
+            "No eligible destination",
+            requested,
+            "Failure",
+          );
         }
       }
     }
@@ -395,6 +439,7 @@ export class Engine {
   snapshot() {
     return {
       lights: this.lights,
+      restored: this.restored,
       time: this.time,
       calls: this.calls,
       logs: this.logs,

@@ -1,3 +1,5 @@
+import { mission, reduction } from "./metrics";
+import { intake } from "./agents";
 import type { View } from "./worker";
 import { forecast } from "./corridor";
 import { Graph, seconds, type Plan } from "./graph";
@@ -36,7 +38,7 @@ export function comparison(g: Graph, v: View, c: Call, i = 0) {
     a,
     b,
     saved,
-    pct: a.elapsed ? Math.round((100 * saved) / a.elapsed) : 0,
+    pct: reduction(a.elapsed, b.elapsed),
     measured,
   };
 }
@@ -57,6 +59,11 @@ export function exportResults(view: View, csv = false) {
   const results = view.calls.map((c) => ({
     incident: incident(c.id),
     type: c.type,
+    ...mission(c, view.time),
+    reduction_pct:
+      c.base?.done && c.car?.done
+        ? reduction(c.base.elapsed, c.car.elapsed)
+        : null,
     status: c.status,
     unit: view.units[c.unit]?.id ?? "",
     dispatch_s: c.car ? c.start : null,
@@ -90,9 +97,13 @@ export function exportResults(view: View, csv = false) {
 export function importConfig(raw: string, g: Graph) {
   const config = configSchema.parse(JSON.parse(raw));
   if (config.closed.some((e) => !g.edges[e])) throw Error("Unknown road");
+  config.reports.forEach((text) => intake(text, g));
   return config;
 }
 export type Prefs = {
+  autoCamera: boolean;
+  otherSignals: boolean;
+  panel: number;
   bright: boolean;
   motion: boolean;
   enabled: boolean;
@@ -106,8 +117,13 @@ export type Prefs = {
   labels: boolean;
 };
 export const defaults: Prefs = {
+  autoCamera: true,
+  otherSignals: true,
+  panel: 0,
   bright: false,
-  motion: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  motion:
+    typeof matchMedia === "undefined" ||
+    !matchMedia("(prefers-reduced-motion: reduce)").matches,
   enabled: false,
   model: "llama3.2",
   speed: 1,
@@ -121,12 +137,17 @@ export const defaults: Prefs = {
 export function readPrefs() {
   try {
     const value = JSON.parse(localStorage.getItem("resq1") || "{}");
-    return Object.fromEntries(
+    const next = Object.fromEntries(
       Object.entries(defaults).map(([k, d]) => [
         k,
         typeof value[k] === typeof d ? value[k] : d,
       ]),
     ) as Prefs;
+    if (![0.5, 1, 2, 5, 10].includes(next.speed)) next.speed = 1;
+    if (!Number.isFinite(next.panel) || next.panel < 340 || next.panel > 760)
+      next.panel = 0;
+    if (!defaults.motion) next.motion = false;
+    return next;
   } catch {
     return defaults;
   }

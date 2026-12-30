@@ -6,6 +6,7 @@ type Light = {
   until: number;
   axis: number;
   conflict: boolean;
+  queued?: number[];
 };
 export type Lights = Record<number, Light>;
 export function coordinate(
@@ -59,6 +60,7 @@ export function coordinate(
       axis: request.axis,
       until,
       conflict: queue.some((r) => r.axis !== request.axis),
+      queued: queue.filter((r) => r.axis !== request.axis).map((r) => r.id),
     };
     if (phase >= 0 && !request.car.priority.includes(key))
       request.car.priority.push(key);

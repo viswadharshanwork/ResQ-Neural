@@ -1,30 +1,35 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   X,
   LocateFixed,
   Plus,
   Download,
   ChevronRight,
-  Activity,
+  Expand,
+  Shrink,
 } from "lucide-react";
-import { Engine, stages, finished, type Call } from "./engine";
+import { Engine, finished, type Call } from "./engine";
 import { pages } from "./shell";
-import { facilities, names, scenario, type Config } from "./scenarios";
+import { facilities, scenario, type Config } from "./scenarios";
 import {
   clock,
+  remaining,
   incident,
   duration,
   download,
-  exportResults,
   importConfig,
   type Prefs,
   defaults,
 } from "./common";
-import { Compare } from "./Mission";
+import { Analytics, Agents } from "./Analysis";
+import { Lifecycle } from "./Lifecycle";
+import { signalState } from "./signals";
 import type { Command, View } from "./worker";
 import type { Graph } from "./graph";
-import { normal } from "./motion";
+
 type Props = {
+  wide: boolean;
+  expand: (value: boolean) => void;
   v: View;
   g: Graph;
   c: Call;
@@ -41,55 +46,53 @@ type Props = {
   setEdge: (i: number) => void;
   highlight: number;
 };
-function Bars({
-  title,
-  rows,
-}: {
-  title: string;
-  rows: [string, number, string?][];
-}) {
-  const max = Math.max(...rows.map((r) => r[1]), 1);
-  return (
-    <div className="bars">
-      <h4>{title}</h4>
-      {rows.length ? (
-        rows.map(([name, value, color], i) => (
-          <div key={i}>
-            <span>{name}</span>
-            <meter
-              aria-label={title + " " + name}
-              value={value}
-              max={max}
-              style={
-                { "--color": color ?? "var(--mint)" } as React.CSSProperties
-              }
-            />
-            <code>{value}</code>
-          </div>
-        ))
-      ) : (
-        <p>Awaiting arrival</p>
-      )}
-    </div>
-  );
-}
 export function Pages(p: Props) {
   const { page, v, c, g, go, select, locate, send, prefs, update, reset } = p;
   const [search, query] = useState(""),
     [filter, setFilter] = useState("All"),
     [error, setError] = useState("");
+  const [capability, choose] = useState("All");
   const [config, setConfig] = useState(v.initial);
   const match = (s: string) => s.toLowerCase().includes(search.toLowerCase());
   const edit = (a: Extract<Command, { type: "act" }>["action"]) =>
     send({ type: "act", action: a });
-  const engine = new Engine(g, v.config);
-  const destinations = page === 4 ? engine.hospitals(c) : [];
-  const edge = g.edges[p.edge];
-  const logs = v.logs.filter((l) =>
-    match(stages[l.stage] + l.output + l.input + incident(l.call)),
+  const network = JSON.stringify(v.config);
+  const destinations = useMemo(
+    () => (page === 4 ? new Engine(g, v.config).hospitals(c) : []),
+    [page, network, c.node, c.advanced, g],
   );
-  const occupied = v.units.filter((u) => u.assignment).length;
-  const completed = v.calls.filter((a) => a.car?.done);
+  const edge = g.edges[p.edge];
+  const signals = useMemo(
+    () =>
+      page === 3
+        ? Array.from(g.signals)
+            .filter((n) => match(g.label(n)))
+            .slice(0, 24)
+        : [],
+    [page, g, search],
+  );
+  const roadList = useMemo(
+    () =>
+      page === 3
+        ? g.edges
+            .filter((e) => e.id !== p.edge && match(e.name + " " + e.id))
+            .slice(0, 80)
+        : [],
+    [page, g, p.edge, search],
+  );
+  const option = (
+    key: keyof Omit<Prefs, "speed" | "model" | "panel">,
+    label: string,
+  ) => (
+    <label key={key}>
+      <input
+        type="checkbox"
+        checked={prefs[key]}
+        onChange={(e) => update({ [key]: e.target.checked })}
+      />
+      {label}
+    </label>
+  );
   const exportConfig = () =>
     download("scenario.json", {
       ...v.config,
@@ -100,7 +103,17 @@ export function Pages(p: Props) {
   return (
     <aside className="page">
       <h2>
-        {pages[page]}
+        <span>{pages[page]}</span>
+        {[5, 6].includes(page) && (
+          <button
+            className="expand"
+            aria-label={p.wide ? "Compact workspace" : "Expand workspace"}
+            title={p.wide ? "Compact workspace" : "Expand workspace"}
+            onClick={() => p.expand(!p.wide)}
+          >
+            {p.wide ? <Shrink /> : <Expand />}
+          </button>
+        )}
         <button aria-label="Back to command center" onClick={() => go(0)}>
           <X />
         </button>
@@ -121,7 +134,12 @@ export function Pages(p: Props) {
               onChange={(e) => setFilter(e.target.value)}
             >
               {(page === 1
-                ? ["All", "Open", "Closed"]
+                ? [
+                    "All",
+                    "Open",
+                    "Closed",
+                    ...new Set(v.calls.map((a) => a.status)),
+                  ]
                 : ["All", "Available", "Assigned", "Offline"]
               ).map((x) => (
                 <option key={x}>{x}</option>
@@ -143,20 +161,49 @@ export function Pages(p: Props) {
               .filter(
                 (a) =>
                   match(a.text + a.type + incident(a.id)) &&
-                  (filter === "All" || finished(a) === (filter === "Closed")),
+                  (filter === "All" ||
+                    filter === a.status ||
+                    (filter === "Open" && !finished(a)) ||
+                    (filter === "Closed" && finished(a))),
               )
               .map((a) => (
                 <section key={a.id}>
-                  <button onClick={() => select(a.id)}>
-                    {incident(a.id)} · {a.type}
-                    <ChevronRight />
-                  </button>
+                  <div className="row between wrap">
+                    <button className="link" onClick={() => select(a.id)}>
+                      {incident(a.id)} · {a.type}
+                      <ChevronRight />
+                    </button>
+                    <span
+                      className={
+                        "badge " +
+                        (finished(a)
+                          ? "closed"
+                          : a.status === "Review"
+                            ? "amber"
+                            : "mint")
+                      }
+                    >
+                      {a.status}
+                    </span>
+                  </div>
                   <p>{a.text}</p>
                   <p>
-                    {a.status} · {v.units[a.unit]?.id ?? "Unassigned"}
+                    {a.location} · {v.units[a.unit]?.id ?? "Unassigned"}
                   </p>
-                  <details>
-                    <summary>Status history</summary>
+                  <button onClick={() => locate(a.node)}>
+                    <LocateFixed />
+                    Locate incident
+                  </button>
+                  <details className="eventDetails">
+                    <summary>
+                      Assignment & history
+                      <ChevronRight />
+                    </summary>
+                    <Lifecycle c={a} />
+                    <p>
+                      {a.source} · {a.service} · {a.people ?? "Unknown"}{" "}
+                      affected
+                    </p>
                     {v.logs
                       .filter((l) => l.call === a.id)
                       .map((l, i) => (
@@ -171,8 +218,39 @@ export function Pages(p: Props) {
         </>
       )}
       {page === 2 && (
+        <section>
+          <div className="counts">
+            {["Available", "Assigned", "Offline"].map((label, i) => (
+              <div key={label}>
+                <b>
+                  {
+                    v.units.filter((u) =>
+                      i === 0
+                        ? !u.assignment && !u.offline
+                        : i === 1
+                          ? !!u.assignment
+                          : u.offline,
+                    ).length
+                  }
+                </b>
+                {label}
+              </div>
+            ))}
+          </div>
+          <label>
+            Capability
+            <select value={capability} onChange={(e) => choose(e.target.value)}>
+              {["All", "Advanced", "Standard"].map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+        </section>
+      )}
+      {page === 2 && (
         <div className="results">
           {v.units.map((u, i) => {
+            const job = v.calls[u.assignment - 1];
             const status = u.assignment
               ? "Assigned"
               : u.offline
@@ -180,7 +258,9 @@ export function Pages(p: Props) {
                 : "Available";
             if (
               (filter !== "All" && filter !== status) ||
-              !match(u.id + g.label(u.node))
+              (capability !== "All" &&
+                u.advanced !== (capability === "Advanced")) ||
+              !match(u.id + g.label(u.node) + (job?.location ?? ""))
             )
               return null;
             return (
@@ -191,7 +271,10 @@ export function Pages(p: Props) {
                 <div className="row between">
                   <code>{u.id}</code>
                   <span
-                    className={u.offline ? "" : u.assignment ? "amber" : "mint"}
+                    className={
+                      "badge " +
+                      (u.offline ? "closed" : u.assignment ? "amber" : "mint")
+                    }
                   >
                     {status}
                   </span>
@@ -201,6 +284,16 @@ export function Pages(p: Props) {
                   {u.assignment ? incident(u.assignment) : "No assignment"}
                 </p>
                 <p>{g.label(u.node)}</p>
+                {job && (
+                  <p className="blue">
+                    {job.type} · {job.status} ·{" "}
+                    {(job.transfer ?? job.car)?.blocked
+                      ? "Blocked"
+                      : (job.transfer ?? job.car)?.done
+                        ? "At scene"
+                        : "ETA " + duration(remaining(g, v, job))}
+                  </p>
+                )}
                 <div className="row">
                   <button onClick={() => locate(u.node)}>
                     <LocateFixed />
@@ -222,18 +315,14 @@ export function Pages(p: Props) {
         <>
           <section>
             <h4>Road conditions</h4>
+            {option("otherSignals", "Show unrelated signals")}
             <p>Select a junction on the map or search streets.</p>
             <select
               aria-label="Road segment"
               value={p.edge}
               onChange={(e) => p.setEdge(+e.target.value)}
             >
-              {[
-                edge,
-                ...g.edges
-                  .filter((e) => e.id !== p.edge && match(e.name + " " + e.id))
-                  .slice(0, 80),
-              ].map((e) => (
+              {[edge, ...roadList].map((e) => (
                 <option key={e.id} value={e.id}>
                   {e.name} · #{e.id}
                 </option>
@@ -301,21 +390,25 @@ export function Pages(p: Props) {
           </section>
           <section>
             <h4>Signals • {g.signals.size}</h4>
-            <p>Green north/south · Red east/west · Amber clearance</p>
+            <p>
+              NS / EW show the open axis. Amber holds both directions. Outlined
+              markers follow the active route. Zoom in for directional labels.
+            </p>
             {[
               ...new Set([
                 ...Object.keys(v.lights).map(Number),
-                ...Array.from(g.signals)
-                  .filter((n) => match(g.label(n)))
-                  .slice(0, 24),
+                ...Object.keys(v.restored).map(Number),
+                ...signals,
               ]),
             ].map((n) => (
               <button className="link" key={n} onClick={() => locate(n)}>
                 {g.label(n)} ·{" "}
-                {["EW", "NS"][
-                  v.lights[n]?.phase ?? normal(n, v.time, v.config)
-                ] ?? "Clearance"}{" "}
-                {v.lights[n]?.owner ? "Priority" : ""}
+                {[
+                  ...new Set([
+                    signalState(v, n).state,
+                    signalState(v, n).direction,
+                  ]),
+                ].join(" · ")}
               </button>
             ))}
           </section>
@@ -324,9 +417,10 @@ export function Pages(p: Props) {
       {page === 4 && (
         <>
           <section>
-            <h4>Synthetic capacity</h4>
+            <h4>Synthetic hospitals & capacity</h4>
+            <p>Spaces shown against the 20-space simulation limit.</p>
             <p>
-              {c.hospital >= 0
+              {c.hospital >= 0 && c.status !== "Cancelled"
                 ? "Assigned • " + facilities[c.hospital][0]
                 : destinations.length
                   ? "Fastest eligible • " + destinations[0].name
@@ -349,11 +443,31 @@ export function Pages(p: Props) {
                 </div>
                 <p>
                   {i === 1 ? "Standard only" : "Advanced & standard"} ·{" "}
-                  {d
-                    ? duration(d.plan.eta) + " travel"
-                    : "Unavailable for new assignment"}
+                  {c.hospital === i && c.status !== "Cancelled" ? (
+                    <b className="mint">
+                      Assigned destination ·{" "}
+                      {c.status === "Complete"
+                        ? "Arrived"
+                        : c.transfer?.blocked
+                          ? "Blocked"
+                          : "ETA " + duration(remaining(g, v, c))}
+                    </b>
+                  ) : d ? (
+                    "Route ETA " + duration(d.plan.eta)
+                  ) : !v.config.capacity[i] ? (
+                    "No free spaces"
+                  ) : i === 1 && c.advanced ? (
+                    "Advanced capability required"
+                  ) : (
+                    "No open route"
+                  )}
                 </p>
                 <label>
+                  <meter
+                    aria-label={name + " free spaces"}
+                    value={v.config.capacity[i]}
+                    max={20}
+                  />
                   Free spaces
                   <select
                     aria-label={name + " capacity"}
@@ -377,181 +491,35 @@ export function Pages(p: Props) {
           })}
         </>
       )}
-      {page === 5 && (
-        <>
-          <section>
-            <h4>
-              Orchestration ·{" "}
-              {prefs.enabled ? "Ollama requested" : "Offline rules"}
-            </h4>
-            <div className="pipeline">
-              {stages.map((s, i) => {
-                const l = v.logs.findLast((a) => a.stage === i);
-                return (
-                  <div key={s}>
-                    <Activity className={l ? "mint" : ""} size={15} />
-                    {s}
-                    <small>{l ? l.ms.toFixed(2) + " ms" : "Waiting"}</small>
-                  </div>
-                );
-              })}
-            </div>
-            <p>
-              Intake → assessment → road graph → ranking → operator → priority →
-              transfer → analysis
-            </p>
-          </section>
-          <div className="results">
-            {logs
-              .slice()
-              .reverse()
-              .map((l, i) => (
-                <section key={i}>
-                  <div className="row between">
-                    <strong>{stages[l.stage]}</strong>
-                    <code>{clock(l.time)}</code>
-                  </div>
-                  <p className={l.input.includes("fallback") ? "amber" : ""}>
-                    {incident(l.call)} · {l.input} → {l.output}
-                  </p>
-                  <small>{l.ms.toFixed(3)} ms</small>
-                </section>
-              ))}
-          </div>
-        </>
-      )}
-      {page === 6 && (
-        <>
-          <section>
-            <div className="row">
-              <button onClick={() => exportResults(v)}>
-                <Download />
-                Results JSON
-              </button>
-              <button onClick={() => exportResults(v, true)}>CSV</button>
-            </div>
-            <p>
-              {names[v.config.index]} · Seed {v.config.seed}
-            </p>
-          </section>
-          <section>
-            <Bars
-              title="Response • seconds"
-              rows={completed.flatMap(
-                (a) =>
-                  [
-                    [incident(a.id), a.car!.elapsed],
-                    ...(a.base?.done
-                      ? [
-                          ["Standard " + a.id, a.base.elapsed, "#779cc5"] as [
-                            string,
-                            number,
-                            string,
-                          ],
-                        ]
-                      : []),
-                  ] as [string, number, string?][],
-              )}
-            />
-            <Bars
-              title="Signal delay • seconds"
-              rows={completed.flatMap((a) => [
-                [incident(a.id), a.car!.wait],
-                ["Standard " + a.id, a.base!.wait, "#779cc5"],
-              ])}
-            />
-            <Bars
-              title="Fleet utilization • now"
-              rows={[
-                ["Assigned", occupied],
-                [
-                  "Available",
-                  v.units.filter((u) => !u.assignment && !u.offline).length,
-                ],
-                ["Offline", v.units.filter((u) => u.offline).length, "#8491a7"],
-              ]}
-            />
-            <Bars
-              title="Simulation outcomes"
-              rows={Array.from(new Set(v.calls.map((a) => a.status)), (s) => [
-                s,
-                v.calls.filter((a) => a.status === s).length,
-              ])}
-            />
-          </section>
-          <section>
-            <h4>Scenario comparison</h4>
-            <p>
-              Run the seven built-in scenarios in isolation. Each assigns the
-              fastest eligible unit at time zero.
-            </p>
-            <button
-              disabled={v.running}
-              onClick={() => {
-                if (confirm("Approve all seven simulated benchmark runs?"))
-                  send({ type: "benchmark" });
-              }}
-            >
-              Run benchmarks
-            </button>
-            {v.running && <p>Pause the mission to run benchmarks.</p>}
-            {v.benchmarks && (
-              <>
-                <p>Measured seconds · standard / optimized</p>
-                {v.benchmarks.map((r) => (
-                  <p key={r.index + "-" + r.id}>
-                    {r.name} · {r.unit}{" "}
-                    <code>
-                      {r.standard} / {r.optimized}
-                    </code>
-                  </p>
-                ))}
-                <button
-                  onClick={() => download("benchmarks.json", v.benchmarks)}
-                >
-                  Export benchmarks
-                </button>
-              </>
-            )}
-          </section>
-          {v.calls.map((a) => (
-            <section key={a.id}>
-              <h4>
-                {incident(a.id)} · {a.status}
-              </h4>
-              <Compare
-                g={g}
-                v={v}
-                c={a}
-                index={Math.max(
-                  0,
-                  a.rank.findIndex((r) => r.unit === a.unit),
-                )}
-              />
-            </section>
-          ))}
-        </>
-      )}
+      {page === 5 && <Agents v={v} search={search} />}
+      {page === 6 && <Analytics g={g} v={v} send={send} />}
       {page === 7 && (
         <>
           <section>
-            <h4>Preferences</h4>
-            {(["bright", "motion", "enabled"] as const).map((key, i) => (
-              <label key={key}>
-                <input
-                  type="checkbox"
-                  checked={prefs[key]}
-                  onChange={(e) => update({ [key]: e.target.checked })}
-                />
-                {
-                  [
-                    "Brighter map",
-                    "Smooth movement & lights",
-                    "Local Ollama for new reports",
-                  ][i]
-                }
-              </label>
-            ))}
+            <h4>Appearance</h4>
+            {option("bright", "Brighter map")}
+          </section>
+          <section>
+            <h4>Map layers</h4>
+            {option("signals", "Traffic signals")}
+            {option("otherSignals", "Unrelated signals")}
+            {option("traffic", "Congestion")}
+            {option("vehicles", "Civilian traffic")}
+            {option("alternative", "Alternative routes")}
+            {option("hospitals", "Hospitals")}
+            {option("labels", "Map labels")}
+          </section>
+          <section>
+            <h4>Animation & accessibility</h4>
+            {option("motion", "Smooth movement & lights")}
+            {option("autoCamera", "Automatic route framing")}
+          </section>
+          <section>
+            <h4>AI provider</h4>
+            {option("enabled", "Local Ollama for new reports")}
+            {!prefs.enabled && (
+              <p>Offline • deterministic extraction and ranking</p>
+            )}
             {prefs.enabled && (
               <>
                 <label>
@@ -567,6 +535,9 @@ export function Pages(p: Props) {
                 </p>
               </>
             )}
+          </section>
+          <section>
+            <h4>Simulation playback</h4>
             <label>
               Playback
               <select
@@ -602,6 +573,7 @@ export function Pages(p: Props) {
                   if (!file) return;
                   try {
                     if (file.size > 50000) throw Error();
+                    setError("");
                     reset(importConfig(await file.text(), g));
                   } catch {
                     setError(
@@ -625,7 +597,8 @@ export function Pages(p: Props) {
             </button>
           </section>
           <section>
-            <h4>Educational simulation only</h4>
+            <h4>About & limitations</h4>
+            <p>ResQ Neural · Educational simulation only</p>
             <p>
               Cannot contact emergency services, dispatch real vehicles,
               diagnose patients or control real signals. Facilities, incidents
