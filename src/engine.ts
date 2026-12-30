@@ -1,0 +1,113 @@
+import {Graph,type Plan} from './graph'
+import {fleet,facilities,type Config,type Category} from './scenarios'
+import {advance,detour,normal,vehicle,type Vehicle} from './motion'
+export type Report={text:string,type:Category,location:string,node:number,people:number|null,service:string,advanced:boolean,source:string,summary:string,explanation:string}
+export type Candidate={unit:number,route:Plan,standard:Plan}
+export type Call=Report&{id:number,status:'Review'|'Responding'|'On scene'|'Transfer'|'Complete'|'Cancelled'|'Rejected'|'Capacity hold',rank:Candidate[],excluded:string[],unit:number,hospital:number,start:number,arrival:number,car?:Vehicle,base?:Vehicle,transfer?:Vehicle,revision:number}
+export const stages=['Emergency intake','Incident assessment','Fleet availability','Route intelligence','Dispatch ranking','Green corridor','Hospital coordination','Analytics']
+export const finished=(c:Call)=>['Cancelled','Complete','Rejected'].includes(c.status)
+export type Action={type:'add',report:Report}|{type:'approve',id:number,unit:number,revision:number}|{type:'cancel'|'reject'|'reroute',id:number}|{type:'close',edge:number}|{type:'availability',unit:number}|{type:'capacity',hospital:number,value:number}
+export type Log={time:number,stage:number,input:string,output:string,ms:number,call:number}
+export class Engine{
+ time=0
+ calls:Call[]=[]
+ logs:Log[]=[]
+ units=fleet.map(u=>({...u,assignment:0}))
+ config:Config
+ graph:Graph
+ constructor(graph:Graph,config:Config){
+ this.graph=graph;this.config=structuredClone(config)
+ this.units.forEach((u,i)=>u.offline=config.offline[i])
+ }
+ log(call:number,stage:number,input:string,output:string,since=performance.now()){
+ this.logs.push({time:this.time,call,stage,input,output,ms:performance.now()-since})
+ }
+ rank(c:Call){
+ c.rank=[];c.excluded=[];c.revision++
+ for(const [i,u] of this.units.entries()){
+ if(u.offline||u.assignment||c.advanced&&!u.advanced){c.excluded.push(u.id+' • '+(u.offline?'Offline':u.assignment?'Assigned':'Standard only'));continue}
+ const route=this.graph.route(u.node,c.node,this.config),standard=this.graph.route(u.node,c.node,this.config,false)
+ if(route&&standard)c.rank.push({unit:i,route,standard})
+ else c.excluded.push(u.id+' • No open route')
+ }
+ c.rank.sort((a,b)=>a.route.eta-b.route.eta)
+ }
+ refresh(){for(const c of this.calls)if(c.status==='Review')this.rank(c)}
+ apply(a:Action){
+ const cfg=this.config
+ if(a.type==='add'){
+ const c:Call={...a.report,id:this.calls.length+1,status:'Review',start:0,arrival:-1,hospital:-1,unit:-1,rank:[],excluded:[],revision:0}
+ this.calls.push(c);this.rank(c);return
+ }
+ if(a.type==='availability'){const u=this.units[a.unit];if(!u.assignment)u.offline=!u.offline;this.refresh();return}
+ if(a.type==='capacity'){cfg.capacity[a.hospital]=a.value;return}
+ if(a.type==='close'){
+ const e=this.graph.edges[a.edge]
+ const ids=this.graph.edges.filter(x=>x.a===e.a&&x.b===e.b||x.a===e.b&&x.b===e.a).map(x=>x.id)
+ cfg.closed=cfg.closed.includes(e.id)?cfg.closed.filter(id=>!ids.includes(id)):[...new Set([...cfg.closed,...ids])]
+ for(const call of this.calls)if(call.car&&!finished(call))this.reroute(call)
+ this.refresh();return
+ }
+ const c=this.calls[a.id-1]
+ if(!c||finished(c))throw Error('Incident has closed.')
+ if(a.type==='approve'){
+ const selected=c.rank.find(x=>x.unit===a.unit)
+ if(c.status!=='Review'||!selected||a.revision!==c.revision)throw Error('Recommendation changed. Review the latest ranking.')
+ const u=this.units[a.unit]
+ u.assignment=c.id;c.unit=a.unit;c.start=this.time;c.status='Responding'
+ c.car=vehicle(selected.route,u.node);c.base=vehicle(selected.standard,u.node)
+ this.log(c.id,4,u.id,'Dispatch approved • '+u.id);this.refresh()
+ }else if(a.type==='reroute'){this.reroute(c)}
+ else{
+ if(c.unit>=0){
+ const u=this.units[c.unit];u.node=(c.transfer??c.car)!.node;u.assignment=0
+ if(c.hospital>=0)cfg.capacity[c.hospital]++
+ }
+ c.status=a.type==='reject'?'Rejected':'Cancelled'
+ this.log(c.id,4,'Operator',c.status);this.refresh()
+ }
+ }
+ reroute(c:Call){
+ const v=c.transfer??c.car
+ if(!v||v.done)return
+ detour(this.graph,v,c.transfer?facilities[c.hospital][1]:c.node,this.config,true)
+ if(c.base&&!c.base.done)detour(this.graph,c.base,c.node,this.config,false)
+ this.log(c.id,3,'Network review',v.blocked?'No route • waiting for reopening':'Route recalculated')
+ }
+ hospitals(c:Call){
+ return facilities.flatMap(([name,n],i)=>{
+ if(!this.config.capacity[i]||c.advanced&&i===1)return []
+ const plan=this.graph.route(c.node,n,this.config)
+ return plan?[{name,i,plan}]:[]
+ }).sort((a,b)=>a.plan.eta-b.plan.eta)
+ }
+ tick(){
+ this.time++
+ for(const c of this.calls){
+ if(!c.car||!c.base||c.status==='Cancelled')continue
+ const green=(node:number,axis:number)=>normal(node,this.time,this.config)===axis
+ advance(this.graph,c.base,this.config,green)
+ if(finished(c))continue
+ const u=this.units[c.unit]
+ if(c.status==='Responding'){
+ if(this.config.index===4&&this.time===c.start+12){
+ const id=c.car.plan.ids[c.car.index+3];if(id!==undefined)this.apply({type:'close',edge:id})
+ }
+ advance(this.graph,c.car,this.config,green)
+ u.node=c.car.node
+ if(c.car.done){c.arrival=this.time;c.status='On scene';this.log(c.id,7,u.id,'Arrived in '+c.car.elapsed+' s')}
+ }else if(c.transfer){
+ advance(this.graph,c.transfer,this.config,green);u.node=c.transfer.node
+ if(c.transfer.done){c.status='Complete';u.assignment=0;this.log(c.id,7,u.id,'Transfer complete • unit released');this.refresh()}
+ }else if(this.time-c.arrival>=8){
+ const hospital=this.hospitals(c)[0]
+ if(hospital){
+ this.config.capacity[hospital.i]--;c.hospital=hospital.i;c.transfer=vehicle(hospital.plan,c.node);c.status='Transfer'
+ this.log(c.id,6,'Open capacity','Transfer to '+hospital.name)
+ }else if(c.status!=='Capacity hold'){c.status='Capacity hold';this.log(c.id,6,'Capacity','No eligible destination')}
+ }
+ }
+ }
+ snapshot(){return {time:this.time,calls:this.calls,logs:this.logs,units:this.units,config:this.config}}
+}
+export type State=ReturnType<Engine['snapshot']>
