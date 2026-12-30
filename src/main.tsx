@@ -1,5 +1,94 @@
 import {createRoot} from 'react-dom/client'
+import {useEffect,useState,useRef} from 'react'
 import './style.css'
+import './console.css'
 import {Shell} from './shell'
-import {Layers,Plus,Play,RotateCcw,ChevronDown,RadioTower} from 'lucide-react'
-createRoot(document.getElementById('root')!).render(<Shell page={0} go={()=>{}} time="08:30:00" active={1} free={5} status="Engine ready"><main><section className="map"><div className="top"><button><RadioTower/>Road traffic accident<ChevronDown/></button><button><Layers/> Layers</button></div></section><aside><h2>Mission control<button><Plus/> Incident</button></h2></aside></main><footer><button className="primary"><Play/>Run scenario</button><button><RotateCcw/></button><input type="range" defaultValue={0}/><code>00:00</code></footer></Shell>)
+import {Graph} from './graph'
+import type {Land} from './cartography'
+import {CityMap,type Target} from './Map'
+import {Mission} from './Mission'
+import {Pages} from './Pages'
+import {scenario,sites,type Config} from './scenarios'
+import {readPrefs,clock,duration,type Prefs} from './common'
+import {finished} from './engine'
+import type {Command,View} from './worker'
+import {Play,Pause,RotateCcw,History,X,Mic,AudioLines} from 'lucide-react'
+
+const worker=new Worker(new URL('./worker.ts',import.meta.url),{type:'module'})
+const send=(a:Command)=>worker.postMessage(a)
+type Speech={start:()=>void,stop:()=>void,onresult:(e:{results:{transcript:string}[][]})=>void,onerror:()=>void,onend:()=>void}
+function Report({initial,close,submit,error,busy,provider}:{initial:string,close:()=>void,submit:(t:string)=>void,error:string,busy:boolean,provider:boolean}){
+ const [text,set]=useState(initial),[mic,listening]=useState(false),[warning,warn]=useState('')
+ const audio=useRef<Speech|null>(null)
+ const modal=useRef<HTMLDialogElement>(null)
+ useEffect(()=>{modal.current?.showModal();return()=>audio.current?.stop()},[])
+ const SpeechInput=(window as unknown as {webkitSpeechRecognition?:new()=>Speech}).webkitSpeechRecognition
+ function record(){
+ if(!SpeechInput)return
+ if(mic){audio.current?.stop();return}
+ if(!confirm('Your browser may process speech online. Use synthetic details only. Start microphone?'))return
+ const r=audio.current=new SpeechInput()
+ r.onresult=e=>set(e.results[0][0].transcript)
+ r.onerror=()=>warn('Speech unavailable. Type the report instead.')
+ r.onend=()=>listening(false);listening(true);r.start()
+ }
+ return <dialog ref={modal} onCancel={e=>{e.preventDefault();if(!busy)close()}}><h2>New incident<button title="Close" disabled={busy} onClick={close}><X/></button></h2>
+ <form onSubmit={e=>{e.preventDefault();submit(text)}}><p>Simulation only. Use synthetic details. No real emergency services will be contacted.</p>
+ <label>Caller report<textarea required maxLength={500} rows={4} value={text} placeholder="Collision at Union Square. Two people affected. Ambulance requested." onChange={e=>set(e.target.value)}/></label>
+ <label>Insert a known location<select value="" onChange={e=>set(text+' at '+e.target.value)}><option value="" disabled>Choose location</option>{Object.keys(sites).map(s=><option key={s}>{s}</option>)}</select></label>
+ <p>Include one event and location. You can also click the map to start a report at a junction.</p>
+ {(warning||error)&&<p role="alert" className="amber">{error||warning}</p>}
+ <div className="row between"><small>{provider?'Local Ollama + rules':'Offline rules'}</small>{SpeechInput&&<button title="Microphone" type="button" onClick={record}>{mic?<AudioLines/>:<Mic/>}</button>}<button disabled={busy} className="primary">{busy?'Analyzing…':'Analyze report'}</button></div></form></dialog>
+}
+function App(){
+ const [v,setView]=useState<View>(),[data,setData]=useState<{g:Graph,land:Land}>()
+ const [page,setPage]=useState(0),[selected,setSelected]=useState(1),[unit,chooseUnit]=useState(-1),[edge,setEdge]=useState(0)
+ const [prefs,setPrefs]=useState(readPrefs),[focus,locate]=useState<Target|null>(null),[highlight,mark]=useState(-1)
+ const [modal,open]=useState<string|null>(null),[busy,loading]=useState(false),[error,show]=useState('')
+ function go(i:number){setPage(i);mark(-1);document.querySelector('main')?.scrollTo(0,0)}
+ function select(i:number){setSelected(i);chooseUnit(-1);go(0)}
+ function create(){show('');open('')}
+ useEffect(()=>{
+ worker.onmessage=({data:m})=>{
+ if(m.view)setView(m.view)
+ if(m.error){show(m.error);loading(false)}
+ if(m.created){select(m.created);loading(false);open(null)}
+ }
+ worker.onerror=()=>show('Simulation worker failed. Reload to retry.')
+ const load=async(name:string)=>{const r=await fetch('/'+name+'.json');if(!r.ok)throw Error();return r.json()}
+ Promise.all([load('roads'),load('land')]).then(([roads,land])=>{
+ const g=new Graph(roads);setData({g,land});send({type:'init',roads,config:scenario(0)});send({type:'speed',value:prefs.speed})
+ }).catch(()=>show('Map unavailable. Check local files and retry.'))
+ },[])
+ const update=(patch:Partial<Prefs>)=>{
+ const next={...prefs,...patch};setPrefs(next)
+ if(patch.speed)send({type:'speed',value:patch.speed})
+ try{localStorage.setItem('resq1',JSON.stringify(next))}catch{show('Preferences available for this session only.')}
+ }
+ if(!v||!data)return <div className="loading">{error||'Loading San Francisco road network…'}{error&&<button onClick={()=>location.reload()}>Retry</button>}</div>
+ const {g,land}=data,c=v.calls[selected-1]??v.calls[0],index=Math.max(0,c.rank.findIndex(r=>r.unit===(c.car?c.unit:unit)))
+ const reset=(config:Config)=>{
+ if((v.time||v.calls.some(a=>a.car)||v.calls.length>v.initial.reports.length)&&!confirm('Restart the scenario and discard this run?'))return
+ show('');select(1);locate(null);send({type:'reset',config})
+ }
+ const active=v.calls.filter(a=>!finished(a)).length
+ const canPlay=v.replay||v.calls.some(a=>a.car&&(!finished(a)||a.status==='Complete'&&!a.base?.done))
+ const play=()=>{if(!canPlay){select(v.calls.find(a=>a.status==='Review')?.id??1);show('Approve a pending dispatch to run the scenario.');return}send({type:v.running?'pause':'play'})}
+ return <Shell page={page} go={go} active={active} free={v.units.filter(u=>!u.offline&&!u.assignment).length} status={v.replay?'Replay':v.running?'Engine running':v.time?'Engine paused':'Engine ready'} time={clock(v.time)}>
+ <main><CityMap {...{g,land,v,c,index,prefs,update,focus,select}} selectedEdge={edge} traffic={page===3}
+ choose={i=>i===7?create():reset(scenario(i))}
+ pick={n=>{if(page===3)setEdge(g.out.get(n)![0].id);else if(!v.replay){show('');open(' at junction '+n)}}}
+ showUnit={i=>{go(2);mark(i)}} hospital={i=>{go(4);mark(i)}}/>
+ {page===0?<Mission {...{v,g,c,index,send,create,go,select}} setIndex={i=>chooseUnit(c.rank[i].unit)}/>:<Pages key={page} {...{page,v,g,c,send,create,go,select,prefs,update,reset,edge,setEdge,highlight}} locate={node=>locate({node})}/>}</main>
+ <footer>
+ <button className="primary" onClick={play}>{v.running?<Pause/>:<Play/>}{v.running?'Pause':v.replay?'Play':v.time?'Resume':'Run scenario'}</button>
+ <button title="Reset scenario" onClick={()=>reset(v.initial)}><RotateCcw/></button>
+ <button disabled={!v.end} title={v.replay?'Return to live state':'Replay'} onClick={()=>{if(v.replay)send({type:'live'});else{send({type:'seek',value:0});send({type:'play'})}}}><History/><span>{v.replay?'Return live':'Replay'}</span></button>
+ <div className="timeline"><code>{duration(v.time)}</code><input aria-label="Timeline" type="range" disabled={!v.end} max={Math.max(1,v.end)} value={v.time} onChange={e=>send({type:'seek',value:+e.target.value})}/><code>{duration(v.end)}</code></div>
+ <div className="speeds">{[.5,1,2,5,10].map(n=><button key={n} aria-pressed={v.speed===n} onClick={()=>update({speed:n})}>{n}×</button>)}</div>
+ </footer>
+ {modal!==null&&<Report initial={modal} provider={prefs.enabled} error={error} busy={busy} close={()=>{open(null);show('')}} submit={text=>{show('');loading(true);send({type:'report',text,provider:{enabled:prefs.enabled,model:prefs.model}})}}/>}
+ {error&&modal===null&&<button role="alert" className="toast" onClick={()=>show('')}>{error}<X/></button>}
+ </Shell>
+}
+createRoot(document.getElementById('root')!).render(<App/>)

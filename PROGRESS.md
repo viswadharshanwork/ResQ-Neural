@@ -6,3 +6,4 @@
 - M3 • Model fixed ticks, recorded commands, vehicle movement and transfer lifecycle
 - M4 • Connect guarded intake, eligibility, route ranking and worker command history
 - M5 • Pair standard and priority vehicles with exclusive phased corridors
+- M6 • Integrate live dispatch console, map inspector and seven operational workspaces

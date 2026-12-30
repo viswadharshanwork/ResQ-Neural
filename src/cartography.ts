@@ -29,9 +29,9 @@ export function drawBase(ctx:CanvasRenderingContext2D,w:number,h:number,c:Camera
  for(let i=1;i<line.length;i++)p.lineTo(...g.points[line[i]])
  }
  roads.forEach((path,i)=>{
- const width=Math.max(1,[4,5,5,7,8,10,11,14][i]*z)
+ const width=Math.max(1,[6,8,8,11,13,15,17,21][i]*z)
  ctx.strokeStyle='#09121f';ctx.lineWidth=width+1.4/z;ctx.stroke(path)
- ctx.strokeStyle=['#27374b','#2b3d54','#2b3d54','#364a64','#405775','#49607b','#526985','#516988'][i];ctx.lineWidth=width;ctx.stroke(path)
+ ctx.strokeStyle=['#27374b','#314760','#314760','#405775','#4b6382','#536f90','#526985','#516988'][i];ctx.lineWidth=width;ctx.stroke(path)
  if(i>=4){ctx.strokeStyle='#1c2b40';ctx.lineWidth=width*.36;ctx.stroke(path)}
  })
  if(traffic)for(const e of g.edges){

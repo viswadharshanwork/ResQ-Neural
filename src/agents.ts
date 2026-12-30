@@ -1,3 +1,4 @@
+import {forecast} from './corridor'
 import {categories,sites,type Category} from './scenarios'
 import type {Graph} from './graph'
 import type {Report,Candidate} from './engine'
@@ -27,7 +28,7 @@ export function intake(text:string,g:Graph):Report{
  const [location,node]=locations[0]
  return {text,type,people,service,node,location,advanced:assess(type,people),source:'Offline rules',summary:'',explanation:''}
 }
-export function recommend(g:Graph,units:{id:string,node:number,assignment:number,offline:boolean,advanced:boolean}[],c:Report,config:import('./graph').Conditions){
+export function recommend(g:Graph,units:{id:string,node:number,assignment:number,offline:boolean,advanced:boolean}[],c:Report,config:import('./graph').Conditions,time=0){
  const rank:Candidate[]=[],excluded:string[]=[]
  const since=performance.now()
  const eligible=units.flatMap((u,i)=>{
@@ -38,7 +39,7 @@ export function recommend(g:Graph,units:{id:string,node:number,assignment:number
  const routed=performance.now()
  for(const unit of eligible){
  const u=units[unit],route=g.route(u.node,c.node,config),standard=g.route(u.node,c.node,config,false)
- if(route&&standard)rank.push({unit,route,standard})
+ if(route&&standard){route.eta=forecast(g,route,time,config,true).elapsed;rank.push({unit,route,standard})}
  else excluded.push(u.id+' • No open route')
  }
  const sorted=performance.now()

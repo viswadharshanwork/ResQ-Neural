@@ -27,7 +27,7 @@ export class Engine{
  this.logs.push({time:this.time,call,stage,input,output,ms:performance.now()-since})
  }
  rank(c:Call){
- const r=recommend(this.graph,this.units,c,this.config)
+ const r=recommend(this.graph,this.units,c,this.config,this.time)
  c.rank=r.rank;c.excluded=r.excluded;c.revision++
  const first=r.rank[0]
  const outputs=[r.eligible+' eligible units',r.rank.length+' reachable routes',first?this.units[first.unit].id+' fastest • '+first.route.eta+' s':'No eligible route']
