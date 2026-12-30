@@ -197,6 +197,11 @@ export function Mission({
           <p>{c.text}</p>
           <p>
             {c.source} {c.summary}
+            {c.transcript && (
+              <span className="original">
+                Original transcript · {c.transcript.join(" / ")}
+              </span>
+            )}
           </p>
         </details>
       </section>

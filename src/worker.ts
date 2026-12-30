@@ -2,12 +2,14 @@ import { benchmark, type Benchmarks } from "./benchmark";
 import { Graph, type Roads } from "./graph";
 import { Engine, type Action, type State } from "./engine";
 import { Clock, Recording } from "./clock";
-import { assess, assist, intake, recommend, type Provider } from "./agents";
+import { intake } from "./agents";
+import { reviewed, type Submission } from "./intake";
+const seen = new Set<string>();
 import { configSchema, type Config } from "./scenarios";
 export type Command =
   | { type: "init"; roads: Roads; config: Config }
   | { type: "reset"; config: Config }
-  | { type: "report"; text: string; provider: Provider }
+  | { type: "report"; submission: Submission }
   | { type: "play" | "pause" | "live" | "benchmark" }
   | { type: "seek" | "speed"; value: number }
   | { type: "act"; action: Exclude<Action, { type: "add" }> };
@@ -22,8 +24,7 @@ export type View = State & {
 let benchmarks: Benchmarks | undefined;
 let graph: Graph, engine: Engine, initial: Config, live: Engine | undefined;
 let clock = new Clock(),
-  history = new Recording<Action>(),
-  generation = 0;
+  history = new Recording<Action>();
 function publish() {
   const view: View = {
     benchmarks,
@@ -49,7 +50,7 @@ function reset(config: Config) {
     const report = intake(t, graph);
     return { report, reportStart: performance.now() - t0 };
   });
-  generation++;
+  seen.clear();
   live = undefined;
   initial = valid;
   engine = new Engine(graph, initial);
@@ -88,7 +89,7 @@ function tick() {
       clock.pause();
   }
 }
-self.onmessage = async ({ data: m }: MessageEvent<Command>) => {
+self.onmessage = ({ data: m }: MessageEvent<Command>) => {
   const started = performance.now();
   try {
     switch (m.type) {
@@ -107,33 +108,15 @@ self.onmessage = async ({ data: m }: MessageEvent<Command>) => {
         if (m.action.type === "approve") clock.start(performance.now());
         break;
       case "report": {
-        const current = generation,
-          start = performance.now();
-        const report = intake(m.text, graph);
-        report.advanced = assess(
-          report.type,
-          report.people,
-          engine.config.threshold,
-        );
-        const first = m.provider.enabled
-          ? recommend(graph, engine.units, report, engine.config, engine.time)
-              .rank[0]
-          : undefined;
-        const enriched = await assist(
-          report,
-          m.provider,
-          first
-            ? engine.units[first.unit].id + " " + first.route.eta + " seconds"
-            : "No eligible units",
-        );
-        if (generation !== current) return;
+        const report = reviewed(m.submission, graph, seen);
         if (engine.calls.length >= 12)
           throw Error("Scenario limit reached. Reset to start a new exercise.");
         act({
           type: "add",
-          report: enriched,
-          reportStart: performance.now() - start,
+          report,
+          reportStart: report.telemetry.reduce((total, e) => total + e.ms, 0),
         });
+        seen.add(m.submission.id);
         self.postMessage({ created: engine.calls.length });
         break;
       }

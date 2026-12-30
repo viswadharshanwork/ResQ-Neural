@@ -101,6 +101,14 @@ export function importConfig(raw: string, g: Graph) {
   return config;
 }
 export type Prefs = {
+  language: "auto" | "en" | "ta";
+  recognizer: "off" | "browser" | "local";
+  speak: boolean;
+  enVoice: string;
+  taVoice: string;
+  rate: number;
+  timeout: number;
+  fallback: boolean;
   autoCamera: boolean;
   otherSignals: boolean;
   panel: number;
@@ -117,6 +125,14 @@ export type Prefs = {
   labels: boolean;
 };
 export const defaults: Prefs = {
+  language: "auto",
+  recognizer: "off",
+  speak: false,
+  enVoice: "",
+  taVoice: "",
+  rate: 1,
+  timeout: 30000,
+  fallback: true,
   autoCamera: true,
   otherSignals: true,
   panel: 0,
@@ -125,7 +141,7 @@ export const defaults: Prefs = {
     typeof matchMedia === "undefined" ||
     !matchMedia("(prefers-reduced-motion: reduce)").matches,
   enabled: false,
-  model: "llama3.2",
+  model: "qwen3:4b",
   speed: 1,
   signals: true,
   traffic: false,
@@ -147,6 +163,16 @@ export function readPrefs() {
     if (!Number.isFinite(next.panel) || next.panel < 340 || next.panel > 760)
       next.panel = 0;
     if (!defaults.motion) next.motion = false;
+    if (!["auto", "en", "ta"].includes(next.language)) next.language = "auto";
+    if (!["off", "local", "browser"].includes(next.recognizer))
+      next.recognizer = "off";
+    if (
+      !Number.isInteger(next.timeout) ||
+      next.timeout < 1000 ||
+      next.timeout > 120000
+    )
+      next.timeout = 30000;
+    if (next.rate < 0.6 || next.rate > 1.5) next.rate = 1;
     return next;
   } catch {
     return defaults;

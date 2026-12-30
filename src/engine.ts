@@ -1,9 +1,12 @@
+import type { Telemetry } from "./intake";
 import { coordinate, type Lights } from "./corridor";
 import { recommend, assess } from "./agents";
 import { Graph, type Plan } from "./graph";
 import { fleet, facilities, type Config, type Category } from "./scenarios";
 import { advance, detour, normal, vehicle, type Vehicle } from "./motion";
 export type Report = {
+  transcript?: string[];
+  telemetry?: Telemetry[];
   text: string;
   type: Category;
   location: string;
@@ -156,16 +159,46 @@ export class Engine {
         excluded: [],
         revision: 0,
       };
-      this.log(
-        c.id,
-        0,
-        c.source,
-        c.type + " • " + c.location,
-        a.reportStart === undefined
-          ? undefined
-          : performance.now() - a.reportStart,
-        c.source.includes("fallback") ? "Fallback" : "Success",
-      );
+      if (c.telemetry?.length) {
+        for (const [i, t] of c.telemetry.entries()) {
+          this.logs.push({
+            time: this.time,
+            call: c.id,
+            stage: 0,
+            ms: t.ms,
+            outcome: t.mode === "Offline fallback" ? "Fallback" : "Success",
+            input: [
+              t.mode,
+              t.model,
+              t.language,
+              t.status,
+              t.inference !== null
+                ? "Inference " + t.inference.toFixed(1) + " ms"
+                : "",
+              t.speech !== null ? "Speech " + t.speech.toFixed(1) + " ms" : "",
+            ]
+              .filter(Boolean)
+              .join(" · "),
+            output:
+              "Turn " +
+              (i + 1) +
+              " · " +
+              (i === c.telemetry.length - 1
+                ? c.type + " · " + c.location
+                : "Clarification history"),
+          });
+        }
+      } else
+        this.log(
+          c.id,
+          0,
+          c.source,
+          c.type + " • " + c.location,
+          a.reportStart === undefined
+            ? undefined
+            : performance.now() - a.reportStart,
+          c.source.includes("fallback") ? "Fallback" : "Success",
+        );
       this.log(
         c.id,
         1,

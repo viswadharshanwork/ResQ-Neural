@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import "./style.css";
 import "./console.css";
 import "./refine.css";
@@ -9,150 +9,17 @@ import type { Land } from "./cartography";
 import { CityMap, type Target } from "./Map";
 import { Mission } from "./Mission";
 import { Pages } from "./Pages";
-import { scenario, sites, type Config } from "./scenarios";
+import { scenario, type Config } from "./scenarios";
 import { readPrefs, clock, duration, type Prefs } from "./common";
 import { finished } from "./engine";
 import type { Command, View } from "./worker";
-import {
-  Play,
-  Pause,
-  RotateCcw,
-  History,
-  X,
-  Mic,
-  AudioLines,
-} from "lucide-react";
+import { Play, Pause, RotateCcw, History, X } from "lucide-react";
 
 const worker = new Worker(new URL("./worker.ts", import.meta.url), {
   type: "module",
 });
 const send = (a: Command) => worker.postMessage(a);
-type Speech = {
-  start: () => void;
-  stop: () => void;
-  onresult: (e: { results: { transcript: string }[][] }) => void;
-  onerror: () => void;
-  onend: () => void;
-};
-function Report({
-  initial,
-  close,
-  submit,
-  error,
-  busy,
-  provider,
-}: {
-  initial: string;
-  close: () => void;
-  submit: (t: string) => void;
-  error: string;
-  busy: boolean;
-  provider: boolean;
-}) {
-  const [text, set] = useState(initial),
-    [mic, listening] = useState(false),
-    [warning, warn] = useState("");
-  const audio = useRef<Speech | null>(null);
-  const modal = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    modal.current?.showModal();
-    return () => audio.current?.stop();
-  }, []);
-  const SpeechInput = (
-    window as unknown as { webkitSpeechRecognition?: new () => Speech }
-  ).webkitSpeechRecognition;
-  function record() {
-    if (!SpeechInput) return;
-    if (mic) {
-      audio.current?.stop();
-      return;
-    }
-    if (
-      !confirm(
-        "Your browser may process speech online. Use synthetic details only. Start microphone?",
-      )
-    )
-      return;
-    const r = (audio.current = new SpeechInput());
-    r.onresult = (e) => set(e.results[0][0].transcript);
-    r.onerror = () => warn("Speech unavailable. Type the report instead.");
-    r.onend = () => listening(false);
-    listening(true);
-    r.start();
-  }
-  return (
-    <dialog
-      ref={modal}
-      onCancel={(e) => {
-        e.preventDefault();
-        if (!busy) close();
-      }}
-    >
-      <h2>
-        New incident
-        <button title="Close" disabled={busy} onClick={close}>
-          <X />
-        </button>
-      </h2>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit(text);
-        }}
-      >
-        <p>
-          Simulation only. Use synthetic details. No real emergency services
-          will be contacted.
-        </p>
-        <label>
-          Caller report
-          <textarea
-            required
-            maxLength={500}
-            rows={4}
-            value={text}
-            placeholder="Collision at Union Square. Two people affected. Ambulance requested."
-            onChange={(e) => set(e.target.value)}
-          />
-        </label>
-        <label>
-          Insert a known location
-          <select
-            value=""
-            onChange={(e) => set(text + " at " + e.target.value)}
-          >
-            <option value="" disabled>
-              Choose location
-            </option>
-            {Object.keys(sites).map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
-        <p>
-          Include one event and location. You can also click the map to start a
-          report at a junction.
-        </p>
-        {(warning || error) && (
-          <p role="alert" className="amber">
-            {error || warning}
-          </p>
-        )}
-        <div className="row between">
-          <small>{provider ? "Local Ollama + rules" : "Offline rules"}</small>
-          {SpeechInput && (
-            <button title="Microphone" type="button" onClick={record}>
-              {mic ? <AudioLines /> : <Mic />}
-            </button>
-          )}
-          <button disabled={busy} className="primary">
-            {busy ? "Analyzing…" : "Analyze report"}
-          </button>
-        </div>
-      </form>
-    </dialog>
-  );
-}
+import { Report } from "./Report";
 function App() {
   const [v, setView] = useState<View>(),
     [data, setData] = useState<{ g: Graph; land: Land }>();
@@ -460,20 +327,21 @@ function App() {
       {modal !== null && (
         <Report
           initial={modal}
-          provider={prefs.enabled}
+          g={g}
+          prefs={prefs}
+          update={update}
           error={error}
           busy={busy}
           close={() => {
             open(null);
             show("");
           }}
-          submit={(text) => {
+          submit={(submission) => {
             show("");
             loading(true);
             send({
               type: "report",
-              text,
-              provider: { enabled: prefs.enabled, model: prefs.model },
+              submission,
             });
           }}
         />

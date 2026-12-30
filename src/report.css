@@ -1,0 +1,288 @@
+.call label,
+.call p,
+.provider label,
+.provider p {
+  margin: 0;
+}
+.call .turns p {
+  font-size: 13px;
+}
+.call .turns div + div {
+  padding-top: 10px;
+  border-top: 1px solid var(--edge);
+}
+.call {
+  width: min(900px, 95vw);
+  max-height: 94dvh;
+  overflow: auto;
+  color: #e4edf8;
+  border-radius: 14px;
+  box-shadow: 0 24px 80px #000a;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.callHead,
+.callFoot,
+.sourceLine,
+.callTools,
+.call h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.callHead,
+.callFoot {
+  background: #111d2a;
+  padding: 15px 22px;
+  position: sticky;
+  z-index: 2;
+}
+.callHead {
+  top: 0;
+  border-bottom: 1px solid #304155;
+}
+.callHead small,
+.turns b {
+  font: 500 11px var(--mono);
+  letter-spacing: 0.09em;
+  color: var(--mint);
+}
+.call h2 {
+  font-size: 19px;
+  padding: 0;
+  border: 0;
+  line-height: 1.4;
+  margin: 0;
+}
+.callHead button,
+.callTools .primary {
+  margin-left: auto;
+}
+.headset {
+  background: #123a35;
+  color: var(--mint);
+  padding: 10px;
+  display: flex;
+  border-radius: 10px;
+}
+.headset svg {
+  width: 24px;
+  height: 24px;
+}
+.callGrid {
+  display: grid;
+  grid-template-columns: 1.11fr 1fr;
+}
+.conversation,
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px 22px;
+}
+.review {
+  background: #0e1722;
+  border-left: 1px solid var(--edge);
+  gap: 10px;
+}
+.call h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.call h3 svg {
+  color: var(--mint);
+}
+.call fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+.call .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.call label {
+  display: grid;
+  gap: 5px;
+  color: #becde0;
+  font-size: 12px;
+  min-width: 0;
+}
+.call label.unknown {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.call textarea,
+.call select,
+.call input:not([type="checkbox"]) {
+  background: #0a121d;
+  color: #e6f0ff;
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  font-size: 13px;
+}
+.call textarea {
+  line-height: 1.6;
+}
+.call input[type="checkbox"] {
+  min-height: 16px;
+  height: 16px;
+  width: 16px;
+  accent-color: var(--mint);
+}
+.call :disabled {
+  opacity: 0.63;
+}
+.callFoot {
+  bottom: 0;
+  border-top: 1px solid var(--edge);
+  justify-content: space-between;
+}
+.callFoot p {
+  max-width: 320px;
+  font-size: 12px;
+  color: #b9c9dc;
+}
+.sourceLine {
+  font: 500 12px var(--mono);
+  justify-content: space-between;
+  color: var(--blue);
+}
+.sourceLine,
+.turns,
+.validation,
+.original,
+.provider p,
+.history dd,
+.orchestration small,
+.call p {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.callTools {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.call button {
+  font-size: 12px;
+  min-height: 36px;
+}
+.turns {
+  flex: 1 1 150px;
+  min-height: 130px;
+  max-height: 255px;
+  overflow: auto;
+  border-radius: 9px;
+  background: #0a121d;
+  padding: 13px;
+  border: 1px solid var(--edge);
+}
+.turns p {
+  padding: 4px 0 10px;
+  line-height: 1.65;
+}
+.turns b:first-child:not(:only-of-type) {
+  color: var(--blue);
+}
+.validation,
+.call small:not(.callHead small) {
+  color: #adbed2;
+  font-size: 12px;
+}
+.call .amber {
+  color: #ffca79;
+}
+.call p:empty {
+  display: none;
+}
+.original {
+  display: block;
+  margin-top: 6px;
+}
+.provider {
+  display: grid;
+  gap: 10px;
+}
+.provider label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.provider select {
+  max-width: 65%;
+}
+.provider label:has([type="checkbox"]) {
+  justify-content: flex-start;
+}
+@media (max-width: 790px) {
+  .callGrid {
+    display: block;
+  }
+  .review {
+    border: 0;
+    border-top: 1px solid var(--edge);
+  }
+  .callHead,
+  .callFoot,
+  .conversation,
+  .review {
+    padding: 12px 14px;
+  }
+  .call h2 {
+    font-size: 16px;
+  }
+  .callHead small {
+    font-size: 9px;
+  }
+  .callFoot {
+    display: block;
+    position: static;
+  }
+  .callFoot p {
+    margin-bottom: 10px;
+  }
+  .callTools button {
+    padding: 8px 9px;
+    min-height: 40px;
+  }
+  .callFoot .primary {
+    width: 100%;
+  }
+  .call .pair {
+    gap: 6px;
+  }
+  .call textarea,
+  .call select,
+  .call input:not([type="checkbox"]) {
+    font-size: 14px;
+  }
+  .turns {
+    max-height: 185px;
+  }
+}
+@media (max-height: 700px) {
+  .callFoot {
+    position: static;
+  }
+}
+.call .turns:has(> div + div) {
+  flex-basis: clamp(188px, calc(94dvh - 482px), 300px);
+  max-height: 310px;
+}
+@media (max-width: 790px) {
+  .call .turns:has(> div + div) {
+    max-height: 238px;
+  }
+}
+.call .turns:focus-visible {
+  outline: 2px solid var(--mint);
+}

@@ -1,3 +1,4 @@
+import { ProviderSettings } from "./ProviderSettings";
 import { useMemo, useState } from "react";
 import {
   X,
@@ -81,7 +82,9 @@ export function Pages(p: Props) {
     [page, g, p.edge, search],
   );
   const option = (
-    key: keyof Omit<Prefs, "speed" | "model" | "panel">,
+    key: {
+      [K in keyof Prefs]: Prefs[K] extends boolean ? K : never;
+    }[keyof Prefs],
     label: string,
   ) => (
     <label key={key}>
@@ -514,28 +517,7 @@ export function Pages(p: Props) {
             {option("motion", "Smooth movement & lights")}
             {option("autoCamera", "Automatic route framing")}
           </section>
-          <section>
-            <h4>AI provider</h4>
-            {option("enabled", "Local Ollama for new reports")}
-            {!prefs.enabled && (
-              <p>Offline • deterministic extraction and ranking</p>
-            )}
-            {prefs.enabled && (
-              <>
-                <label>
-                  Model
-                  <input
-                    value={prefs.model}
-                    onChange={(e) => update({ model: e.target.value })}
-                  />
-                </label>
-                <p>
-                  127.0.0.1:11434 · Synthetic reports only. Invalid responses
-                  use offline rules.
-                </p>
-              </>
-            )}
-          </section>
+          <ProviderSettings prefs={prefs} update={update} />
           <section>
             <h4>Simulation playback</h4>
             <label>

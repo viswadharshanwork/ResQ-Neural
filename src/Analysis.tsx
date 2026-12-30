@@ -50,7 +50,10 @@ export function Agents({ v, search }: { v: View; search: string }) {
       <section className="orchestration">
         <div className="row between">
           <h4>Pipeline</h4>
-          <small>{last?.input ?? "Awaiting input"}</small>
+          <small>
+            {last?.input.split(" · ").slice(0, 2).join(" · ") ??
+              "Awaiting input"}
+          </small>
         </div>
         <div className="stages">
           {stages.map((s, i) => {
