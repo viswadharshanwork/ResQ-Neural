@@ -12,20 +12,23 @@ const page = await context.newPage(),
   errors = [];
 page.setDefaultTimeout(25000);
 page.on("pageerror", (e) => errors.push(e.stack));
+page.on("console", (m) => {
+  if (m.type() === "error") errors.push(m.text());
+});
 page.on("dialog", (d) => d.accept());
 const button = (name) => page.getByRole("button", { name, exact: true });
 const click = async (name) => button(name).click();
 const wait = async (text) =>
   page.getByText(text, { exact: true }).first().waitFor();
 const shot = async (name) =>
-  page.screenshot({ path: "screenshots/" + name + ".png" });
+  page.screenshot({ path: "screenshots/v1.1.0/after/" + name + ".png" });
 const csv = async (name) => {
   const [dl] = await Promise.all([page.waitForEvent("download"), click(name)]);
   const body = fs.readFileSync(await dl.path(), "utf8");
   assert.ok(body.length > 80);
   return body;
 };
-fs.mkdirSync("screenshots", { recursive: true });
+fs.mkdirSync("screenshots/v1.1.0/after", { recursive: true });
 try {
   const start = Date.now();
   await page.goto(process.env.RESQ_URL || "http://127.0.0.1:5173");
@@ -91,6 +94,7 @@ try {
         v.id + " " + JSON.stringify(v.nodes.map((n) => n.target).slice(0, 4)),
     ),
   );
+  assert.equal(issues.length, 0);
   await click("Layers");
   await page.getByText("Congestion", { exact: true }).click();
   await page.getByText("Congestion", { exact: true }).click();
@@ -100,6 +104,18 @@ try {
   await click("10×");
   await click("Approve dispatch");
   await wait("Responding");
+  await click("Follow ambulance");
+  await page.waitForTimeout(550);
+  assert.equal(
+    await button("Follow ambulance").getAttribute("aria-pressed"),
+    "true",
+  );
+  await page.locator("canvas[tabindex]").press("ArrowRight");
+  assert.equal(
+    await button("Follow ambulance").getAttribute("aria-pressed"),
+    "false",
+  );
+  await click("Fit active route");
   const frames = await page.evaluate(
     () =>
       new Promise((resolve) => {
@@ -124,10 +140,22 @@ try {
   assert.equal(await elapsed(), t);
   await click("Resume");
   await page
-    .getByText("Complete", { exact: true })
+    .locator(".incident .badge")
+    .filter({ hasText: "Transfer" })
+    .first()
+    .waitFor({ timeout: 65000 });
+  await page.waitForTimeout(800);
+  await shot("transfer");
+  await page
+    .locator(".incident .badge")
+    .filter({ hasText: /^Complete$/ })
     .first()
     .waitFor({ timeout: 100000 });
   await wait("Measured");
+  await page.locator(".measurements dd").first().waitFor();
+  await shot("completed");
+  const measurements = await page.locator(".measurements dd").allTextContents();
+  console.log("Mission measurements", measurements);
   await click("AI Agents");
   await page.getByPlaceholder("Search ai agents").fill("granted");
   await page
@@ -138,9 +166,38 @@ try {
   const json = JSON.parse(await csv("Results JSON"));
   console.log("results", json.results, json.elapsed);
   assert.equal(json.results[1].status, "Complete");
-  assert.ok(json.results[1].prioritized > 0);
+  const result = json.results[1];
+  assert.deepEqual(
+    [
+      result.standard_s,
+      result.response_s,
+      result.saved_s,
+      result.reduction_pct,
+      result.prioritized,
+    ],
+    [265, 212, 53, 20, 5],
+  );
+  assert.equal(
+    result.duration_s,
+    result.scene_s + result.response_s + result.transfer_s,
+  );
+  assert.equal(result.hospital_at_s, 388);
+  assert.deepEqual(measurements, [
+    result.response_m + " m",
+    result.transfer_m + " m",
+    result.mission_m + " m",
+    "08:33:32",
+    "08:36:28",
+    "06:28",
+    result.total_wait_s + " s",
+    String(result.unique_priorities),
+  ]);
+  assert.ok(json.events.some((e) => e.output === "Normal cycle restored"));
   assert.match(await csv("CSV"), /Complete/);
-  await shot("analytics");
+  await shot("measured-compact");
+  await click("Expand workspace");
+  await shot("measured-analysis");
+  await click("Compact workspace");
   await click("Run benchmarks");
   const results = JSON.parse(await csv("Export benchmarks"));
   assert.equal(results.length, 9);
@@ -149,6 +206,15 @@ try {
   await page.waitForTimeout(800);
   await click("Pause");
   assert.notEqual(await elapsed(), t);
+  await page.getByLabel("Timeline").focus();
+  await page.keyboard.press("Home");
+  await page.waitForFunction(
+    () => document.querySelector(".timeline code").textContent === "00:00",
+  );
+  await page.keyboard.press("End");
+  await page.waitForFunction(
+    () => document.querySelector(".timeline code").textContent === "06:28",
+  );
   await click("Return live");
   await click("Fleet");
   await page.getByText("Take offline", { exact: true }).first().click();
@@ -159,13 +225,11 @@ try {
   await page.getByLabel("Westside Medical capacity").selectOption("0");
   await click("Settings");
   const data = await csv("Export scenario");
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "demo.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(data),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "demo.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(data),
+  });
   await wait("Approve dispatch");
   await click("Road traffic accident");
   await click("Simultaneous incidents");
@@ -173,6 +237,11 @@ try {
   await page.getByLabel("Current incident").selectOption("2");
   await click("Approve dispatch");
   await wait("Responding");
+  await click("Reroute");
+  await page
+    .getByText(/Route recalculated|No alternative/)
+    .first()
+    .waitFor();
   await click("Cancel");
   await wait("Cancelled");
   await click("Incidents");
