@@ -1,0 +1,14 @@
+# San Francisco offline data
+
+The public JSON files are a derived OpenStreetMap database © OpenStreetMap contributors, distributed under [ODbL 1.0](public/licenses/ODbL-1.0.txt). [Attribution and upstream sources](https://www.openstreetmap.org/copyright). [BBBike San Francisco extract](https://download.bbbike.org/osm/bbbike/SanFrancisco/SanFrancisco.osm.pbf) acquired 2026-12-30 on the development machine. The origin reported a last-modified date of 2026-12-26.
+
+The development build counted 32,619 road geometry points, 14,484 directed edges, 3,201 named junction candidates, 1,072 synthetic signals, 1,635 green-space shapes, 46,903 simplified building outlines and 17 shoreline segments. Edge count includes reverse travel where permitted. Geographic coordinates use local approximate meters east and south of 37.78° N, 122.42° W, with 87,900 m per longitude degree and 111,000 m per latitude degree. The core box extends from 4.1 km west to 3.6 km east and 3.45 km north to 3.1 km south. Connecting ways can extend farther. Expect gaps at the edge.
+
+- [roads.json](public/roads.json) stores point pairs and streets as class index, one-way bit, name and ordered point indices. Reverse one-way geometry is flipped during extraction. Dijkstra and rendering use these same indices.
+- [land.json](public/land.json) stores flattened coordinate arrays for building, park and shoreline context. Small polygons are selectively retained. Coast ordering is specific to this snapshot. Labels, landmarks and district anchors are approximate.
+- The extract excludes many service and private roads. It lacks turn restrictions, lane models, temporary access restrictions and verified emergency permissions. The graph models a subset of one-way tags and vehicle classes. Distances use rounded metric coordinates. Coverage is unsuitable for navigation.
+- All units, facilities, signal placement, incidents, demand and speeds are synthetic. No hospital or caller database is included. Madurai was deferred after an unsuccessful Overpass request.
+
+## Rebuilding
+
+The runtime uses committed JSON. For maintainers, install Python and the osmium package, obtain the linked PBF, and run `py -3 scripts/extract.py SanFrancisco.osm.pbf` from the repository root in a scratch checkout with a public folder. New extracts change point indices and coastline ordering. Rebind scenario junctions, facilities and coast in the source and rerun tests before replacing this snapshot. Redistribution of modified data should retain attribution and the open database license.

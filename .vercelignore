@@ -1,0 +1,6 @@
+.research
+screenshots
+tests
+node_modules
+dist
+*.log

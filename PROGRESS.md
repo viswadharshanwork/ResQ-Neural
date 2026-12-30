@@ -8,3 +8,4 @@
 - M5 • Pair standard and priority vehicles with exclusive phased corridors
 - M6 • Integrate live dispatch console, map inspector and seven operational workspaces
 - M7 • 25 tests, strict build, lint, production Chrome workflow, five sizes and nine axe scans passed. Fixed rejection, zero-distance timing and map rendering stalls.
+- M8 • Package Windows launcher, static hosting configuration, licenses and reproducible demo guide
