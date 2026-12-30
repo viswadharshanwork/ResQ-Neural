@@ -21,3 +21,18 @@
 7. Updated the package and lockfile versions after verification. Repeated all 32 tests, lint and production build successfully. The simulation remains local. No deployment, push, AI model installation or microphone activation was performed.
 
 Hardware load and browser settings affect these samples. They cannot establish a speedup or exclude long-term leaks. Physical mobile devices, extended performance testing and manual assistive-technology testing remain unverified. Live local model and speech checks are reserved for v1.2.0.
+
+## v1.2.0 development
+- M0. Branched from clean 19a195e. All 32 tests passed. Captured eight workspaces, expanded views, intake and nine matching responses under screenshots/v1.2.0/before. Found cached Whisper Base, no Ollama service or installed language model. Requested separate approval for model and speech runtime.
+- M1. Added loopback-only installed-model discovery, strict structured extraction and bounded generation with caller cancellation. Model testing remains conditional on availability.
+- M2. Added bounded multi-turn intake, field conflicts, evidence checks, explicit operator submission and canonical worker revalidation. Conversation data remains session-only.
+- M3. Added Tamil script, Romanized Tamil, English and mixed normalization, bilingual prompts, original turns and normalized summaries. Capability is vocabulary-limited pending evaluation.
+- M4. Added a local-only Whisper adapter and optional CPU transcription server, separate consent-gated browser recognition, local voice selection and playback controls. Physical microphone access has not been attempted.
+- M5. Integrated the Emergency Call Console, provider and voice preferences, review controls, session IDs and per-turn telemetry with the existing eight-stage simulator. Updated browser scripts to require explicit confirmation.
+- M6. Added a fixed 60-case corpus, adapter and voice tests. Initial offline score 55/60. Vocabulary fixes brought the same development set to 60/60. Unavailable-service recovery matched all 52 non-rejection cases. Cached Whisper Base ran offline on four generated clips and Chrome fake audio. Tamil transcription was unreliable. No genuine Ollama response.
+- M7. Production build, TypeScript, lint and 53 tests passed. Verified all 8 workspaces and the intake console at 5 viewports. Axe returned zero violations in the workspace, dialog, review, provider and history scans. Confirmed 388 seconds through transfer with both offline intake and real connection failure. Baseline and updated simulation exports match byte for byte. Tested eSpeak playback start for English and Tamil in Chrome. No physical microphone or external recognition test.
+- M8. Saved baseline 9aa09ab, implementation 45229f1 and QA 56d9692 on release/v1.2.0. Verified all 96 local documentation links. Replayed the synthetic evaluation with identical transcripts and word error rates. Served production assets under a simulated public origin in Chrome and verified the provider guard, offline review and all seven benchmarks without outgoing calls. No public deployment or push. The local voice helper uses pre-existing cached components. No new runtime or model install was needed for speech.
+
+### Pending live verification
+
+Local package qualification covers the offline simulation and tested voice features. No model download was authorized. A live Ollama run remains open under the model availability condition in the brief. After approval, use AI_SETUP.md, run the same corpus with the approved tag, measure memory and record validated turns separately from fallback. Repeat the confirmed workflow and save genuine model history. Physical microphone testing, subjective playback quality and reliable Tamil recognition remain open.

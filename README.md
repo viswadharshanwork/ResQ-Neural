@@ -1,8 +1,8 @@
-# ResQ Neural v1.1.0
+# ResQ Neural · v1.2.0 intake update
 
 A local, map-first emergency response simulator for studying dispatch decisions and signal priority. **Educational use only.** It cannot contact emergency services, issue real assignments, provide a diagnosis or operate traffic infrastructure. Use synthetic reports.
 
-![San Francisco command center](screenshots/v1.1.0/after/command-center.png)
+![San Francisco command center](screenshots/v1.2.0/after/command-center.png)
 
 ## Run on Windows
 
@@ -33,9 +33,15 @@ Open [localhost](http://127.0.0.1:5173). With dependencies present, only the sec
 - In **AI Agents**, select a stage to inspect its dependency and filter the event history. In **Analytics**, hover or focus a bar for details. Both workspaces expand alongside the map.
 - **Incidents**, **Fleet** and **Hospitals** link records to the map. Vehicle availability and synthetic capacity changes affect subsequent dispatch and transfer decisions.
 
-## Optional assistance
+## Emergency Call Console
 
-Settings can enable an already installed Ollama model on the local loopback endpoint at port 11434. Enter its installed name and use a new synthetic report. The browser must permit the local connection. A strict schema and matching category, service, location and count gate the advisory text. Missing essential inputs go through deterministic clarification first. An invalid or unavailable model falls back to local rules. Model prose requires operator review. Routing, resource constraints and approval remain in code. Voice input appears on browsers exposing webkitSpeechRecognition and may use the browser's online speech service. No audio is saved by the application.
+Choose **New incident**. Try “Jones Street pakkathula accident aayiduchu. Rendu peru injured.” Click **Analyze report**. The console should show a collision and two affected people, then ask for an intersection. Reply “Jones and Ellis Street.” Check the structured details, correct them if needed and select **Confirm incident**. The recommendation appears for operator review. Dispatch still requires its own approval.
+
+- The console accepts up to ten synthetic turns of 500 characters each. It keeps the original text in session memory. If the count is genuinely unavailable, select **Count unknown**. Only listed places and valid map junctions can be confirmed.
+- Offline rules run by default. Optional local Ollama discovery and extraction require a compatible installed model. Live generation remains unverified. See [AI setup](AI_SETUP.md) and [measured evaluation](AI_EVALUATION.md).
+- **Typing only** is the default. Optional Whisper and eSpeak NG run locally through a separate helper. The alternative browser recognizer may send audio online and asks before starting. Use typed Tamil because recognition performed poorly. See [voice setup](VOICE_SETUP.md).
+
+![Incident review](screenshots/v1.2.0/review.png)
 
 ## Verification
 
@@ -54,13 +60,14 @@ npm.cmd run qa
 node scripts/accessibility.mjs
 node scripts/refinement.mjs
 node scripts/capture.mjs
+node scripts/intake.mjs
 ```
 
-Chrome must be installed. The browser scripts refresh [v1.1.0 screenshots](screenshots/v1.1.0/after/) and compare the benchmark download with the saved v1.0.0 results. Run them in a separate checkout to preserve your release images. The 32 automated tests cover seven scenarios, clocks, replay, model validation and fallback, unreachable routes, operator changes, measurements and signal states. See the [verification record](PROGRESS.md) and [release notes with visual comparisons](CHANGELOG.md). Vite can report non-blocking dependency annotation warnings in Zod.
+Chrome must be installed. The browser scripts refresh [v1.2.0 screenshots](screenshots/v1.2.0/) and compare the benchmark download with the saved v1.1.0 results. Run them in a separate checkout to preserve your release images. The 53 automated tests cover seven scenarios, clocks, replay, model validation and fallback, unreachable routes, operator changes, measurements and signal states. See the [verification record](PROGRESS.md) and [release notes with visual comparisons](CHANGELOG.md). Vite can report non-blocking dependency annotation warnings in Zod.
 
 ## Static release
 
-The Vite build produces **dist/**. Serve it at the site root over HTTP. Keep both data files, licenses, worker and asset chunks together. The included Vercel configuration uses npm and the Vite output directory. The app requires no hosted backend. Free hosting depends on the account and intended use under [Vercel Hobby](https://vercel.com/docs/plans/hobby) and its [fair use guidelines](https://vercel.com/docs/limits/fair-use-guidelines). The repository has local milestone commits. Publishing and deployment require separate authorization.
+The Vite build produces **dist/**. Serve it at the site root over HTTP. Keep both data files, licenses, worker and asset chunks together. The included Vercel configuration uses npm and the Vite output directory. The public build uses offline intake and requires no hosted backend. Local model and voice endpoints are restricted to loopback pages. Free hosting depends on the account and intended use under [Vercel Hobby](https://vercel.com/docs/plans/hobby) and its [fair use guidelines](https://vercel.com/docs/limits/fair-use-guidelines). The repository has local milestone commits. Publishing and deployment require separate authorization.
 
 ## Scope and evidence
 
@@ -68,5 +75,5 @@ The prototype covers central San Francisco. It uses a finite location vocabulary
 
 - [Design research](RESEARCH.md) · [Delivery plan](DEVELOPMENT_PLAN.md) · [Architecture](ARCHITECTURE.md) · [Milestones](PROGRESS.md)
 - [Algorithms and measured scenarios](SIMULATION.md) · [Data sources](DATA.md) · [Licenses and notices](THIRD_PARTY_NOTICES.md)
-- [1920×1080](screenshots/v1.1.0/after/1920x1080.png) · [1440×900](screenshots/v1.1.0/after/1440x900.png) · [1366×768](screenshots/v1.1.0/after/1366x768.png) · [Tablet](screenshots/v1.1.0/after/768x1024.png) · [Phone](screenshots/v1.1.0/after/390x844.png)
-- [Active response](screenshots/v1.1.0/after/response.png) · [Measured analytics](screenshots/v1.1.0/after/measured-analysis.png)
+- [1920×1080](screenshots/v1.2.0/after/1920x1080.png) · [1440×900](screenshots/v1.2.0/after/1440x900.png) · [1366×768](screenshots/v1.2.0/after/1366x768.png) · [Tablet](screenshots/v1.2.0/after/768x1024.png) · [Phone](screenshots/v1.2.0/after/390x844.png)
+- [Active response](screenshots/v1.2.0/after/response.png) · [Measured analytics](screenshots/v1.2.0/after/measured-analysis.png)

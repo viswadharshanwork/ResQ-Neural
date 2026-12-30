@@ -51,3 +51,9 @@ For the default scenario approved at 08:30:00, AMB-12 arrives at 08:33:32. The e
 The worker stores unrounded leg distances. Rounding each displayed measurement independently gives 2,058 m for response, 1,284 m for transfer and 3,343 m for the total. The optimized unit waits zero seconds at signals. It receives priority at five distinct intersections during response and eight across the full mission. Unique counts use the union across legs. A cancelled mission keeps only its observed progress. Missing arrival times are left blank in the export.
 
 For compatibility, `meters`, `wait_s` and `prioritized` remain response-only fields. Use `response_m`, `transfer_m`, `mission_m`, `duration_s`, `total_wait_s` and `unique_priorities` for explicit scope. The `scene_at_s` and `hospital_at_s` values count seconds from the scenario start. Duration begins at dispatch.
+
+## v1.2.0 comparison with v1.1.0
+
+The new intake layer ends at operator confirmation. The [baseline](screenshots/v1.2.0/before/benchmarks.json) and [updated production export](screenshots/v1.2.0/after/benchmarks.json) have identical bytes. Every seed, distance, wait, priority count and scene response in the preceding table remains unchanged. In particular, the two simultaneous responses are 237 / 219 s and 103 / 103 s. Conflicting approaches yield 14 / 14 s and 26 / 20 s.
+
+Two Chrome runs independently confirmed the full workflow. One used offline typed intake. The other used mixed Tamil and English, clarified the Jones and Ellis intersection and continued through visible fallback when Ollama was unavailable. Both measured 265 / 212 seconds through scene arrival and 388 seconds from dispatch to hospital release. Voice processing and model wall time are excluded from those measurements.

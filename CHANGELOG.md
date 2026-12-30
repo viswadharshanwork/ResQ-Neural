@@ -1,5 +1,13 @@
 # ResQ Neural changelog
 
+## 1.2.0 · Multilingual intake and voice
+
+- Added a multi-turn Emergency Call Console to New incident. English, Tamil, Romanized Tamil and mixed reports use bounded extraction, correction handling, explicit unknown counts, a map location selector and a separate confirmation step.
+- Added local model discovery, provider testing, schema-constrained inference, cancellation, timeout and configurable fallback. Each confirmed turn records its mode, validation outcome and available timings. Offline processing remains the default.
+- Added optional Whisper transcription, consent-gated browser recognition, local English and Tamil eSpeak playback, speech rate and local browser voices.
+- All seven scenarios and the 388-second default mission matched the prior release. [Test evidence](AI_EVALUATION.md) includes unsuccessful Tamil transcriptions. Use typed Tamil. Physical microphone, audible quality and genuine Ollama inference remain unverified. The local model download is pending approval.
+- [Previous dialog](screenshots/v1.2.0/before/new-incident.png) · [Console](screenshots/v1.2.0/console.png) · [English](screenshots/v1.2.0/english.png) · [Tamil](screenshots/v1.2.0/tamil.png) · [Review](screenshots/v1.2.0/review.png) · [Settings](screenshots/v1.2.0/provider.png) · [Fallback](screenshots/v1.2.0/fallback.png) · [Actual fallback history](screenshots/v1.2.0/fallback-history.png) · [Mobile](screenshots/v1.2.0/console-390.png) · [Mobile review](screenshots/v1.2.0/mobile-review.png) · [Synthetic voice fixture](screenshots/v1.2.0/voice-fixture.png) · [Local voices](screenshots/v1.2.0/voices.png)
+
 ## 1.1.0 · Local refinement release
 
 All nine paired scene responses across seven scenarios match v1.0.0. In the default example, standard response takes 265 simulated seconds and optimized response takes 212. The 53-second saving means **20% shorter response time**. [Scenario results, invariants and exports](SIMULATION.md#v110-regression-check)
