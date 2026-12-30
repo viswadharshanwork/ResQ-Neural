@@ -1,2 +1,5 @@
-import ts from 'typescript-eslint'
-export default [...ts.configs.recommended,{rules:{'@typescript-eslint/no-unused-vars':'off'}}]
+import ts from "typescript-eslint";
+export default [
+  ...ts.configs.recommended,
+  { rules: { "@typescript-eslint/no-unused-vars": "off" } },
+];
