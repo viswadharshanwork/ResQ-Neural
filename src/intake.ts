@@ -162,6 +162,7 @@ export async function analyze(
   options: Options,
   signal: AbortSignal,
   speech: number | null = null,
+  observe?: (response: Awaited<ReturnType<typeof infer>>) => void,
 ) {
   const start = performance.now(),
     r = extract(raw, g);
@@ -185,6 +186,7 @@ export async function analyze(
         options.model,
         AbortSignal.any([signal, timeout]),
       );
+      observe?.(response);
       meta.inference = response.ms;
       r.facts = validateEvidence(r, response.data, raw);
       meta.mode = "Ollama";

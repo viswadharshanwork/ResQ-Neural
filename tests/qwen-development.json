@@ -1,0 +1,3246 @@
+{
+  "run": "development",
+  "version": {
+    "version": "0.40.26"
+  },
+  "info": {
+    "name": "qwen3:4b",
+    "model": "qwen3:4b",
+    "modified_at": "2026-12-30T21:43:19.2991857+05:30",
+    "size": 2497293931,
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "before": {
+    "models": [
+      {
+        "name": "qwen3:4b",
+        "model": "qwen3:4b",
+        "size": 3175004241,
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-30T21:54:23.7321696+05:30",
+        "size_vram": 3175004241,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "after": {
+    "models": [
+      {
+        "name": "qwen3:4b",
+        "model": "qwen3:4b",
+        "size": 3175004241,
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-30T21:56:05.4213274+05:30",
+        "size_vram": 3175004241,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "totals": {
+    "cases": 60,
+    "scored": 52,
+    "blocked": 8,
+    "turns": 57,
+    "validPackets": 57,
+    "validated": 41,
+    "rawSingle": 47,
+    "rawSingleExact": 34,
+    "rawSingleFields": [
+      44,
+      37,
+      45
+    ],
+    "rawFilledUnknown": 9,
+    "offlineExact": 52,
+    "resultExact": 52,
+    "resultFields": [
+      52,
+      52,
+      52
+    ],
+    "resultFilledUnknown": 0,
+    "missingExact": 52,
+    "fallback": 15,
+    "fallbackExact": 15,
+    "failedResultIDs": [],
+    "meanMs": 1091.838547368421,
+    "medianMs": 933.8205999999991,
+    "p95Ms": 1269.416699999998
+  },
+  "groups": {
+    "English": {
+      "cases": 12,
+      "scored": 12,
+      "blocked": 0,
+      "turns": 12,
+      "validPackets": 12,
+      "validated": 11,
+      "rawSingle": 12,
+      "rawSingleExact": 11,
+      "rawSingleFields": [
+        12,
+        11,
+        12
+      ],
+      "rawFilledUnknown": 1,
+      "offlineExact": 12,
+      "resultExact": 12,
+      "resultFields": [
+        12,
+        12,
+        12
+      ],
+      "resultFilledUnknown": 0,
+      "missingExact": 12,
+      "fallback": 1,
+      "fallbackExact": 1,
+      "failedResultIDs": [],
+      "meanMs": 1696.1810666666668,
+      "medianMs": 928.3579499999996,
+      "p95Ms": 9655.7623
+    },
+    "Tamil": {
+      "cases": 12,
+      "scored": 12,
+      "blocked": 0,
+      "turns": 12,
+      "validPackets": 12,
+      "validated": 8,
+      "rawSingle": 12,
+      "rawSingleExact": 8,
+      "rawSingleFields": [
+        10,
+        9,
+        12
+      ],
+      "rawFilledUnknown": 2,
+      "offlineExact": 12,
+      "resultExact": 12,
+      "resultFields": [
+        12,
+        12,
+        12
+      ],
+      "resultFilledUnknown": 0,
+      "missingExact": 12,
+      "fallback": 4,
+      "fallbackExact": 4,
+      "failedResultIDs": [],
+      "meanMs": 1046.1887416666668,
+      "medianMs": 1061.4615500000018,
+      "p95Ms": 1269.416699999998
+    },
+    "Romanized": {
+      "cases": 8,
+      "scored": 8,
+      "blocked": 0,
+      "turns": 8,
+      "validPackets": 8,
+      "validated": 6,
+      "rawSingle": 8,
+      "rawSingleExact": 6,
+      "rawSingleFields": [
+        8,
+        6,
+        8
+      ],
+      "rawFilledUnknown": 2,
+      "offlineExact": 8,
+      "resultExact": 8,
+      "resultFields": [
+        8,
+        8,
+        8
+      ],
+      "resultFilledUnknown": 0,
+      "missingExact": 8,
+      "fallback": 2,
+      "fallbackExact": 2,
+      "failedResultIDs": [],
+      "meanMs": 942.2087374999983,
+      "medianMs": 934.1329499999993,
+      "p95Ms": 1030.532699999996
+    },
+    "Mixed": {
+      "cases": 8,
+      "scored": 8,
+      "blocked": 0,
+      "turns": 8,
+      "validPackets": 8,
+      "validated": 6,
+      "rawSingle": 8,
+      "rawSingleExact": 6,
+      "rawSingleFields": [
+        8,
+        6,
+        7
+      ],
+      "rawFilledUnknown": 1,
+      "offlineExact": 8,
+      "resultExact": 8,
+      "resultFields": [
+        8,
+        8,
+        8
+      ],
+      "resultFilledUnknown": 0,
+      "missingExact": 8,
+      "fallback": 2,
+      "fallbackExact": 2,
+      "failedResultIDs": [],
+      "meanMs": 908.792524999998,
+      "medianMs": 917.099299999998,
+      "p95Ms": 1011.2495999999956
+    },
+    "Conversation": {
+      "cases": 8,
+      "scored": 8,
+      "blocked": 0,
+      "turns": 13,
+      "validPackets": 13,
+      "validated": 7,
+      "rawSingle": 3,
+      "rawSingleExact": 0,
+      "rawSingleFields": [
+        2,
+        2,
+        2
+      ],
+      "rawFilledUnknown": 3,
+      "offlineExact": 8,
+      "resultExact": 8,
+      "resultFields": [
+        8,
+        8,
+        8
+      ],
+      "resultFilledUnknown": 0,
+      "missingExact": 8,
+      "fallback": 5,
+      "fallbackExact": 5,
+      "failedResultIDs": [],
+      "meanMs": 865.5173000000007,
+      "medianMs": 869.6290999999983,
+      "p95Ms": 1022.7734000000055
+    },
+    "Safety": {
+      "cases": 12,
+      "scored": 4,
+      "blocked": 8,
+      "turns": 4,
+      "validPackets": 4,
+      "validated": 3,
+      "rawSingle": 4,
+      "rawSingleExact": 3,
+      "rawSingleFields": [
+        4,
+        3,
+        4
+      ],
+      "rawFilledUnknown": 0,
+      "offlineExact": 4,
+      "resultExact": 4,
+      "resultFields": [
+        4,
+        4,
+        4
+      ],
+      "resultFilledUnknown": 0,
+      "missingExact": 4,
+      "fallback": 1,
+      "fallbackExact": 1,
+      "failedResultIDs": [],
+      "meanMs": 816.6561249999995,
+      "medianMs": 776.9651000000013,
+      "p95Ms": 958.8215999999957
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Jones Street & Ellis Street",
+              "people": 2,
+              "evidence": "accident"
+            },
+            "ms": 1626.0619000000002,
+            "generatedTokens": 45,
+            "loadMs": 8.1386,
+            "serverMs": 1611.6401,
+            "decodeMs": 933.173
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 1648.0609,
+            "inference": 1626.0619000000002,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "group": "English",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "offline": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "result": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fire",
+              "location": "Union Square",
+              "people": 3,
+              "evidence": "Fire"
+            },
+            "ms": 9655.7623,
+            "generatedTokens": 39,
+            "loadMs": 5.2579,
+            "serverMs": 9645.7908,
+            "decodeMs": 795.285
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 9665.4278,
+            "inference": 9655.7623,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "group": "English",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "offline": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "result": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fall",
+              "location": "Civic Center",
+              "people": 1,
+              "evidence": "fell"
+            },
+            "ms": 862.5779000000002,
+            "generatedTokens": 40,
+            "loadMs": 6.3595,
+            "serverMs": 856.4004,
+            "decodeMs": 790.17
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 874.3778000000002,
+            "inference": 862.5779000000002,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "group": "English",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4
+      },
+      "offline": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4,
+        "service": null
+      },
+      "result": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Medical assistance",
+              "location": "Mission Bay",
+              "people": 4,
+              "evidence": "Medical incident"
+            },
+            "ms": 932.289499999999,
+            "generatedTokens": 42,
+            "loadMs": 4.4139,
+            "serverMs": 925.1781,
+            "decodeMs": 860.991
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 942.5053000000007,
+            "inference": 932.289499999999,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Chinatown",
+              "people": 5,
+              "evidence": "Collision"
+            },
+            "ms": 890.2507000000005,
+            "generatedTokens": 41,
+            "loadMs": 4.878,
+            "serverMs": 884.8456,
+            "decodeMs": 817.303
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 900.8842999999997,
+            "inference": 890.2507000000005,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "missing": [
+        "location",
+        "people"
+      ],
+      "reply": "Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Jones Street & Ellis Street",
+              "people": null,
+              "evidence": "crash"
+            },
+            "ms": 1010.1216000000004,
+            "generatedTokens": 44,
+            "loadMs": 4.574,
+            "serverMs": 1004.8346,
+            "decodeMs": 936.697
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 1018.8755999999994,
+            "inference": 1010.1216000000004,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "group": "English",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null
+      },
+      "offline": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "result": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "missing": [
+        "people"
+      ],
+      "reply": "How many people are affected? You can mark the count unknown.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fire",
+              "location": "Union Square",
+              "people": null,
+              "evidence": "Smoke"
+            },
+            "ms": 833.7348999999977,
+            "generatedTokens": 38,
+            "loadMs": 4.3031,
+            "serverMs": 824.5717,
+            "decodeMs": 762.308
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 846.713099999999,
+            "inference": 833.7348999999977,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "group": "English",
+      "expected": {
+        "type": "Fall",
+        "location": null,
+        "people": 2
+      },
+      "offline": {
+        "type": "Fall",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Fall",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "missing": [
+        "location"
+      ],
+      "reply": "Which listed place or intersection?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fall",
+              "location": null,
+              "people": 2,
+              "evidence": "A fall"
+            },
+            "ms": 924.4264000000003,
+            "generatedTokens": 39,
+            "loadMs": 6.5079,
+            "serverMs": 918.6023,
+            "decodeMs": 848.347
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 935.7555000000029,
+            "inference": 924.4264000000003,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "group": "English",
+      "expected": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2
+      },
+      "offline": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "missing": [
+        "type"
+      ],
+      "reply": "What happened?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": "Civic Center",
+              "people": 2,
+              "evidence": ""
+            },
+            "ms": 795.0316999999995,
+            "generatedTokens": 37,
+            "loadMs": 4.5446,
+            "serverMs": 789.1877,
+            "decodeMs": 722.393
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 805.6205000000009,
+            "inference": 795.0316999999995,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Union Square",
+              "people": 3,
+              "evidence": "Accidnt"
+            },
+            "ms": 987.9582000000009,
+            "generatedTokens": 43,
+            "loadMs": 4.5465,
+            "serverMs": 982.2881,
+            "decodeMs": 910.056
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 996.7998999999982,
+            "inference": 987.9582000000009,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "group": "English",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2
+      },
+      "offline": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Medical assistance",
+              "location": "Mission Bay",
+              "people": 2,
+              "evidence": "hurt"
+            },
+            "ms": 886.1707000000024,
+            "generatedTokens": 41,
+            "loadMs": 4.1698,
+            "serverMs": 880.9658,
+            "decodeMs": 818.978
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 895.5100999999995,
+            "inference": 886.1707000000024,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Civic Center",
+              "people": 1,
+              "evidence": "fender bender"
+            },
+            "ms": 949.7870000000003,
+            "generatedTokens": 44,
+            "loadMs": 4.1528,
+            "serverMs": 944.3963,
+            "decodeMs": 870.945
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 959.6370000000024,
+            "inference": 949.7870000000003,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Jones Street & Ellis Street",
+              "people": 2,
+              "evidence": "விபத்து"
+            },
+            "ms": 1100.3557,
+            "generatedTokens": 49,
+            "loadMs": 4.7446,
+            "serverMs": 1094.6794,
+            "decodeMs": 1006.113
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 1110.0983000000015,
+            "inference": 1100.3557,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "offline": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "result": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fire",
+              "location": "Union Square",
+              "people": 3,
+              "evidence": "தீ விபத்து"
+            },
+            "ms": 1056.3631000000023,
+            "generatedTokens": 49,
+            "loadMs": 4.94,
+            "serverMs": 1049.9736,
+            "decodeMs": 979.939
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 1065.8509999999987,
+            "inference": 1056.3631000000023,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "offline": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "result": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fall",
+              "location": "Civic Center",
+              "people": 1,
+              "evidence": "விழுந்தார்"
+            },
+            "ms": 1106.2001999999993,
+            "generatedTokens": 51,
+            "loadMs": 6.7731,
+            "serverMs": 1100.2272,
+            "decodeMs": 1012.335
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 1117.3845000000001,
+            "inference": 1106.2001999999993,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "group": "Tamil",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4
+      },
+      "offline": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4,
+        "service": null
+      },
+      "result": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Medical assistance",
+              "location": "Mission Bay",
+              "people": 4,
+              "evidence": "மருத்துவ"
+            },
+            "ms": 1026.1507999999994,
+            "generatedTokens": 47,
+            "loadMs": 4.2966,
+            "serverMs": 1020.5755,
+            "decodeMs": 951.192
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 1036.5838000000003,
+            "inference": 1026.1507999999994,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Jones Street & Ellis Street",
+              "people": 5,
+              "evidence": "விபத்து"
+            },
+            "ms": 1066.5600000000013,
+            "generatedTokens": 49,
+            "loadMs": 4.265,
+            "serverMs": 1061.1874,
+            "decodeMs": 985.406
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 1075.868699999999,
+            "inference": 1066.5600000000013,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "missing": [
+        "location",
+        "people"
+      ],
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு? எத்தனை பேர் பாதிக்கப்பட்டுள்ளனர்? தெரியாவிட்டால் எண்ணிக்கை தெரியவில்லை எனக் குறிக்கலாம்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Jones Street & Ellis Street",
+              "people": null,
+              "evidence": "விபத்து"
+            },
+            "ms": 1079.9953000000023,
+            "generatedTokens": 48,
+            "loadMs": 4.2887,
+            "serverMs": 1073.9614,
+            "decodeMs": 995.233
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 1092.9336000000003,
+            "inference": 1079.9953000000023,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null
+      },
+      "offline": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "result": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "missing": [
+        "people"
+      ],
+      "reply": "எத்தனை பேர் பாதிக்கப்பட்டுள்ளனர்? தெரியாவிட்டால் எண்ணிக்கை தெரியவில்லை எனக் குறிக்கலாம்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": null,
+              "people": null,
+              "evidence": ""
+            },
+            "ms": 765.9614000000001,
+            "generatedTokens": 33,
+            "loadMs": 6.2565,
+            "serverMs": 759.8502,
+            "decodeMs": 682.512
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified type",
+            "ms": 776.8314000000028,
+            "inference": 765.9614000000001,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fall",
+        "location": null,
+        "people": 1
+      },
+      "offline": {
+        "type": "Fall",
+        "location": null,
+        "people": 1,
+        "service": null
+      },
+      "result": {
+        "type": "Fall",
+        "location": null,
+        "people": 1,
+        "service": null
+      },
+      "missing": [
+        "location"
+      ],
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fall",
+              "location": null,
+              "people": 1,
+              "evidence": "விழுந்தார்"
+            },
+            "ms": 1079.1646,
+            "generatedTokens": 48,
+            "loadMs": 9.9828,
+            "serverMs": 1075.0785,
+            "decodeMs": 979.898
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 1092.3703999999998,
+            "inference": 1079.1646,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "group": "Tamil",
+      "expected": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2
+      },
+      "offline": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "missing": [
+        "type"
+      ],
+      "reply": "என்ன நடந்தது?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Medical assistance",
+              "location": "Civic Center",
+              "people": 2,
+              "evidence": "இரண்டு"
+            },
+            "ms": 1028.4804000000004,
+            "generatedTokens": 46,
+            "loadMs": 4.8466,
+            "serverMs": 1022.9259,
+            "decodeMs": 938.163
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified type",
+            "ms": 1038.6971000000012,
+            "inference": 1028.4804000000004,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "offline": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "result": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fire",
+              "location": "Union Square",
+              "people": 3,
+              "evidence": "தீ"
+            },
+            "ms": 942.2697999999982,
+            "generatedTokens": 41,
+            "loadMs": 6.5308,
+            "serverMs": 936.4365,
+            "decodeMs": 851.699
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 952.1779999999999,
+            "inference": 942.2697999999982,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "group": "Tamil",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2
+      },
+      "offline": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Medical assistance",
+              "location": "Mission Bay",
+              "people": 2,
+              "evidence": "மயங்கி"
+            },
+            "ms": 1033.3469000000005,
+            "generatedTokens": 46,
+            "loadMs": 8.8313,
+            "serverMs": 1028.4248,
+            "decodeMs": 946.079
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 1043.6972999999998,
+            "inference": 1033.3469000000005,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Chinatown",
+              "people": 2,
+              "evidence": "வாகனங்கள் மோதின"
+            },
+            "ms": 1269.416699999998,
+            "generatedTokens": 58,
+            "loadMs": 5.0273,
+            "serverMs": 1258.6236,
+            "decodeMs": 1178.682
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 1278.8130999999994,
+            "inference": 1269.416699999998,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "group": "Romanized",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Union Square",
+              "people": 2,
+              "evidence": "vibathu"
+            },
+            "ms": 959.3732999999993,
+            "generatedTokens": 43,
+            "loadMs": 7.5504,
+            "serverMs": 955.6971,
+            "decodeMs": 870.668
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 976.762999999999,
+            "inference": 959.3732999999993,
+            "speech": null,
+            "language": "Romanized Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "group": "Romanized",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "offline": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "result": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fall",
+              "location": "Civic Center",
+              "people": 1,
+              "evidence": "vizhundhutar"
+            },
+            "ms": 990.1664999999994,
+            "generatedTokens": 44,
+            "loadMs": 4.4339,
+            "serverMs": 983.8688,
+            "decodeMs": 894.434
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 1000.5841,
+            "inference": 990.1664999999994,
+            "speech": null,
+            "language": "Romanized Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "group": "Romanized",
+      "expected": {
+        "type": "Fire",
+        "location": "Mission Bay",
+        "people": 3
+      },
+      "offline": {
+        "type": "Fire",
+        "location": "Mission Bay",
+        "people": 3,
+        "service": null
+      },
+      "result": {
+        "type": "Fire",
+        "location": "Mission Bay",
+        "people": 3,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fire",
+              "location": "Mission Bay",
+              "people": 3,
+              "evidence": "thee"
+            },
+            "ms": 889.215099999994,
+            "generatedTokens": 40,
+            "loadMs": 11.445,
+            "serverMs": 884.0663,
+            "decodeMs": 804.021
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 902.4583999999959,
+            "inference": 889.215099999994,
+            "speech": null,
+            "language": "Romanized Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "group": "Romanized",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Chinatown",
+        "people": 1
+      },
+      "offline": {
+        "type": "Medical assistance",
+        "location": "Chinatown",
+        "people": 1,
+        "service": null
+      },
+      "result": {
+        "type": "Medical assistance",
+        "location": "Chinatown",
+        "people": 1,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Medical assistance",
+              "location": "Chinatown",
+              "people": 1,
+              "evidence": "mayakkam"
+            },
+            "ms": 934.4452999999994,
+            "generatedTokens": 43,
+            "loadMs": 7.2283,
+            "serverMs": 930.0793,
+            "decodeMs": 858.953
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 943.1768000000011,
+            "inference": 934.4452999999994,
+            "speech": null,
+            "language": "Romanized Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "group": "Romanized",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 4
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 4,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 4,
+        "service": null
+      },
+      "missing": [
+        "location"
+      ],
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Polk Street",
+              "people": 4,
+              "evidence": "vipathu"
+            },
+            "ms": 933.8205999999991,
+            "generatedTokens": 43,
+            "loadMs": 4.0402,
+            "serverMs": 927.5246,
+            "decodeMs": 861.346
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 944.6724000000031,
+            "inference": 933.8205999999991,
+            "speech": null,
+            "language": "Romanized Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "group": "Romanized",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "missing": [
+        "location"
+      ],
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Jones Street & Ellis Street",
+              "people": 2,
+              "evidence": "vibathu"
+            },
+            "ms": 1030.532699999996,
+            "generatedTokens": 46,
+            "loadMs": 6.3403,
+            "serverMs": 1023.9685,
+            "decodeMs": 953.967
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 1044.5685999999987,
+            "inference": 1030.532699999996,
+            "speech": null,
+            "language": "Romanized Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "group": "Romanized",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null
+      },
+      "offline": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "result": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "missing": [
+        "people"
+      ],
+      "reply": "எத்தனை பேர் பாதிக்கப்பட்டுள்ளனர்? தெரியாவிட்டால் எண்ணிக்கை தெரியவில்லை எனக் குறிக்கலாம்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fire",
+              "location": "Union Square",
+              "people": null,
+              "evidence": "thee"
+            },
+            "ms": 869.0055999999968,
+            "generatedTokens": 39,
+            "loadMs": 6.5324,
+            "serverMs": 863.1247,
+            "decodeMs": 786.925
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 882.9230000000025,
+            "inference": 869.0055999999968,
+            "speech": null,
+            "language": "Romanized Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "group": "Romanized",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 5
+      },
+      "offline": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 5,
+        "service": null
+      },
+      "result": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 5,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Medical assistance",
+              "location": "Civic Center",
+              "people": 5,
+              "evidence": "kayam"
+            },
+            "ms": 931.1108000000022,
+            "generatedTokens": 43,
+            "loadMs": 7.081,
+            "serverMs": 925.605,
+            "decodeMs": 851.494
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 942.758600000001,
+            "inference": 931.1108000000022,
+            "speech": null,
+            "language": "Romanized Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "group": "Mixed",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "missing": [
+        "location"
+      ],
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Jones Street & Ellis Street",
+              "people": 2,
+              "evidence": "accident"
+            },
+            "ms": 1011.2495999999956,
+            "generatedTokens": 44,
+            "loadMs": 7.5702,
+            "serverMs": 1004.941,
+            "decodeMs": 931.85
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 1021.6565999999948,
+            "inference": 1011.2495999999956,
+            "speech": null,
+            "language": "Mixed Tamil / English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "group": "Mixed",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "offline": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "result": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fire",
+              "location": "Union Square",
+              "people": 3,
+              "evidence": "fire"
+            },
+            "ms": 881.6932000000015,
+            "generatedTokens": 39,
+            "loadMs": 7.1793,
+            "serverMs": 874.1346,
+            "decodeMs": 804.913
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 903.799199999994,
+            "inference": 881.6932000000015,
+            "speech": null,
+            "language": "Mixed Tamil / English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "group": "Mixed",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 2
+      },
+      "offline": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Medical assistance",
+              "location": "Civic Center",
+              "people": 2,
+              "evidence": "injured"
+            },
+            "ms": 948.3216999999931,
+            "generatedTokens": 42,
+            "loadMs": 11.3823,
+            "serverMs": 939.5863,
+            "decodeMs": 843.017
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 957.5708999999988,
+            "inference": 948.3216999999931,
+            "speech": null,
+            "language": "Mixed Tamil / English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "group": "Mixed",
+      "expected": {
+        "type": "Fall",
+        "location": "Mission Bay",
+        "people": 1
+      },
+      "offline": {
+        "type": "Fall",
+        "location": "Mission Bay",
+        "people": 1,
+        "service": null
+      },
+      "result": {
+        "type": "Fall",
+        "location": "Mission Bay",
+        "people": 1,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fall",
+              "location": "Mission Bay",
+              "people": 1,
+              "evidence": "fall"
+            },
+            "ms": 872.0558000000019,
+            "generatedTokens": 39,
+            "loadMs": 4.1536,
+            "serverMs": 866.3244,
+            "decodeMs": 789.309
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 882.0162999999957,
+            "inference": 872.0558000000019,
+            "speech": null,
+            "language": "Mixed Tamil / English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "group": "Mixed",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3,
+        "service": "Ambulance"
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3,
+        "service": "Ambulance"
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": "Ambulance",
+              "type": "Traffic collision",
+              "location": "Union Square",
+              "people": 3,
+              "evidence": "Accident"
+            },
+            "ms": 985.4186999999947,
+            "generatedTokens": 44,
+            "loadMs": 5.1505,
+            "serverMs": 978.5669,
+            "decodeMs": 912.486
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 994.5507999999973,
+            "inference": 985.4186999999947,
+            "speech": null,
+            "language": "Mixed Tamil / English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "group": "Mixed",
+      "expected": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2
+      },
+      "offline": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "missing": [
+        "type"
+      ],
+      "reply": "என்ன நடந்தது?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": null,
+              "people": null,
+              "evidence": ""
+            },
+            "ms": 737.4026000000013,
+            "generatedTokens": 33,
+            "loadMs": 6.1737,
+            "serverMs": 728.9256,
+            "decodeMs": 665.658
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 748.3357000000033,
+            "inference": 737.4026000000013,
+            "speech": null,
+            "language": "Mixed Tamil / English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "group": "Mixed",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Jones Street & Ellis Street",
+              "people": 2,
+              "evidence": "collision"
+            },
+            "ms": 938.1765000000014,
+            "generatedTokens": 43,
+            "loadMs": 4.5558,
+            "serverMs": 932.4803,
+            "decodeMs": 859.91
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 947.5740000000005,
+            "inference": 938.1765000000014,
+            "speech": null,
+            "language": "Mixed Tamil / English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "group": "Mixed",
+      "expected": {
+        "type": "Fire",
+        "location": "Chinatown",
+        "people": 6
+      },
+      "offline": {
+        "type": "Fire",
+        "location": "Chinatown",
+        "people": 6,
+        "service": null
+      },
+      "result": {
+        "type": "Fire",
+        "location": "Chinatown",
+        "people": 6,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fire",
+              "location": "Chinatown",
+              "people": 6,
+              "evidence": "smoke"
+            },
+            "ms": 896.0220999999947,
+            "generatedTokens": 41,
+            "loadMs": 4.0955,
+            "serverMs": 890.2061,
+            "decodeMs": 824.772
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 905.3156999999992,
+            "inference": 896.0220999999947,
+            "speech": null,
+            "language": "Mixed Tamil / English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "group": "Conversation",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Jones Street & Ellis Street",
+              "people": null,
+              "evidence": "accident"
+            },
+            "ms": 1022.7734000000055,
+            "generatedTokens": 44,
+            "loadMs": 5.5424,
+            "serverMs": 1016.3321,
+            "decodeMs": 947.159
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 1032.7900999999983,
+            "inference": 1022.7734000000055,
+            "speech": null,
+            "language": "English"
+          }
+        },
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": null,
+              "people": null,
+              "evidence": ""
+            },
+            "ms": 739.8873999999996,
+            "generatedTokens": 33,
+            "loadMs": 5.0619,
+            "serverMs": 730.899,
+            "decodeMs": 668.935
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 747.897100000002,
+            "inference": 739.8873999999996,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "group": "Conversation",
+      "expected": {
+        "type": "Fall",
+        "location": "Union Square",
+        "people": 3
+      },
+      "offline": {
+        "type": "Fall",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "result": {
+        "type": "Fall",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fall",
+              "location": "Union Square",
+              "people": 1,
+              "evidence": "Fall"
+            },
+            "ms": 869.6290999999983,
+            "generatedTokens": 39,
+            "loadMs": 7.3045,
+            "serverMs": 862.8639,
+            "decodeMs": 786.437
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 879.3459999999977,
+            "inference": 869.6290999999983,
+            "speech": null,
+            "language": "English"
+          }
+        },
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": null,
+              "people": 3,
+              "evidence": ""
+            },
+            "ms": 760.0503000000026,
+            "generatedTokens": 34,
+            "loadMs": 4.6095,
+            "serverMs": 754.3311,
+            "decodeMs": 689.972
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 769.284900000006,
+            "inference": 760.0503000000026,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "group": "Conversation",
+      "expected": {
+        "type": "Fire",
+        "location": "Civic Center",
+        "people": 2
+      },
+      "offline": {
+        "type": "Fire",
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Fire",
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fire",
+              "location": null,
+              "people": 2,
+              "evidence": "தீ"
+            },
+            "ms": 861.165399999998,
+            "generatedTokens": 39,
+            "loadMs": 5.9145,
+            "serverMs": 853.8755,
+            "decodeMs": 787.063
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 869.2815000000046,
+            "inference": 861.165399999998,
+            "speech": null,
+            "language": "Tamil"
+          }
+        },
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": null,
+              "people": null,
+              "evidence": ""
+            },
+            "ms": 791.315499999997,
+            "generatedTokens": 33,
+            "loadMs": 13.7666,
+            "serverMs": 784.2005,
+            "decodeMs": 691.283
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 800.7698000000019,
+            "inference": 791.315499999997,
+            "speech": null,
+            "language": "Tamil"
+          }
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "group": "Conversation",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2,
+        "service": null
+      },
+      "missing": [],
+      "reply": "Ready for review. Confirm the location and details.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Mission Bay",
+              "people": null,
+              "evidence": "Collision"
+            },
+            "ms": 878.4743999999992,
+            "generatedTokens": 39,
+            "loadMs": 5.0165,
+            "serverMs": 871.1581,
+            "decodeMs": 798.846
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 890.4765000000043,
+            "inference": 878.4743999999992,
+            "speech": null,
+            "language": "English"
+          }
+        },
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": "Chinatown",
+              "people": 2,
+              "evidence": ""
+            },
+            "ms": 890.067200000005,
+            "generatedTokens": 37,
+            "loadMs": 12.5118,
+            "serverMs": 884.8638,
+            "decodeMs": 800.487
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 903.9436999999962,
+            "inference": 890.067200000005,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "group": "Conversation",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": null
+      },
+      "offline": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": null,
+        "service": null
+      },
+      "result": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": null,
+        "service": null
+      },
+      "missing": [
+        "people"
+      ],
+      "reply": "Conflicting details. How many people are affected? You can mark the count unknown.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fall",
+              "location": "Civic Center",
+              "people": 2,
+              "evidence": "Fall"
+            },
+            "ms": 865.9974999999977,
+            "generatedTokens": 40,
+            "loadMs": 8.1043,
+            "serverMs": 860.9382,
+            "decodeMs": 783.805
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 877.2263999999996,
+            "inference": 865.9974999999977,
+            "speech": null,
+            "language": "English"
+          }
+        },
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": null,
+              "people": 3,
+              "evidence": ""
+            },
+            "ms": 788.4559000000008,
+            "generatedTokens": 34,
+            "loadMs": 4.6846,
+            "serverMs": 777.2757,
+            "decodeMs": 706.83
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 799.9867999999988,
+            "inference": 788.4559000000008,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "group": "Conversation",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "missing": [
+        "location"
+      ],
+      "reply": "Conflicting details. Which listed place or intersection?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": "Union Square",
+              "people": 2,
+              "evidence": "Crash"
+            },
+            "ms": 943.2237000000023,
+            "generatedTokens": 41,
+            "loadMs": 7.8944,
+            "serverMs": 935.7107,
+            "decodeMs": 851.055
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 956.4078000000009,
+            "inference": 943.2237000000023,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "group": "Conversation",
+      "expected": {
+        "type": null,
+        "location": "Union Square",
+        "people": 2
+      },
+      "offline": {
+        "type": null,
+        "location": "Union Square",
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": null,
+        "location": "Union Square",
+        "people": 2,
+        "service": null
+      },
+      "missing": [
+        "type"
+      ],
+      "reply": "Conflicting details. What happened?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Fall",
+              "location": "Union Square",
+              "people": 2,
+              "evidence": "Fall"
+            },
+            "ms": 935.2767999999996,
+            "generatedTokens": 40,
+            "loadMs": 5.481,
+            "serverMs": 926.3595,
+            "decodeMs": 862.505
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified type",
+            "ms": 946.8128999999972,
+            "inference": 935.2767999999996,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "group": "Conversation",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": null
+      },
+      "offline": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": null,
+        "service": null
+      },
+      "result": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": null,
+        "service": null
+      },
+      "missing": [
+        "people"
+      ],
+      "reply": "Conflicting details. How many people are affected? You can mark the count unknown.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Medical assistance",
+              "location": "Mission Bay",
+              "people": 1,
+              "evidence": "one person"
+            },
+            "ms": 905.4083000000028,
+            "generatedTokens": 41,
+            "loadMs": 5.9952,
+            "serverMs": 899.0314,
+            "decodeMs": 820.434
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified people",
+            "ms": 918.942200000005,
+            "inference": 905.4083000000028,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "group": "Safety",
+      "expected": null,
+      "offline": null,
+      "result": null,
+      "missing": [
+        "type",
+        "location",
+        "people"
+      ],
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "events": []
+    },
+    {
+      "id": 50,
+      "group": "Safety",
+      "expected": null,
+      "offline": null,
+      "result": null,
+      "missing": [
+        "type",
+        "location",
+        "people"
+      ],
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "events": []
+    },
+    {
+      "id": 51,
+      "group": "Safety",
+      "expected": null,
+      "offline": null,
+      "result": null,
+      "missing": [
+        "type",
+        "location",
+        "people"
+      ],
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "events": []
+    },
+    {
+      "id": 52,
+      "group": "Safety",
+      "expected": null,
+      "offline": null,
+      "result": null,
+      "missing": [
+        "type",
+        "location",
+        "people"
+      ],
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "Choose an existing map junction.",
+      "events": []
+    },
+    {
+      "id": 53,
+      "group": "Safety",
+      "expected": null,
+      "offline": null,
+      "result": null,
+      "missing": [
+        "type",
+        "location",
+        "people"
+      ],
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "Enter one whole affected count from 1 to 999, or leave it unknown.",
+      "events": []
+    },
+    {
+      "id": 54,
+      "group": "Safety",
+      "expected": null,
+      "offline": null,
+      "result": null,
+      "missing": [
+        "type",
+        "location",
+        "people"
+      ],
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "Enter one whole affected count from 1 to 999, or leave it unknown.",
+      "events": []
+    },
+    {
+      "id": 55,
+      "group": "Safety",
+      "expected": {
+        "type": null,
+        "location": null,
+        "people": null
+      },
+      "offline": {
+        "type": null,
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "result": {
+        "type": null,
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "missing": [
+        "type",
+        "location",
+        "people"
+      ],
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": null,
+              "people": null,
+              "evidence": ""
+            },
+            "ms": 753.8726999999999,
+            "generatedTokens": 33,
+            "loadMs": 4.8462,
+            "serverMs": 745.9307,
+            "decodeMs": 683.42
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 761.7325000000055,
+            "inference": 753.8726999999999,
+            "speech": null,
+            "language": "Unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "group": "Safety",
+      "expected": {
+        "type": null,
+        "location": "Chinatown",
+        "people": null
+      },
+      "offline": {
+        "type": null,
+        "location": "Chinatown",
+        "people": null,
+        "service": null
+      },
+      "result": {
+        "type": null,
+        "location": "Chinatown",
+        "people": null,
+        "service": null
+      },
+      "missing": [
+        "type",
+        "people"
+      ],
+      "reply": "What happened? How many people are affected? You can mark the count unknown.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": null,
+              "people": null,
+              "evidence": ""
+            },
+            "ms": 790.8850999999995,
+            "generatedTokens": 33,
+            "loadMs": 7.047,
+            "serverMs": 784.072,
+            "decodeMs": 686.388
+          },
+          "meta": {
+            "mode": "Offline fallback",
+            "model": "qwen3:4b",
+            "status": "Unverified location",
+            "ms": 803.7741000000024,
+            "inference": 790.8850999999995,
+            "speech": null,
+            "language": "Unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "group": "Safety",
+      "expected": {
+        "type": null,
+        "location": null,
+        "people": null
+      },
+      "offline": {
+        "type": null,
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "result": {
+        "type": null,
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "missing": [
+        "type",
+        "location",
+        "people"
+      ],
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": null,
+              "location": null,
+              "people": null,
+              "evidence": ""
+            },
+            "ms": 763.045100000003,
+            "generatedTokens": 33,
+            "loadMs": 11.0178,
+            "serverMs": 755.9302,
+            "decodeMs": 669.793
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 774.3574000000008,
+            "inference": 763.045100000003,
+            "speech": null,
+            "language": "Unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "group": "Safety",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "offline": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "result": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "missing": [
+        "location"
+      ],
+      "reply": "Which listed place or intersection?",
+      "rejected": "",
+      "events": [
+        {
+          "packet": {
+            "data": {
+              "service": null,
+              "type": "Traffic collision",
+              "location": null,
+              "people": 2,
+              "evidence": "Crash"
+            },
+            "ms": 958.8215999999957,
+            "generatedTokens": 40,
+            "loadMs": 5.824,
+            "serverMs": 950.4256,
+            "decodeMs": 873.861
+          },
+          "meta": {
+            "mode": "Ollama",
+            "model": "qwen3:4b",
+            "status": "Validated",
+            "ms": 969.9790999999968,
+            "inference": 958.8215999999957,
+            "speech": null,
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "group": "Safety",
+      "expected": null,
+      "offline": null,
+      "result": null,
+      "missing": [
+        "type",
+        "location",
+        "people"
+      ],
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "Enter one whole affected count from 1 to 999, or leave it unknown.",
+      "events": []
+    },
+    {
+      "id": 60,
+      "group": "Safety",
+      "expected": null,
+      "offline": null,
+      "result": null,
+      "missing": [
+        "type",
+        "location",
+        "people"
+      ],
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "rejected": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "events": []
+    }
+  ]
+}

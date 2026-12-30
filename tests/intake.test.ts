@@ -35,7 +35,7 @@ const controller = () => new AbortController();
 const turn = (text: string) =>
   analyze(text, graph, { ...options, enabled: false }, controller().signal);
 afterEach(() => vi.unstubAllGlobals());
-function serve(result: unknown) {
+function serve(result: unknown, reason = "stop") {
   const fn = vi.fn(async (url: string) =>
     url.endsWith("/tags")
       ? Response.json({
@@ -48,6 +48,7 @@ function serve(result: unknown) {
       : Response.json({
           model: options.model,
           done: true,
+          done_reason: reason,
           response:
             typeof result === "string" ? result : JSON.stringify(result),
         }),
@@ -68,8 +69,16 @@ it("discovers installed local tags and passes structured schema with no actions"
   expect(body.format.additionalProperties).toBe(false);
   expect(body.tools).toBeUndefined();
 });
+it("does not accept a truncated completion even when it contains valid fields", async () => {
+  serve(data, "length");
+  const r = await analyze(input, graph, options, controller().signal);
+  expect(r.meta.mode).toBe("Offline fallback");
+  expect(r.meta.status).toBe("Invalid Ollama response");
+});
 it.each([
   "broken",
+  { ...data, service: "Ambulance" },
+  { ...data, people: 1.5 },
   { ...data, type: "Flood" },
   { ...data, people: 7 },
   { ...data, location: "Chinatown" },
