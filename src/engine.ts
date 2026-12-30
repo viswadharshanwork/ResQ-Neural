@@ -1,3 +1,4 @@
+import {recommend} from './agents'
 import {Graph,type Plan} from './graph'
 import {fleet,facilities,type Config,type Category} from './scenarios'
 import {advance,detour,normal,vehicle,type Vehicle} from './motion'
@@ -6,7 +7,7 @@ export type Candidate={unit:number,route:Plan,standard:Plan}
 export type Call=Report&{id:number,status:'Review'|'Responding'|'On scene'|'Transfer'|'Complete'|'Cancelled'|'Rejected'|'Capacity hold',rank:Candidate[],excluded:string[],unit:number,hospital:number,start:number,arrival:number,car?:Vehicle,base?:Vehicle,transfer?:Vehicle,revision:number}
 export const stages=['Emergency intake','Incident assessment','Fleet availability','Route intelligence','Dispatch ranking','Green corridor','Hospital coordination','Analytics']
 export const finished=(c:Call)=>['Cancelled','Complete','Rejected'].includes(c.status)
-export type Action={type:'add',report:Report}|{type:'approve',id:number,unit:number,revision:number}|{type:'cancel'|'reject'|'reroute',id:number}|{type:'close',edge:number}|{type:'availability',unit:number}|{type:'capacity',hospital:number,value:number}
+export type Action={type:'add',report:Report,reportStart?:number}|{type:'approve',id:number,unit:number,revision:number}|{type:'cancel'|'reject'|'reroute',id:number}|{type:'close',edge:number}|{type:'availability',unit:number}|{type:'capacity',hospital:number,value:number}
 export type Log={time:number,stage:number,input:string,output:string,ms:number,call:number}
 export class Engine{
  time=0
@@ -23,21 +24,18 @@ export class Engine{
  this.logs.push({time:this.time,call,stage,input,output,ms:performance.now()-since})
  }
  rank(c:Call){
- c.rank=[];c.excluded=[];c.revision++
- for(const [i,u] of this.units.entries()){
- if(u.offline||u.assignment||c.advanced&&!u.advanced){c.excluded.push(u.id+' • '+(u.offline?'Offline':u.assignment?'Assigned':'Standard only'));continue}
- const route=this.graph.route(u.node,c.node,this.config),standard=this.graph.route(u.node,c.node,this.config,false)
- if(route&&standard)c.rank.push({unit:i,route,standard})
- else c.excluded.push(u.id+' • No open route')
- }
- c.rank.sort((a,b)=>a.route.eta-b.route.eta)
+ const r=recommend(this.graph,this.units,c,this.config)
+ c.rank=r.rank;c.excluded=r.excluded;c.revision++
+ const first=r.rank[0]
+ const outputs=[r.eligible+' eligible units',r.rank.length+' reachable routes',first?this.units[first.unit].id+' fastest • '+first.route.eta+' s':'No eligible route']
+ outputs.forEach((output,i)=>this.logs.push({stage:i+2,input:[c.advanced?'Advanced required':'Any ambulance',c.location,'Road ETA'][i],output,time:this.time,call:c.id,ms:r.timing[i]}))
  }
  refresh(){for(const c of this.calls)if(c.status==='Review')this.rank(c)}
  apply(a:Action){
  const cfg=this.config
  if(a.type==='add'){
  const c:Call={...a.report,id:this.calls.length+1,status:'Review',start:0,arrival:-1,hospital:-1,unit:-1,rank:[],excluded:[],revision:0}
- this.calls.push(c);this.rank(c);return
+ this.log(c.id,0,c.source,c.type+' • '+c.location,a.reportStart===undefined?undefined:performance.now()-a.reportStart);this.log(c.id,1,c.type,c.advanced?'Advanced capability required':'Standard eligible');this.calls.push(c);this.rank(c);return
  }
  if(a.type==='availability'){const u=this.units[a.unit];if(!u.assignment)u.offline=!u.offline;this.refresh();return}
  if(a.type==='capacity'){cfg.capacity[a.hospital]=a.value;return}
@@ -111,3 +109,4 @@ export class Engine{
  snapshot(){return {time:this.time,calls:this.calls,logs:this.logs,units:this.units,config:this.config}}
 }
 export type State=ReturnType<Engine['snapshot']>
+

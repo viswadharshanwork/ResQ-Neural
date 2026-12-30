@@ -4,3 +4,4 @@
 - M1 • Build responsive console shell and inspect in Chrome
 - M2 • Extract SF geometry and implement directed routing and canvas layers
 - M3 • Model fixed ticks, recorded commands, vehicle movement and transfer lifecycle
+- M4 • Connect guarded intake, eligibility, route ranking and worker command history
