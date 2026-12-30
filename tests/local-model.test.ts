@@ -10,7 +10,11 @@ const fields = ["type", "location", "people"] as const;
 const model = "qwen3:4b";
 const run = process.env.RESQ_LIVE_RUN;
 type Packet = Awaited<ReturnType<typeof infer>>;
-type Target = NonNullable<(typeof original)[number]["expected"]>;
+type Target = {
+  type: string | null;
+  location: string | null;
+  people: number | null;
+};
 type RecordRow = {
   id: number;
   group: string;

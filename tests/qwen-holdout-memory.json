@@ -1,0 +1,530 @@
+[
+  {
+    "elapsedMs": 177,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4271,
+    "deviceUtilPercent": 5
+  },
+  {
+    "elapsedMs": 890,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4274,
+    "deviceUtilPercent": 17
+  },
+  {
+    "elapsedMs": 1485,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4274,
+    "deviceUtilPercent": 12
+  },
+  {
+    "elapsedMs": 2071,
+    "processes": 2,
+    "workingSetMiB": 1626.6,
+    "privateMiB": 4898.0,
+    "deviceUsedMiB": 4274,
+    "deviceUtilPercent": 10
+  },
+  {
+    "elapsedMs": 2655,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4274,
+    "deviceUtilPercent": 57
+  },
+  {
+    "elapsedMs": 3255,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4274,
+    "deviceUtilPercent": 93
+  },
+  {
+    "elapsedMs": 3885,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4275,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 4495,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4252,
+    "deviceUtilPercent": 64
+  },
+  {
+    "elapsedMs": 5086,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4242,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 5668,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4242,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 6259,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4242,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 6854,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4242,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 7459,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4242,
+    "deviceUtilPercent": 74
+  },
+  {
+    "elapsedMs": 8052,
+    "processes": 2,
+    "workingSetMiB": 1629.1,
+    "privateMiB": 4909.1,
+    "deviceUsedMiB": 4234,
+    "deviceUtilPercent": 55
+  },
+  {
+    "elapsedMs": 8630,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4234,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 9217,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4240,
+    "deviceUtilPercent": 83
+  },
+  {
+    "elapsedMs": 9807,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4240,
+    "deviceUtilPercent": 63
+  },
+  {
+    "elapsedMs": 10408,
+    "processes": 2,
+    "workingSetMiB": 1628.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4240,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 11029,
+    "processes": 2,
+    "workingSetMiB": 1628.5,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4240,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 11612,
+    "processes": 2,
+    "workingSetMiB": 1628.5,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4240,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 12205,
+    "processes": 2,
+    "workingSetMiB": 1637.8,
+    "privateMiB": 4909.1,
+    "deviceUsedMiB": 4240,
+    "deviceUtilPercent": 96
+  },
+  {
+    "elapsedMs": 12789,
+    "processes": 2,
+    "workingSetMiB": 1628.5,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4240,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 13380,
+    "processes": 2,
+    "workingSetMiB": 1628.5,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4240,
+    "deviceUtilPercent": 67
+  },
+  {
+    "elapsedMs": 13982,
+    "processes": 2,
+    "workingSetMiB": 1051.5,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4236,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 14567,
+    "processes": 2,
+    "workingSetMiB": 563.3,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 15154,
+    "processes": 2,
+    "workingSetMiB": 563.3,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 15742,
+    "processes": 2,
+    "workingSetMiB": 563.3,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 93
+  },
+  {
+    "elapsedMs": 16337,
+    "processes": 2,
+    "workingSetMiB": 561.6,
+    "privateMiB": 4898.0,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 43
+  },
+  {
+    "elapsedMs": 16940,
+    "processes": 2,
+    "workingSetMiB": 563.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 17550,
+    "processes": 2,
+    "workingSetMiB": 563.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 63
+  },
+  {
+    "elapsedMs": 18152,
+    "processes": 2,
+    "workingSetMiB": 563.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 18732,
+    "processes": 2,
+    "workingSetMiB": 563.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 39
+  },
+  {
+    "elapsedMs": 19341,
+    "processes": 2,
+    "workingSetMiB": 563.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 35
+  },
+  {
+    "elapsedMs": 19946,
+    "processes": 2,
+    "workingSetMiB": 563.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 70
+  },
+  {
+    "elapsedMs": 20529,
+    "processes": 2,
+    "workingSetMiB": 563.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 67
+  },
+  {
+    "elapsedMs": 21115,
+    "processes": 2,
+    "workingSetMiB": 563.4,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 96
+  },
+  {
+    "elapsedMs": 21696,
+    "processes": 2,
+    "workingSetMiB": 563.5,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 67
+  },
+  {
+    "elapsedMs": 22300,
+    "processes": 2,
+    "workingSetMiB": 563.5,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 62
+  },
+  {
+    "elapsedMs": 22878,
+    "processes": 2,
+    "workingSetMiB": 563.6,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 23466,
+    "processes": 2,
+    "workingSetMiB": 563.7,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 69
+  },
+  {
+    "elapsedMs": 24056,
+    "processes": 2,
+    "workingSetMiB": 563.8,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 53
+  },
+  {
+    "elapsedMs": 24654,
+    "processes": 2,
+    "workingSetMiB": 563.8,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 92
+  },
+  {
+    "elapsedMs": 25246,
+    "processes": 2,
+    "workingSetMiB": 563.8,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 62
+  },
+  {
+    "elapsedMs": 25857,
+    "processes": 2,
+    "workingSetMiB": 563.9,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 65
+  },
+  {
+    "elapsedMs": 26451,
+    "processes": 2,
+    "workingSetMiB": 563.9,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 70
+  },
+  {
+    "elapsedMs": 27052,
+    "processes": 2,
+    "workingSetMiB": 563.9,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 27638,
+    "processes": 2,
+    "workingSetMiB": 564.0,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 28228,
+    "processes": 2,
+    "workingSetMiB": 564.0,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 64
+  },
+  {
+    "elapsedMs": 28822,
+    "processes": 2,
+    "workingSetMiB": 564.0,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 29414,
+    "processes": 2,
+    "workingSetMiB": 564.3,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 29999,
+    "processes": 2,
+    "workingSetMiB": 564.3,
+    "privateMiB": 4899.8,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 57
+  },
+  {
+    "elapsedMs": 30624,
+    "processes": 2,
+    "workingSetMiB": 564.5,
+    "privateMiB": 4900.2,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 65
+  },
+  {
+    "elapsedMs": 31223,
+    "processes": 2,
+    "workingSetMiB": 564.5,
+    "privateMiB": 4900.2,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 31814,
+    "processes": 2,
+    "workingSetMiB": 564.5,
+    "privateMiB": 4900.2,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 32427,
+    "processes": 2,
+    "workingSetMiB": 562.9,
+    "privateMiB": 4898.5,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 65
+  },
+  {
+    "elapsedMs": 33038,
+    "processes": 2,
+    "workingSetMiB": 564.6,
+    "privateMiB": 4900.2,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 33633,
+    "processes": 2,
+    "workingSetMiB": 564.7,
+    "privateMiB": 4900.2,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 57
+  },
+  {
+    "elapsedMs": 34246,
+    "processes": 2,
+    "workingSetMiB": 564.7,
+    "privateMiB": 4900.2,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 34846,
+    "processes": 2,
+    "workingSetMiB": 564.9,
+    "privateMiB": 4900.4,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 93
+  },
+  {
+    "elapsedMs": 35460,
+    "processes": 2,
+    "workingSetMiB": 577.9,
+    "privateMiB": 4914.4,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 95
+  },
+  {
+    "elapsedMs": 36076,
+    "processes": 2,
+    "workingSetMiB": 565.0,
+    "privateMiB": 4900.6,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 93
+  },
+  {
+    "elapsedMs": 36673,
+    "processes": 2,
+    "workingSetMiB": 565.1,
+    "privateMiB": 4900.6,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 53
+  },
+  {
+    "elapsedMs": 37255,
+    "processes": 2,
+    "workingSetMiB": 569.7,
+    "privateMiB": 4905.3,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 37863,
+    "processes": 2,
+    "workingSetMiB": 565.1,
+    "privateMiB": 4900.6,
+    "deviceUsedMiB": 4239,
+    "deviceUtilPercent": 94
+  },
+  {
+    "elapsedMs": 38444,
+    "processes": 2,
+    "workingSetMiB": 565.1,
+    "privateMiB": 4900.6,
+    "deviceUsedMiB": 4232,
+    "deviceUtilPercent": 51
+  },
+  {
+    "elapsedMs": 39024,
+    "processes": 2,
+    "workingSetMiB": 565.1,
+    "privateMiB": 4900.6,
+    "deviceUsedMiB": 4235,
+    "deviceUtilPercent": 20
+  }
+]

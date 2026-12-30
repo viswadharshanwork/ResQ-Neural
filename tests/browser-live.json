@@ -1,0 +1,180 @@
+{
+  "receipts": [
+    {
+      "text": "A pedestrian tripped at Union Square. One person.",
+      "extraction": {
+        "service": null,
+        "type": "Fall",
+        "location": "Union Square",
+        "people": 1,
+        "evidence": "tripped"
+      },
+      "reply": "Ready for review. Confirm the location and details.",
+      "status": "Ollama · qwen3:4b · Validated · 906.5 ms · Inference 892.4 ms",
+      "tokens": 40,
+      "ms": 879
+    },
+    {
+      "text": "A crash near Union Square. Two people.",
+      "extraction": {
+        "service": null,
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 2,
+        "evidence": "crash"
+      },
+      "reply": "Ready for review. Confirm the location and details.",
+      "status": "Ollama · qwen3:4b · Validated · 994.1 ms · Inference 975.2 ms",
+      "tokens": 42,
+      "ms": 965
+    },
+    {
+      "text": "மிஷன் பே அருகே விபத்து. மூன்று பேர் காயம்.",
+      "extraction": {
+        "service": null,
+        "type": "Traffic collision",
+        "location": "Mission Bay",
+        "people": 3,
+        "evidence": "விபத்து"
+      },
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "status": "Ollama · qwen3:4b · Validated · 1089.8 ms · Inference 1068.7 ms",
+      "tokens": 46,
+      "ms": 1057
+    },
+    {
+      "text": "Chinatown la vibathu. Rendu peru.",
+      "extraction": {
+        "service": null,
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2,
+        "evidence": "vibathu"
+      },
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "status": "Ollama · qwen3:4b · Validated · 1058.7 ms · Inference 1021.7 ms",
+      "tokens": 44,
+      "ms": 1011
+    },
+    {
+      "text": "Jones Street pakkathula accident aayiduchu. Rendu peru injured.",
+      "extraction": {
+        "service": null,
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "evidence": "accident"
+      },
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "status": "Offline fallback · qwen3:4b · Unverified location · 1071.9 ms · Inference 1056.2 ms",
+      "tokens": 44,
+      "ms": 1047
+    },
+    {
+      "text": "Jones and Ellis Street.",
+      "extraction": {
+        "service": null,
+        "type": null,
+        "location": null,
+        "people": null,
+        "evidence": ""
+      },
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "status": "Offline fallback · qwen3:4b · Unverified location · 808.8 ms · Inference 793.0 ms",
+      "tokens": 33,
+      "ms": 780
+    },
+    {
+      "text": "Correction, three people.",
+      "extraction": {
+        "service": null,
+        "type": null,
+        "location": null,
+        "people": 3,
+        "evidence": ""
+      },
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "status": "Ollama · qwen3:4b · Validated · 864.7 ms · Inference 848.2 ms",
+      "tokens": 34,
+      "ms": 834
+    },
+    {
+      "text": "Correction, two people.",
+      "extraction": {
+        "service": null,
+        "type": null,
+        "location": null,
+        "people": null,
+        "evidence": ""
+      },
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "status": "Offline fallback · qwen3:4b · Unverified people · 814.1 ms · Inference 794.3 ms",
+      "tokens": 33,
+      "ms": 782
+    }
+  ],
+  "history": [
+    {
+      "time": 0,
+      "call": 2,
+      "stage": 0,
+      "ms": 1071.8999999985099,
+      "outcome": "Fallback",
+      "input": "Offline fallback · qwen3:4b · Mixed Tamil / English · Unverified location · Inference 1056.2 ms",
+      "output": "Turn 1 · Clarification history"
+    },
+    {
+      "time": 0,
+      "call": 2,
+      "stage": 0,
+      "ms": 808.8000000007451,
+      "outcome": "Fallback",
+      "input": "Offline fallback · qwen3:4b · English · Unverified location · Inference 793.0 ms",
+      "output": "Turn 2 · Clarification history"
+    },
+    {
+      "time": 0,
+      "call": 2,
+      "stage": 0,
+      "ms": 864.6999999992549,
+      "outcome": "Success",
+      "input": "Ollama · qwen3:4b · English · Validated · Inference 848.2 ms",
+      "output": "Turn 3 · Clarification history"
+    },
+    {
+      "time": 0,
+      "call": 2,
+      "stage": 0,
+      "ms": 814.1000000014901,
+      "outcome": "Fallback",
+      "input": "Offline fallback · qwen3:4b · English · Unverified people · Inference 794.3 ms",
+      "output": "Turn 4 · Traffic collision · Jones Street & Ellis Street"
+    }
+  ],
+  "mission": {
+    "incident": "INC-002",
+    "type": "Traffic collision",
+    "response_m": 2058,
+    "transfer_m": 1284,
+    "mission_m": 3343,
+    "scene_at_s": 212,
+    "hospital_at_s": 388,
+    "duration_s": 388,
+    "scene_s": 8,
+    "transfer_s": 168,
+    "total_wait_s": 0,
+    "unique_priorities": 8,
+    "reduction_pct": 20,
+    "status": "Complete",
+    "unit": "AMB-12",
+    "dispatch_s": 0,
+    "standard_s": 265,
+    "response_s": 212,
+    "saved_s": 53,
+    "meters": 2058,
+    "baseline_m": 2058,
+    "wait_s": 0,
+    "baseline_wait_s": 53,
+    "prioritized": 5
+  }
+}

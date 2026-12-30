@@ -10,28 +10,33 @@ Local GPU inference using a quantized Qwen3 4B model. See the evaluation for res
 
 | Candidate | Published package | Trade-off |
 |---|---:|---|
-| [Qwen3 4B](https://ollama.com/library/qwen3:4b) | 2.5 GB, Q4_K_M | Preferred first trial. Fits more comfortably within sampled VRAM than the larger package. [Apache 2.0 model card](https://huggingface.co/Qwen/Qwen3-4B). |
+| [Qwen3 4B](https://ollama.com/library/qwen3:4b) | 2.5 GB, Q4_K_M | Installed and evaluated locally. [Apache 2.0 model card](https://huggingface.co/Qwen/Qwen3-4B). |
 | [Qwen3 1.7B](https://ollama.com/library/qwen3:1.7b) | 1.4 GB | Smaller alternative if memory pressure or latency is high. Apache 2.0. |
 | [Gemma 3 4B](https://ollama.com/library/gemma3:4b) | 3.4 GB, Q4_K_M | Alternative multilingual candidate with less VRAM headroom. Check [Gemma terms](https://ai.google.dev/gemma/terms) before redistribution. |
 
-The sizes refer to catalog entries. Resident memory also depends on context, cache and the backend. No candidate was downloaded or measured. English, Tamil, mixed-language comprehension, JSON reliability, clarification quality, latency, RAM and VRAM use are unknown for all three. The recommendation uses memory headroom and licensing. Evaluate language quality independently with [the corpus](AI_EVALUATION.md).
+Only Qwen3 4B was downloaded. See [local measurements](AI_EVALUATION.md) for memory use and language scores. Other rows are catalog comparisons.
 
-The [official Windows release v0.40.26](https://github.com/ollama/ollama/releases/tag/v0.40.26) listed a 1,812,044,673-byte x64 ZIP and a 2,109,369,192-byte installer at inspection. Choose one. [Windows instructions](https://docs.ollama.com/windows) specify at least 4 GB for installation. Reserve an estimated 9–12 GB during setup for a portable copy plus one Qwen3 4B model and working space. This project includes neither. No installation or pull is performed by the app.
+## Reuse this installation
 
-## After explicit approval
+The [official Windows portable archive v0.40.26](https://github.com/ollama/ollama/releases/tag/v0.40.26) was verified against the release SHA-256 before extraction. The 1,812,044,673-byte ZIP and its unpacked runtime are in `..\ResQ-Local-Models`. The ZIP digest is `29af00634c3e9122d0c48bc4973b96b5a1fd62ce359b0a25043c36c522bfc891`. The local store under `models` holds the 2,497,293,931-byte `qwen3:4b` tag with digest `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`. These downloads total 4.309 GB before extraction. All binaries and weights stay outside Git and the served site.
 
-1. Use the official portable distribution in a private local folder outside the served project. Keep models outside the site and Git. Use D for the model store if preferred. Keep loopback binding and disable cloud functionality in the server process. Avoid wildcard origins, tunnels and firewall changes.
-2. With an authorized Ollama executable on PATH, a dedicated PowerShell session can run the following. These environment settings apply to that process.
+1. From the repository root in PowerShell, run the [portable launcher](scripts/start-ollama.ps1). It reuses an existing loopback listener with the tag or starts the installed executable in the foreground. It does not download files or register a startup service. Keep that terminal open. Use Ctrl+C to stop a foreground instance.
 
 ```powershell
-$env:OLLAMA_HOST = '127.0.0.1:11434'
-$env:OLLAMA_NO_CLOUD = '1'
-$env:OLLAMA_MODELS = '..\ResQ-Local-Models'
-ollama serve
+pwsh -NoProfile -File scripts/start-ollama.ps1
 ```
 
-3. Check `ollama list` in another terminal. Reuse a local tag or run `ollama pull qwen3:4b` only with download approval. A 4,096-token context, zero temperature, fixed seed 42, disabled thinking and 200 output tokens are configured by the adapter. No bundled weights, account, keys or paid service are required.
-4. Open the app on 127.0.0.1. In **Settings**, enable **Local Ollama for new reports**, click **Test connection**, select a discovered model and choose the timeout and fallback policy. Discovery verifies service reachability only. Test a new report and check the review status and the AI Agents intake history after confirmation.
-5. If the browser blocks access, use the standard loopback launch or offline mode. A missing tag, timeout, invalid output or rejected evidence displays the failure. Disable fallback to require a successful response before continuing, or switch explicitly to offline rules. Cancel stops the pending browser request. The model server may take time to release resources.
+2. In another terminal, check the installed tag. Start the app if needed.
+
+```powershell
+& '..\ResQ-Local-Models\ollama-0.40.26\ollama.exe' list
+npm.cmd run build
+npm.cmd run preview -- --host 127.0.0.1
+```
+
+3. Open the app on 127.0.0.1. In **Settings**, enable **Local Ollama for new reports**, click **Test connection**, select **qwen3:4b**, choose **120 s** for first use and keep fallback enabled. Discovery verifies service reachability only. The initial setup had two 60 s timeouts. A later reload took about 6.2 s. If the console shows fallback, review the reason and retry once the model is ready. Test a new report and check the review status and the AI Agents intake history after confirmation.
+4. If the browser blocks access, use the standard loopback launch or offline mode. A missing tag, timeout, invalid output or rejected evidence displays the failure. Disable fallback to require a successful response before continuing, or switch explicitly to offline rules. Cancel stops the pending browser request. The model server may take time to release resources.
+
+The launcher limits the server process to `127.0.0.1:11434`, disables cloud features with `OLLAMA_NO_CLOUD=1` and uses one parallel request and a 4,096-token context. The adapter requests zero temperature, seed 42, thinking disabled and up to 200 generated tokens. Local inference needs no API key, paid service or network connection to a model provider. Avoid exposing the service to the LAN or using real caller data.
 
 The adapter uses the official [model list](https://docs.ollama.com/api/tags) and [structured output](https://docs.ollama.com/capabilities/structured-outputs) interfaces. It sends one synthetic turn and the place vocabulary per request. Conversation merging and clarification wording run locally. A real model result is identified only after response validation.

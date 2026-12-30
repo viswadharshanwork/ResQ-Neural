@@ -1,0 +1,38 @@
+{
+  "before": [],
+  "after": [
+    "qwen3:4b"
+  ],
+  "receipts": [
+    {
+      "text": "Union Square அருகில் fire. மூவர்.",
+      "extraction": {
+        "service": null,
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "evidence": "fire"
+      },
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "status": "Ollama · qwen3:4b · Validated · 6180.9 ms · Inference 6165.4 ms",
+      "tokens": 39,
+      "loadMs": 4806.7411,
+      "ms": 6153
+    },
+    {
+      "text": "Union Square அருகில் fire. மூவர்.",
+      "extraction": {
+        "service": null,
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "evidence": "fire"
+      },
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "status": "Ollama · qwen3:4b · Validated · 908.7 ms · Inference 893.1 ms",
+      "tokens": 39,
+      "loadMs": 4.2713,
+      "ms": 883
+    }
+  ]
+}

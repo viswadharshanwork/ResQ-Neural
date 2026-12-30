@@ -38,7 +38,7 @@ Open [localhost](http://127.0.0.1:5173). With dependencies present, only the sec
 Choose **New incident**. Try “Jones Street pakkathula accident aayiduchu. Rendu peru injured.” Click **Analyze report**. The console should show a collision and two affected people, then ask for an intersection. Reply “Jones and Ellis Street.” Check the structured details, correct them if needed and select **Confirm incident**. The recommendation appears for operator review. Dispatch still requires its own approval.
 
 - The console accepts up to ten synthetic turns of 500 characters each. It keeps the original text in session memory. If the count is genuinely unavailable, select **Count unknown**. Only listed places and valid map junctions can be confirmed.
-- Offline rules run by default. Optional local Ollama discovery and extraction require a compatible installed model. Live generation remains unverified. See [AI setup](AI_SETUP.md) and [measured evaluation](AI_EVALUATION.md).
+- Offline rules run by default. Optional local Ollama discovery and extraction require a compatible installed model. Qwen3 4B Q4_K_M was tested locally on an test GPU. The console matched 25 of 32 held-out cases with or without local AI. Keep fallback on and check all fields. See [AI setup](AI_SETUP.md) and [measured evaluation](AI_EVALUATION.md).
 - **Typing only** is the default. Optional Whisper and eSpeak NG run locally through a separate helper. The alternative browser recognizer may send audio online and asks before starting. Use typed Tamil because recognition performed poorly. See [voice setup](VOICE_SETUP.md).
 
 ![Incident review](screenshots/v1.2.0/review.png)
@@ -63,7 +63,7 @@ node scripts/capture.mjs
 node scripts/intake.mjs
 ```
 
-Chrome must be installed. The browser scripts refresh [v1.2.0 screenshots](screenshots/v1.2.0/) and compare the benchmark download with the saved v1.1.0 results. Run them in a separate checkout to preserve your release images. The 53 automated tests cover seven scenarios, clocks, replay, model validation and fallback, unreachable routes, operator changes, measurements and signal states. See the [verification record](PROGRESS.md) and [release notes with visual comparisons](CHANGELOG.md). Vite can report non-blocking dependency annotation warnings in Zod.
+Chrome must be installed. The browser scripts refresh [v1.2.0 screenshots](screenshots/v1.2.0/) and compare the benchmark download with the saved v1.1.0 results. Run them in a separate checkout to preserve your release images. The 59 automated tests cover seven scenarios, clocks, replay, model validation and fallback, unreachable routes, operator changes, measurements and signal states. See the [verification record](PROGRESS.md) and [release notes with visual comparisons](CHANGELOG.md). Vite can report non-blocking dependency annotation warnings in Zod.
 
 ## Static release
 

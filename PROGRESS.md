@@ -35,6 +35,12 @@ Hardware load and browser settings affect these samples. They cannot establish a
 
 The package and root lockfile versions were advanced from 1.1.0 to 1.2.0 after the applicable checks. The versioned build, lint and 53 tests passed again, and all three compiled asset hashes matched the browser-tested build. No release tag was published.
 
-### Pending live verification
+### Live verification after approval
 
-Local package qualification covers the offline simulation and tested voice features. No model download was authorized. A live Ollama run remains open under the model availability condition in the brief. After approval, use AI_SETUP.md, run the same corpus with the approved tag, measure memory and record validated turns separately from fallback. Repeat the confirmed workflow and save genuine model history. Physical microphone testing, subjective playback quality and reliable Tamil recognition remain open.
+Resumed from `2f42ce8` on `release/v1.2.0`. The original offline and failed-connection results above describe the earlier build.
+
+1. Froze 32 multilingual cases in `25d90cc`. Ran an extended [speech comparison](VOICE_SETUP.md#extended-tamil-investigation) using the existing eSpeak NG and Whisper Base installation. Added an editable transcript warning for unsupported automatic language detection in `30bf6d3`.
+2. Verified the Windows archive, extracted portable Ollama outside the repository and installed only the approved Qwen3 4B Q4_K_M. The four application and helper ports listened on 127.0.0.1. Ollama reported cloud disabled. No paid services, hosting, public deployment or Git push.
+3. Checked the [development pilot](tests/qwen-pilot.json), improved the multilingual extraction instructions, rejected incomplete completions and measured both inference processes. Froze the prompt in `febaf4d`. The [held-out evaluation](AI_EVALUATION.md) records raw inference, validation losses, deterministic fallback, memory and timing separately. Results justify keeping offline rules as the default.
+4. Replayed the [console workflow](tests/browser-live.json) through Chrome with the real local API. Checked clarification, count corrections, manual approval, event history and export. The benchmark SHA-256 still matches the previous release, `d2e45977fb8bde46a0a412fd31245fbdf69f054a7a8d9edb77aa37f2ec885f32`.
+5. All 59 regression tests, lint, TypeScript and production build passed. The eight workspaces and expanded views passed at five desktop Chrome viewport sizes. Automated accessibility checks found no violations in the tested states. The synthetic English microphone input transcribed exactly on the repeat run. Tamil recognition, physical microphones and subjective playback quality remain limitations. No physical phone testing or manual accessibility audit was performed.
