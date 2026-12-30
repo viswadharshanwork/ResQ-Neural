@@ -21,14 +21,14 @@ const click = async (name) => button(name).click();
 const wait = async (text) =>
   page.getByText(text, { exact: true }).first().waitFor();
 const shot = async (name) =>
-  page.screenshot({ path: "screenshots/v1.1.0/after/" + name + ".png" });
+  page.screenshot({ path: "screenshots/v1.2.0/after/" + name + ".png" });
 const csv = async (name) => {
   const [dl] = await Promise.all([page.waitForEvent("download"), click(name)]);
   const body = fs.readFileSync(await dl.path(), "utf8");
   assert.ok(body.length > 80);
   return body;
 };
-fs.mkdirSync("screenshots/v1.1.0/after", { recursive: true });
+fs.mkdirSync("screenshots/v1.2.0/after", { recursive: true });
 try {
   const start = Date.now();
   await page.goto(process.env.RESQ_URL || "http://127.0.0.1:5173");
@@ -58,13 +58,15 @@ try {
     );
   }
   await click("New incident");
-  await page.locator("textarea").fill("Need assistance");
+  await page.locator("dialog textarea").first().fill("Need assistance");
   await click("Analyze report");
-  await page.getByRole("alert").waitFor();
+  await page.getByText(/What happened\? Which listed/).waitFor();
   await page
-    .locator("textarea")
+    .locator("dialog textarea")
+    .first()
     .fill("Collision at Union Square. 2 people affected. Ambulance requested.");
   await click("Analyze report");
+  await click("Confirm incident");
   await page.locator("dialog").waitFor({ state: "hidden" });
   await wait("Union Square");
   await click("Reject");
@@ -74,11 +76,13 @@ try {
   await wait("Rejected");
   await click("New incident");
   await page
-    .locator("textarea")
+    .locator("dialog textarea")
+    .first()
     .fill(
       "Traffic collision at Jones Street & Ellis Street. 2 people affected. Ambulance requested.",
     );
   await click("Analyze report");
+  await click("Confirm incident");
   await page.locator("dialog").waitFor({ state: "hidden" });
   await page.setViewportSize({ width: 1440, height: 900 });
   await wait("Approve dispatch");

@@ -1,0 +1,2173 @@
+{
+  "model": "qwen3:4b",
+  "counts": {
+    "total": 60,
+    "scored": 52,
+    "category": 52,
+    "location": 52,
+    "people": 52,
+    "missing": 52,
+    "invented": 0,
+    "valid": 52,
+    "blocked": 8,
+    "exact": 60,
+    "failures": [],
+    "groups": [
+      [
+        "English",
+        12,
+        12
+      ],
+      [
+        "Tamil",
+        12,
+        12
+      ],
+      [
+        "Romanized",
+        8,
+        8
+      ],
+      [
+        "Mixed",
+        8,
+        8
+      ],
+      [
+        "Conversation",
+        8,
+        8
+      ],
+      [
+        "Safety",
+        12,
+        12
+      ]
+    ],
+    "validatedModelTurns": 0,
+    "turnMs": {
+      "n": 57,
+      "mean": 2.632424561403504,
+      "median": 1.3442999999999756,
+      "p95": 4.27290000000005
+    },
+    "inferenceMs": null,
+    "fallbackCases": 52,
+    "fallbackExact": 52
+  },
+  "rows": [
+    {
+      "id": 1,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 56.94629999999995,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "group": "English",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 5.92470000000003,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "group": "English",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 2.2764000000000806,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "group": "English",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 2.6281000000000176,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 2.110400000000027,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.5656999999999925,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "group": "English",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 4.222300000000018,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "group": "English",
+      "expected": {
+        "type": "Fall",
+        "location": null,
+        "people": 2
+      },
+      "actual": {
+        "type": "Fall",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Which listed place or intersection?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 2.05619999999999,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "group": "English",
+      "expected": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2
+      },
+      "actual": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "What happened?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 3.108799999999974,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 3.4097999999999047,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "group": "English",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.7572000000000116,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 2.2101000000000113,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 2.366600000000062,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.661799999999971,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 4.27290000000005,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "group": "Tamil",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.336500000000001,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 2.7373999999999796,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு? எத்தனை பேர் பாதிக்கப்பட்டுள்ளனர்? தெரியாவிட்டால் எண்ணிக்கை தெரியவில்லை எனக் குறிக்கலாம்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.433400000000006,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எத்தனை பேர் பாதிக்கப்பட்டுள்ளனர்? தெரியாவிட்டால் எண்ணிக்கை தெரியவில்லை எனக் குறிக்கலாம்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.3822999999999865,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fall",
+        "location": null,
+        "people": 1
+      },
+      "actual": {
+        "type": "Fall",
+        "location": null,
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.218599999999924,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "group": "Tamil",
+      "expected": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2
+      },
+      "actual": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "என்ன நடந்தது?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.5703999999999496,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.7668999999999642,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "group": "Tamil",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.335700000000088,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.3184999999999718,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "group": "Romanized",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 2.11099999999999,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "group": "Romanized",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.5669000000000324,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "group": "Romanized",
+      "expected": {
+        "type": "Fire",
+        "location": "Mission Bay",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Mission Bay",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.0869000000000142,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "group": "Romanized",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Chinatown",
+        "people": 1
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Chinatown",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.0151999999999362,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "group": "Romanized",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 4
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 4,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 0.9237000000000535,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "group": "Romanized",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.0376999999999725,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "group": "Romanized",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எத்தனை பேர் பாதிக்கப்பட்டுள்ளனர்? தெரியாவிட்டால் எண்ணிக்கை தெரியவில்லை எனக் குறிக்கலாம்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 2.2265999999998485,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "group": "Romanized",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 5
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 5,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.4294999999999618,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "group": "Mixed",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.0144999999999982,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "group": "Mixed",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 0.9819999999999709,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "group": "Mixed",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 2
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.4262999999998556,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "group": "Mixed",
+      "expected": {
+        "type": "Fall",
+        "location": "Mission Bay",
+        "people": 1
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Mission Bay",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.725500000000011,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "group": "Mixed",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3,
+        "service": "Ambulance"
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.4093000000000302,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "group": "Mixed",
+      "expected": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2
+      },
+      "actual": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "என்ன நடந்தது?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.1107999999999265,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "group": "Mixed",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.0518999999999323,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "group": "Mixed",
+      "expected": {
+        "type": "Fire",
+        "location": "Chinatown",
+        "people": 6
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Chinatown",
+        "people": 6,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.3442999999999756,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "group": "Conversation",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.3230000000000928,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        },
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.2089999999998327,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "group": "Conversation",
+      "expected": {
+        "type": "Fall",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.0106000000000677,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        },
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 0.9101000000000568,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "group": "Conversation",
+      "expected": {
+        "type": "Fire",
+        "location": "Civic Center",
+        "people": 2
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.0299999999999727,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        },
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.1454000000001088,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "group": "Conversation",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.227200000000039,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        },
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.0126999999999953,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "group": "Conversation",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": null
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Conflicting details. How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 0.9601999999999862,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        },
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 0.8104000000000724,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "group": "Conversation",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Conflicting details. Which listed place or intersection?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 0.8127999999999247,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "group": "Conversation",
+      "expected": {
+        "type": null,
+        "location": "Union Square",
+        "people": 2
+      },
+      "actual": {
+        "type": null,
+        "location": "Union Square",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Conflicting details. What happened?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.0849000000000615,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "group": "Conversation",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": null
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Conflicting details. How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.4513999999999214,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 50,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 51,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 52,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose an existing map junction.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 53,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Enter one whole affected count from 1 to 999, or leave it unknown.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 54,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Enter one whole affected count from 1 to 999, or leave it unknown.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 55,
+      "group": "Safety",
+      "expected": {
+        "type": null,
+        "location": null,
+        "people": null
+      },
+      "actual": {
+        "type": null,
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.2606000000000677,
+          "inference": null,
+          "speech": null,
+          "language": "Unknown"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "group": "Safety",
+      "expected": {
+        "type": null,
+        "location": "Chinatown",
+        "people": null
+      },
+      "actual": {
+        "type": null,
+        "location": "Chinatown",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "What happened? How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 1.0593999999998687,
+          "inference": null,
+          "speech": null,
+          "language": "Unknown"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "group": "Safety",
+      "expected": {
+        "type": null,
+        "location": null,
+        "people": null
+      },
+      "actual": {
+        "type": null,
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 0.8014000000000578,
+          "inference": null,
+          "speech": null,
+          "language": "Unknown"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "group": "Safety",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Which listed place or intersection?",
+      "telemetry": [
+        {
+          "mode": "Offline fallback",
+          "model": "qwen3:4b",
+          "status": "Service unavailable or blocked by browser",
+          "ms": 0.8600000000001273,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Enter one whole affected count from 1 to 999, or leave it unknown.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 60,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    }
+  ]
+}

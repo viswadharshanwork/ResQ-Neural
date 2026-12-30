@@ -45,4 +45,4 @@ if __name__ == "__main__":
     Path("tests/voice-results.json").write_text(json.dumps({
         "engine": "faster-whisper base CPU int8, four threads, synthetic eSpeak NG 135 wpm",
         "initialRSS": baseline, "finalRSS": memory.rss, "peakWorkingSet": getattr(memory, "peak_wset", None),
-        "results":results}, ensure_ascii=False, indent=2)+"\n",encoding="utf8")
+        "results":results}, ensure_ascii=False, indent=2)+"\n",encoding="utf8", newline="\n")

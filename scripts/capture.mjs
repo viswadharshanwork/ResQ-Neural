@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const dir = "screenshots/v1.1.0/after";
+const dir = "screenshots/v1.2.0/after";
 fs.mkdirSync(dir, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -44,7 +44,7 @@ try {
       assert.deepEqual(
         rows,
         JSON.parse(
-          fs.readFileSync("screenshots/v1.1.0/before/benchmarks.json", "utf8"),
+          fs.readFileSync("screenshots/v1.2.0/before/benchmarks.json", "utf8"),
         ),
       );
       console.log(rows.map((r) => [r.name, r.standard, r.optimized]));

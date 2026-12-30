@@ -1,0 +1,88 @@
+{
+  "engine": "faster-whisper base CPU int8, four threads, synthetic eSpeak NG 135 wpm",
+  "initialRSS": 65564672,
+  "finalRSS": 225935360,
+  "peakWorkingSet": 395878400,
+  "results": [
+    {
+      "text": "There is a car accident near Union Square. Two people are injured.",
+      "language": "en",
+      "seconds": 5.0291875,
+      "ms": 1407.8,
+      "expected": "There is a car accident near Union Square. Two people are injured.",
+      "expected_language": "en",
+      "mode": "en",
+      "wer": 0.0
+    },
+    {
+      "text": "There is a car accident near Union Square. Two people are injured.",
+      "language": "en",
+      "seconds": 5.0291875,
+      "ms": 1459.8,
+      "expected": "There is a car accident near Union Square. Two people are injured.",
+      "expected_language": "en",
+      "mode": "auto",
+      "wer": 0.0
+    },
+    {
+      "text": "a fire at Civic Center. Three people need help.",
+      "language": "en",
+      "seconds": 4.2155625,
+      "ms": 793.9,
+      "expected": "A fire at Civic Center. Three people need help.",
+      "expected_language": "en",
+      "mode": "en",
+      "wer": 0.0
+    },
+    {
+      "text": "a fire at Civic Center. Three people need help.",
+      "language": "en",
+      "seconds": 4.2155625,
+      "ms": 1522.5,
+      "expected": "A fire at Civic Center. Three people need help.",
+      "expected_language": "en",
+      "mode": "auto",
+      "wer": 0.0
+    },
+    {
+      "text": "கொள்ளும் போலுமார்கியே மீதுந்தார் அம்மிலாம் சமேந்தும்",
+      "language": "ta",
+      "seconds": 4.0675625,
+      "ms": 1157.4,
+      "expected": "ஒருவர் கீழே விழுந்தார். ஆம்புலன்ஸ் வேண்டும்.",
+      "expected_language": "ta",
+      "mode": "ta",
+      "wer": 1.0
+    },
+    {
+      "text": "โอลิมารคีให้มีขึ้นตา อำลังสเมืองดึง",
+      "language": "th",
+      "seconds": 4.0675625,
+      "ms": 1581.0,
+      "expected": "ஒருவர் கீழே விழுந்தார். ஆம்புலன்ஸ் வேண்டும்.",
+      "expected_language": "ta",
+      "mode": "auto",
+      "wer": 1.0
+    },
+    {
+      "text": "மாதனமிம்பத்தும் நடந்தது இரந்து பேர்காயமாக் கைந்தனர்",
+      "language": "ta",
+      "seconds": 4.8119375,
+      "ms": 1080.3,
+      "expected": "வாகன விபத்து நடந்தது. இரண்டு பேர் காயம் அடைந்தனர்.",
+      "expected_language": "ta",
+      "mode": "ta",
+      "wer": 0.8571
+    },
+    {
+      "text": "மாதனமிம்பத்தும் நடந்தது இரண்டு பேர்காயமாக் கைந்தனர்",
+      "language": "ml",
+      "seconds": 4.8119375,
+      "ms": 1698.9,
+      "expected": "வாகன விபத்து நடந்தது. இரண்டு பேர் காயம் அடைந்தனர்.",
+      "expected_language": "ta",
+      "mode": "auto",
+      "wer": 0.7143
+    }
+  ]
+}

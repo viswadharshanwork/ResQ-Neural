@@ -8,7 +8,7 @@ const page = await browser.newPage({
   reducedMotion: "reduce",
   viewport: { width: 1440, height: 900 },
 });
-const output = "screenshots/v1.1.0/after";
+const output = "screenshots/v1.2.0/after";
 fs.mkdirSync(output, { recursive: true });
 page.setDefaultTimeout(7500);
 const errors = [];

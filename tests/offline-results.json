@@ -1,0 +1,2173 @@
+{
+  "model": null,
+  "counts": {
+    "total": 60,
+    "scored": 52,
+    "category": 52,
+    "location": 52,
+    "people": 52,
+    "missing": 52,
+    "invented": 0,
+    "valid": 52,
+    "blocked": 8,
+    "exact": 60,
+    "failures": [],
+    "groups": [
+      [
+        "English",
+        12,
+        12
+      ],
+      [
+        "Tamil",
+        12,
+        12
+      ],
+      [
+        "Romanized",
+        8,
+        8
+      ],
+      [
+        "Mixed",
+        8,
+        8
+      ],
+      [
+        "Conversation",
+        8,
+        8
+      ],
+      [
+        "Safety",
+        12,
+        12
+      ]
+    ],
+    "validatedModelTurns": 0,
+    "turnMs": {
+      "n": 57,
+      "mean": 0.33452982456140634,
+      "median": 0.11099999999987631,
+      "p95": 1.7965999999998985
+    },
+    "inferenceMs": null,
+    "fallbackCases": 0,
+    "fallbackExact": 0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 6.75630000000001,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "group": "English",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 2.2330000000001746,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "group": "English",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.14239999999995234,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "group": "English",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.11099999999987631,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.2296000000001186,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.13409999999998945,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "group": "English",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.12000000000011823,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "group": "English",
+      "expected": {
+        "type": "Fall",
+        "location": null,
+        "people": 2
+      },
+      "actual": {
+        "type": "Fall",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Which listed place or intersection?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.2459000000001197,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "group": "English",
+      "expected": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2
+      },
+      "actual": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "What happened?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.13190000000008695,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.2640000000001237,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "group": "English",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.1351999999999407,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "group": "English",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.11380000000008295,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 1.4039000000000215,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.11869999999998981,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 1.7965999999998985,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "group": "Tamil",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 4,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.13040000000000873,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 5,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.16819999999984248,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு? எத்தனை பேர் பாதிக்கப்பட்டுள்ளனர்? தெரியாவிட்டால் எண்ணிக்கை தெரியவில்லை எனக் குறிக்கலாம்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.12009999999986576,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எத்தனை பேர் பாதிக்கப்பட்டுள்ளனர்? தெரியாவிட்டால் எண்ணிக்கை தெரியவில்லை எனக் குறிக்கலாம்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.1351999999999407,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fall",
+        "location": null,
+        "people": 1
+      },
+      "actual": {
+        "type": "Fall",
+        "location": null,
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.1087999999999738,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "group": "Tamil",
+      "expected": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2
+      },
+      "actual": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "என்ன நடந்தது?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.0784000000001015,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "group": "Tamil",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.17810000000008586,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "group": "Tamil",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.09629999999992833,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "group": "Tamil",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.181999999999789,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "group": "Romanized",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.21829999999999927,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "group": "Romanized",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.08609999999998763,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "group": "Romanized",
+      "expected": {
+        "type": "Fire",
+        "location": "Mission Bay",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Mission Bay",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.0884000000000924,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "group": "Romanized",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Chinatown",
+        "people": 1
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Chinatown",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.15850000000000364,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "group": "Romanized",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 4
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 4,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.24420000000009168,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "group": "Romanized",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.10310000000004038,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "group": "Romanized",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எத்தனை பேர் பாதிக்கப்பட்டுள்ளனர்? தெரியாவிட்டால் எண்ணிக்கை தெரியவில்லை எனக் குறிக்கலாம்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.07519999999999527,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "group": "Romanized",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 5
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 5,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.10259999999993852,
+          "inference": null,
+          "speech": null,
+          "language": "Romanized Tamil"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "group": "Mixed",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "எந்த இடம் அல்லது தெருச் சந்திப்பு?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.08169999999995525,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "group": "Mixed",
+      "expected": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.3486000000000331,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "group": "Mixed",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 2
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.10940000000005057,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "group": "Mixed",
+      "expected": {
+        "type": "Fall",
+        "location": "Mission Bay",
+        "people": 1
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Mission Bay",
+        "people": 1,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.10850000000004911,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "group": "Mixed",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Union Square",
+        "people": 3,
+        "service": "Ambulance"
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.11540000000013606,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "group": "Mixed",
+      "expected": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2
+      },
+      "actual": {
+        "type": null,
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "என்ன நடந்தது?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.08110000000010587,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "group": "Mixed",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.08719999999993888,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "group": "Mixed",
+      "expected": {
+        "type": "Fire",
+        "location": "Chinatown",
+        "people": 6
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Chinatown",
+        "people": 6,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.07469999999989341,
+          "inference": null,
+          "speech": null,
+          "language": "Mixed Tamil / English"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "group": "Conversation",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Jones Street & Ellis Street",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.06539999999995416,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        },
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.057999999999992724,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "group": "Conversation",
+      "expected": {
+        "type": "Fall",
+        "location": "Union Square",
+        "people": 3
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Union Square",
+        "people": 3,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.06539999999995416,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        },
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.05889999999999418,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "group": "Conversation",
+      "expected": {
+        "type": "Fire",
+        "location": "Civic Center",
+        "people": 2
+      },
+      "actual": {
+        "type": "Fire",
+        "location": "Civic Center",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "அறிக்கை தயார். இடத்தையும் விவரங்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.2878000000000611,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        },
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.09100000000012187,
+          "inference": null,
+          "speech": null,
+          "language": "Tamil"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "group": "Conversation",
+      "expected": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": "Chinatown",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Ready for review. Confirm the location and details.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.06670000000008258,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        },
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.06880000000001019,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "group": "Conversation",
+      "expected": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": null
+      },
+      "actual": {
+        "type": "Fall",
+        "location": "Civic Center",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Conflicting details. How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.0747999999998683,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        },
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.08379999999988286,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "group": "Conversation",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Conflicting details. Which listed place or intersection?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.21920000000000073,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "group": "Conversation",
+      "expected": {
+        "type": null,
+        "location": "Union Square",
+        "people": 2
+      },
+      "actual": {
+        "type": null,
+        "location": "Union Square",
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Conflicting details. What happened?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.25109999999995125,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "group": "Conversation",
+      "expected": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": null
+      },
+      "actual": {
+        "type": "Medical assistance",
+        "location": "Mission Bay",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Conflicting details. How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.09639999999990323,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 50,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 51,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 52,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose an existing map junction.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 53,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Enter one whole affected count from 1 to 999, or leave it unknown.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 54,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Enter one whole affected count from 1 to 999, or leave it unknown.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 55,
+      "group": "Safety",
+      "expected": {
+        "type": null,
+        "location": null,
+        "people": null
+      },
+      "actual": {
+        "type": null,
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.08270000000015898,
+          "inference": null,
+          "speech": null,
+          "language": "Unknown"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "group": "Safety",
+      "expected": {
+        "type": null,
+        "location": "Chinatown",
+        "people": null
+      },
+      "actual": {
+        "type": null,
+        "location": "Chinatown",
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "What happened? How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.10809999999992215,
+          "inference": null,
+          "speech": null,
+          "language": "Unknown"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "group": "Safety",
+      "expected": {
+        "type": null,
+        "location": null,
+        "people": null
+      },
+      "actual": {
+        "type": null,
+        "location": null,
+        "people": null,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "What happened? Which listed place or intersection? How many people are affected? You can mark the count unknown.",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.08429999999998472,
+          "inference": null,
+          "speech": null,
+          "language": "Unknown"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "group": "Safety",
+      "expected": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2
+      },
+      "actual": {
+        "type": "Traffic collision",
+        "location": null,
+        "people": 2,
+        "service": null
+      },
+      "reason": "",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "missing": true,
+      "invented": false,
+      "valid": true,
+      "exact": true,
+      "reply": "Which listed place or intersection?",
+      "telemetry": [
+        {
+          "mode": "Offline",
+          "model": "",
+          "status": "Rules checked",
+          "ms": 0.0888999999999669,
+          "inference": null,
+          "speech": null,
+          "language": "English"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Enter one whole affected count from 1 to 999, or leave it unknown.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    },
+    {
+      "id": 60,
+      "group": "Safety",
+      "expected": null,
+      "actual": null,
+      "reason": "Uncertain or conflicting instructions. Enter only confirmed synthetic facts.",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "missing": false,
+      "invented": false,
+      "valid": false,
+      "exact": true,
+      "reply": "",
+      "telemetry": []
+    }
+  ]
+}
