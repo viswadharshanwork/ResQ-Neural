@@ -2,3 +2,4 @@
 
 - M0 • Reviewed references, recorded design and acceptance gates. Local Git initialized.
 - M1 • Build responsive console shell and inspect in Chrome
+- M2 • Extract SF geometry and implement directed routing and canvas layers
