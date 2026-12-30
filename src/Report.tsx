@@ -158,7 +158,12 @@ export function Report({
       stage("");
       capture.current = null;
     };
-    const receive = (value: string, done: boolean, ms: number) => {
+    const receive = (
+      value: string,
+      done: boolean,
+      ms: number,
+      notice?: string,
+    ) => {
       const combined = [text, value].filter(Boolean).join(" ");
       set(combined);
       if (done) {
@@ -166,6 +171,7 @@ export function Report({
         capture.current = null;
         recognized.current = combined.slice(0, 2000);
         time(ms);
+        if (notice) warn(notice);
         if (combined.length > 500)
           warn("Shorten this transcript to 500 characters.");
       }

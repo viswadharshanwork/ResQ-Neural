@@ -10,7 +10,16 @@ type Recognition = {
   onresult: (e: { results: SpeechRecognitionResultList }) => void;
 };
 export type Capture = { stop: () => void; cancel: () => void };
-type Listener = (value: string, done: boolean, ms: number) => void;
+type Listener = (
+  value: string,
+  done: boolean,
+  ms: number,
+  notice?: string,
+) => void;
+export function detectionWarning(selected: string, detected: unknown) {
+  if (selected === "auto" && detected !== "en" && detected !== "ta")
+    return "Whisper did not detect English or Tamil. Check the transcript, select a language and retry, or type your report.";
+}
 export const noSpeech = "No speech detected. Retry or type your report.";
 export function browserVoice(
   lang: string,
@@ -149,7 +158,12 @@ export function localVoice(
             return;
           }
           if (!Number.isFinite(data.ms) || data.ms < 0) throw Error();
-          receive(data.text.trim(), true, data.ms);
+          receive(
+            data.text.trim(),
+            true,
+            data.ms,
+            detectionWarning(lang, data.language),
+          );
         } catch {
           if (!controller.signal.aborted)
             error(

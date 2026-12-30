@@ -1,0 +1,436 @@
+{
+  "aggregate": [
+    {
+      "voice": "en",
+      "mode": "auto",
+      "n": 2,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ms": 1850.75
+    },
+    {
+      "voice": "en",
+      "mode": "fixed",
+      "n": 2,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ms": 954.65
+    },
+    {
+      "voice": "ta",
+      "mode": "auto",
+      "n": 6,
+      "wer": 1.2083,
+      "cer": 0.9924,
+      "ms": 6803.3167
+    },
+    {
+      "voice": "ta",
+      "mode": "fixed",
+      "n": 6,
+      "wer": 0.8704,
+      "cer": 0.4702,
+      "ms": 1283.35
+    },
+    {
+      "voice": "ta",
+      "mode": "no_vad",
+      "n": 6,
+      "wer": 0.8704,
+      "cer": 0.4702,
+      "ms": 1253.7
+    },
+    {
+      "voice": "ta",
+      "mode": "prompt",
+      "n": 6,
+      "wer": 0.9276,
+      "cer": 0.5863,
+      "ms": 1246.1667
+    },
+    {
+      "voice": "ta",
+      "mode": "slower",
+      "n": 6,
+      "wer": 0.9236,
+      "cer": 0.4277,
+      "ms": 2842.4833
+    }
+  ],
+  "samples": [
+    {
+      "text": "There is a car accident near Union Square. Two people are injured.",
+      "language": "en",
+      "seconds": 5.0291875,
+      "ms": 1996.7,
+      "wer": 0.0,
+      "cer": 0.0,
+      "reference": "There is a car accident near Union Square. Two people are injured.",
+      "voice": "en",
+      "mode": "auto"
+    },
+    {
+      "text": "There is a car accident near Union Square. Two people are injured.",
+      "language": "en",
+      "seconds": 5.0291875,
+      "ms": 979.7,
+      "wer": 0.0,
+      "cer": 0.0,
+      "reference": "There is a car accident near Union Square. Two people are injured.",
+      "voice": "en",
+      "mode": "fixed"
+    },
+    {
+      "text": "a fire at Civic Center. Three people need help.",
+      "language": "en",
+      "seconds": 4.2155625,
+      "ms": 1704.8,
+      "wer": 0.0,
+      "cer": 0.0,
+      "reference": "A fire at Civic Center. Three people need help.",
+      "voice": "en",
+      "mode": "auto"
+    },
+    {
+      "text": "a fire at Civic Center. Three people need help.",
+      "language": "en",
+      "seconds": 4.2155625,
+      "ms": 929.6,
+      "wer": 0.0,
+      "cer": 0.0,
+      "reference": "A fire at Civic Center. Three people need help.",
+      "voice": "en",
+      "mode": "fixed"
+    },
+    {
+      "text": "โอลิมารคีให้มีขึ้นตา อำลังสเมืองดึง",
+      "language": "th",
+      "seconds": 4.0675625,
+      "ms": 1905.1,
+      "wer": 1.0,
+      "cer": 1.0,
+      "reference": "ஒருவர் கீழே விழுந்தார். ஆம்புலன்ஸ் வேண்டும்.",
+      "voice": "ta",
+      "mode": "auto"
+    },
+    {
+      "text": "கொள்ளும் போலுமார்கியே மீதுந்தார் அம்மிலாம் சமேந்தும்",
+      "language": "ta",
+      "seconds": 4.0675625,
+      "ms": 1341.4,
+      "wer": 1.0,
+      "cer": 0.7368,
+      "reference": "ஒருவர் கீழே விழுந்தார். ஆம்புலன்ஸ் வேண்டும்.",
+      "voice": "ta",
+      "mode": "fixed"
+    },
+    {
+      "text": "கொள்ளும் போலுமார்கியே மீதுந்தார் அம்மிலாம் சமேந்தும்",
+      "language": "ta",
+      "seconds": 4.0675625,
+      "ms": 1224.2,
+      "wer": 1.0,
+      "cer": 0.7368,
+      "reference": "ஒருவர் கீழே விழுந்தார். ஆம்புலன்ஸ் வேண்டும்.",
+      "voice": "ta",
+      "mode": "no_vad"
+    },
+    {
+      "text": "போருமார்கியே மிகுந்தார் அம்மில் மேந்தும்",
+      "language": "ta",
+      "seconds": 5.203875,
+      "ms": 1267.5,
+      "wer": 1.0,
+      "cer": 0.4474,
+      "reference": "ஒருவர் கீழே விழுந்தார். ஆம்புலன்ஸ் வேண்டும்.",
+      "voice": "ta",
+      "mode": "slower"
+    },
+    {
+      "text": "",
+      "language": "ta",
+      "seconds": 4.0675625,
+      "ms": 1231.0,
+      "wer": 1.0,
+      "cer": 1.0,
+      "reference": "ஒருவர் கீழே விழுந்தார். ஆம்புலன்ஸ் வேண்டும்.",
+      "voice": "ta",
+      "mode": "prompt"
+    },
+    {
+      "text": "மாதனமிம் பினர்ந்த பிர்நுப் பிர்காயமாதனர்",
+      "language": "ml",
+      "seconds": 4.8118125,
+      "ms": 7937.0,
+      "wer": 1.0,
+      "cer": 0.5714,
+      "reference": "வாகன விபத்து நடந்தது. இரண்டு பேர் காயம் அடைந்தனர்.",
+      "voice": "ta",
+      "mode": "auto"
+    },
+    {
+      "text": "மாதனமிம்பத்தும் நடந்தது இரண்டு பேர்காயமாக் கைந்தனர்",
+      "language": "ta",
+      "seconds": 4.8118125,
+      "ms": 1215.1,
+      "wer": 0.7143,
+      "cer": 0.2619,
+      "reference": "வாகன விபத்து நடந்தது. இரண்டு பேர் காயம் அடைந்தனர்.",
+      "voice": "ta",
+      "mode": "fixed"
+    },
+    {
+      "text": "மாதனமிம்பத்தும் நடந்தது இரண்டு பேர்காயமாக் கைந்தனர்",
+      "language": "ta",
+      "seconds": 4.8118125,
+      "ms": 1225.5,
+      "wer": 0.7143,
+      "cer": 0.2619,
+      "reference": "வாகன விபத்து நடந்தது. இரண்டு பேர் காயம் அடைந்தனர்.",
+      "voice": "ta",
+      "mode": "no_vad"
+    },
+    {
+      "text": "மாதனமிம் பின்னுடன் பத்திரண்டு பேர்காய மாதனர்",
+      "language": "ta",
+      "seconds": 6.21025,
+      "ms": 9001.5,
+      "wer": 1.0,
+      "cer": 0.4762,
+      "reference": "வாகன விபத்து நடந்தது. இரண்டு பேர் காயம் அடைந்தனர்.",
+      "voice": "ta",
+      "mode": "slower"
+    },
+    {
+      "text": "மாதனம் மிகவுட்டு நடந்தது, இறந்து பெர்காயமாடைந்தனர்.",
+      "language": "ta",
+      "seconds": 4.8118125,
+      "ms": 1280.3,
+      "wer": 0.8571,
+      "cer": 0.381,
+      "reference": "வாகன விபத்து நடந்தது. இரண்டு பேர் காயம் அடைந்தனர்.",
+      "voice": "ta",
+      "mode": "prompt"
+    },
+    {
+      "text": "Saaliailiran vupaa dunun ja modina, mun vupirkkaa ja matain dunun.",
+      "language": "fi",
+      "seconds": 5.7028125,
+      "ms": 5776.9,
+      "wer": 1.25,
+      "cer": 1.0577,
+      "reference": "சாலையில் இரண்டு வாகனங்கள் மோதின. மூன்று பேர் காயம் அடைந்தனர்.",
+      "voice": "ta",
+      "mode": "auto"
+    },
+    {
+      "text": "சாலையில் இருப்பாட்டனர் மோதினர் முன்று பேர்காயமாக் கைந்தனர்",
+      "language": "ta",
+      "seconds": 5.7028125,
+      "ms": 1296.1,
+      "wer": 0.875,
+      "cer": 0.3462,
+      "reference": "சாலையில் இரண்டு வாகனங்கள் மோதின. மூன்று பேர் காயம் அடைந்தனர்.",
+      "voice": "ta",
+      "mode": "fixed"
+    },
+    {
+      "text": "சாலையில் இருப்பாட்டனர் மோதினர் முன்று பேர்காயமாக் கைந்தனர்",
+      "language": "ta",
+      "seconds": 5.7028125,
+      "ms": 1317.3,
+      "wer": 0.875,
+      "cer": 0.3462,
+      "reference": "சாலையில் இரண்டு வாகனங்கள் மோதின. மூன்று பேர் காயம் அடைந்தனர்.",
+      "voice": "ta",
+      "mode": "no_vad"
+    },
+    {
+      "text": "சாலையில் இருக்குப் பாட்டனன்று மோடினர் முன்று பேர்காயமாக் கைந்தனர்",
+      "language": "ta",
+      "seconds": 7.4525625,
+      "ms": 1510.9,
+      "wer": 0.875,
+      "cer": 0.4038,
+      "reference": "சாலையில் இரண்டு வாகனங்கள் மோதின. மூன்று பேர் காயம் அடைந்தனர்.",
+      "voice": "ta",
+      "mode": "slower"
+    },
+    {
+      "text": "சாலையில் இருப்பாடனர் மோதினர் முன்று பேர்காயமாக் கைந்தனர்",
+      "language": "ta",
+      "seconds": 5.7028125,
+      "ms": 1294.8,
+      "wer": 0.875,
+      "cer": 0.3269,
+      "reference": "சாலையில் இரண்டு வாகனங்கள் மோதின. மூன்று பேர் காயம் அடைந்தனர்.",
+      "voice": "ta",
+      "mode": "prompt"
+    },
+    {
+      "text": "angepär mehrere Mandanar.",
+      "language": "de",
+      "seconds": 4.909,
+      "ms": 14011.0,
+      "wer": 1.0,
+      "cer": 1.0,
+      "reference": "கடையில் தீப்பிடித்துள்ளது. நான்கு பேர் வெளியே வந்தனர்.",
+      "voice": "ta",
+      "mode": "auto"
+    },
+    {
+      "text": "காணையும் பிவிட்டில்லாமும் நாங்கள் பேர் மெளியே மந்தானர்",
+      "language": "ta",
+      "seconds": 4.909,
+      "ms": 1306.1,
+      "wer": 0.8333,
+      "cer": 0.5106,
+      "reference": "கடையில் தீப்பிடித்துள்ளது. நான்கு பேர் வெளியே வந்தனர்.",
+      "voice": "ta",
+      "mode": "fixed"
+    },
+    {
+      "text": "காணையும் பிவிட்டில்லாமும் நாங்கள் பேர் மெளியே மந்தானர்",
+      "language": "ta",
+      "seconds": 4.909,
+      "ms": 1208.9,
+      "wer": 0.8333,
+      "cer": 0.5106,
+      "reference": "கடையில் தீப்பிடித்துள்ளது. நான்கு பேர் வெளியே வந்தனர்.",
+      "voice": "ta",
+      "mode": "no_vad"
+    },
+    {
+      "text": "கணையில் தீ்விட்டுல்லாம் நான் பேர் வெளியே வந்தார்",
+      "language": "ta",
+      "seconds": 6.3308125,
+      "ms": 1199.3,
+      "wer": 0.6667,
+      "cer": 0.2979,
+      "reference": "கடையில் தீப்பிடித்துள்ளது. நான்கு பேர் வெளியே வந்தனர்.",
+      "voice": "ta",
+      "mode": "slower"
+    },
+    {
+      "text": "காணையும் திவிட்டுல்லாம் நாங்கள் பேர் மெளியே மந்தானர்.",
+      "language": "ta",
+      "seconds": 4.909,
+      "ms": 1257.7,
+      "wer": 0.8333,
+      "cer": 0.4681,
+      "reference": "கடையில் தீப்பிடித்துள்ளது. நான்கு பேர் வெளியே வந்தனர்.",
+      "voice": "ta",
+      "mode": "prompt"
+    },
+    {
+      "text": "แพรินวินยายยัด ที่โอริมอร์มายังกิดวิยินตาร",
+      "language": "th",
+      "seconds": 3.5705625,
+      "ms": 2452.5,
+      "wer": 1.0,
+      "cer": 1.0,
+      "reference": "பேருந்து நிலையத்தில் ஒருவர் மயங்கி விழுந்தார்.",
+      "voice": "ta",
+      "mode": "auto"
+    },
+    {
+      "text": "பேர்ந்து நியாயாத் திருமார் மாயாங்கே வீர்ந்தார்",
+      "language": "ta",
+      "seconds": 3.5705625,
+      "ms": 1319.9,
+      "wer": 1.0,
+      "cer": 0.3659,
+      "reference": "பேருந்து நிலையத்தில் ஒருவர் மயங்கி விழுந்தார்.",
+      "voice": "ta",
+      "mode": "fixed"
+    },
+    {
+      "text": "பேர்ந்து நியாயாத் திருமார் மாயாங்கே வீர்ந்தார்",
+      "language": "ta",
+      "seconds": 3.5705625,
+      "ms": 1284.4,
+      "wer": 1.0,
+      "cer": 0.3659,
+      "reference": "பேருந்து நிலையத்தில் ஒருவர் மயங்கி விழுந்தார்.",
+      "voice": "ta",
+      "mode": "no_vad"
+    },
+    {
+      "text": "பெரிந்தும் நிலையாட்டில்லும் பர்மாயாங்கிவிருந்தார்",
+      "language": "ta",
+      "seconds": 4.4980625,
+      "ms": 1292.8,
+      "wer": 1.0,
+      "cer": 0.3659,
+      "reference": "பேருந்து நிலையத்தில் ஒருவர் மயங்கி விழுந்தார்.",
+      "voice": "ta",
+      "mode": "slower"
+    },
+    {
+      "text": "பெரிந்து நியாயாட்டில் ஒரு மர்மாயாங்கே வீர்ந்தார்.",
+      "language": "ta",
+      "seconds": 3.5705625,
+      "ms": 1206.9,
+      "wer": 1.0,
+      "cer": 0.3415,
+      "reference": "பேருந்து நிலையத்தில் ஒருவர் மயங்கி விழுந்தார்.",
+      "voice": "ta",
+      "mode": "prompt"
+    },
+    {
+      "text": "Rundu perik, kemarut, kemarut, kemarut, amite, maita, kega, kega, kega.",
+      "language": "la",
+      "seconds": 3.975375,
+      "ms": 8737.4,
+      "wer": 2.0,
+      "cer": 1.325,
+      "reference": "இரண்டு பேருக்கு மருத்துவ உதவி தேவைப்படுகிறது.",
+      "voice": "ta",
+      "mode": "auto"
+    },
+    {
+      "text": "இரண்டு பேர்க்குமார்த்துமாள்தமே பேர்மாக்குக்கிறார்த்து",
+      "language": "ta",
+      "seconds": 3.975375,
+      "ms": 1221.5,
+      "wer": 0.8,
+      "cer": 0.6,
+      "reference": "இரண்டு பேருக்கு மருத்துவ உதவி தேவைப்படுகிறது.",
+      "voice": "ta",
+      "mode": "fixed"
+    },
+    {
+      "text": "இரண்டு பேர்க்குமார்த்துமாள்தமே பேர்மாக்குக்கிறார்த்து",
+      "language": "ta",
+      "seconds": 3.975375,
+      "ms": 1261.9,
+      "wer": 0.8,
+      "cer": 0.6,
+      "reference": "இரண்டு பேருக்கு மருத்துவ உதவி தேவைப்படுகிறது.",
+      "voice": "ta",
+      "mode": "no_vad"
+    },
+    {
+      "text": "இரண்டு பேருக்குமார்துமா உடமே பேர் மைத்தாக இருக்கிறார்து",
+      "language": "ta",
+      "seconds": 4.9464375,
+      "ms": 2782.9,
+      "wer": 1.0,
+      "cer": 0.575,
+      "reference": "இரண்டு பேருக்கு மருத்துவ உதவி தேவைப்படுகிறது.",
+      "voice": "ta",
+      "mode": "slower"
+    },
+    {
+      "text": "",
+      "language": "ta",
+      "seconds": 3.975375,
+      "ms": 1206.3,
+      "wer": 1.0,
+      "cer": 1.0,
+      "reference": "இரண்டு பேருக்கு மருத்துவ உதவி தேவைப்படுகிறது.",
+      "voice": "ta",
+      "mode": "prompt"
+    }
+  ]
+}

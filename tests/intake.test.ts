@@ -9,7 +9,12 @@ import {
   type Submission,
 } from "../src/intake";
 import { discover } from "../src/ollama";
-import { browserVoice, localVoice, speak } from "../src/voice";
+import {
+  browserVoice,
+  localVoice,
+  speak,
+  detectionWarning,
+} from "../src/voice";
 import { detect } from "../src/language";
 const graph = new Graph(JSON.parse(readFileSync("public/roads.json", "utf8")));
 const options = {
@@ -242,4 +247,23 @@ it("never silently selects a remote Tamil voice", () => {
   });
   speak("வணக்கம்", "ta", "", 1, error);
   expect(error).toHaveBeenCalledWith(expect.stringContaining("No local Tamil"));
+});
+it("warns on unsupported automatic Whisper detections without substituting a language", () => {
+  for (const code of ["th", "ml", "fi", "de", "la", undefined])
+    expect(detectionWarning("auto", code)).toMatch(/Check the transcript/);
+  for (const code of ["ta", "en"])
+    expect(detectionWarning("auto", code)).toBeUndefined();
+  expect(detectionWarning("ta", "ta")).toBeUndefined();
+});
+it("preserves caller conflicts and rejects an invented count from a local model", async () => {
+  serve({ ...data, people: 1 });
+  const r = await analyze(
+    "Collision at Union Square.",
+    graph,
+    options,
+    controller().signal,
+  );
+  expect(r.meta.mode).toBe("Offline fallback");
+  expect(r.facts.people).toBeNull();
+  expect(conversation([r], "en").missing).toEqual(["people"]);
 });

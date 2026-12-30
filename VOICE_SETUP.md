@@ -34,3 +34,19 @@ node scripts/voice-browser.mjs
 ```
 
 The first command regenerates four fictional samples in memory, writes test results and saves one synthetic WAV under ignored .research for the browser. The second test requires the helper and preview. It uses Chrome's fake capture device, validates the English transcript, starts both local eSpeak voices and checks rejection of an unrelated origin. These tests do not use a person's microphone. Real microphone permissions, speaker sound and natural speech quality need separate human verification.
+
+## Extended Tamil investigation
+
+Run `pwsh -NoProfile -File scripts/voice-local.ps1 -Probe` to reproduce the [34 recognition trials](tests/voice-probe.json). Two English control utterances and six Tamil utterances came from local eSpeak NG. Four Tamil sentences were new. Whisper Base remained on CPU int8. The script reuses the same 135 words-per-minute audio for selection, silence filtering and prompt comparisons. The slow condition uses a fresh 105 words-per-minute rendering of the same sentence. No clip came from a person.
+
+| Tamil condition | Mean word error | Mean character error | Mean time |
+|---|---:|---:|---:|
+| Automatic language | 120.8% | 99.2% | 6.80 s |
+| Explicit Tamil | 87.0% | 47.0% | 1.28 s |
+| Tamil, silence filtering off | 87.0% | 47.0% | 1.25 s |
+| Tamil, short neutral Tamil prompt | 92.8% | 58.6% | 1.25 s |
+| Tamil, slower synthesis | 92.4% | 42.8% | 2.84 s |
+
+Each mean gives equal weight to each sentence. Word errors can exceed 100% when extra words are inserted. Character scoring uses NFC-normalized Unicode code points with spaces and common punctuation removed. Auto returned Thai twice and Malayalam, Finnish, German and Latin once each. Selecting Tamil improved the output script, but words and affected counts were still unreliable. Disabling voice activity detection produced the same strings on all six samples. Slower speech improved character agreement slightly while worsening word agreement. Neither the prompt nor the speed change warranted a new default. The two English samples were exact in both modes.
+
+The console warns when automatic local recognition returns a language outside English and Tamil. The text remains editable. Select Tamil explicitly when experimenting and use typed input for the simulation. This test cannot separate limitations of the synthesizer from those of the recognizer or predict performance on natural speech. No raw microphone recording, physical microphone verification or new speech model was involved.

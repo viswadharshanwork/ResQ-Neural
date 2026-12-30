@@ -1,4 +1,4 @@
-param([switch]$Evaluate)
+param([switch]$Evaluate,[switch]$Probe)
 $ErrorActionPreference="Stop"
 $env:HF_HUB_OFFLINE='1'
 $env:HF_HUB_DISABLE_TELEMETRY='1'
@@ -9,6 +9,7 @@ $env:PYTHONPATH=(Get-ChildItem -Path "$archive\*\*.dist-info" -Directory | Where
 $python="$HOME\.local\bin\python3.13.exe"
 
 if (!(Test-Path -LiteralPath $python)) { throw "Python 3.13 missing. See VOICE_SETUP.md." }
-if($Evaluate){ & $python -B "$PSScriptRoot/voice_eval.py" }
+if($Probe){ & $python -B "$PSScriptRoot/voice_probe.py" }
+elseif($Evaluate){ & $python -B "$PSScriptRoot/voice_eval.py" }
 else { & $python -B "$PSScriptRoot/voice_server.py" }
 exit $LASTEXITCODE

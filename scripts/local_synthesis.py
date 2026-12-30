@@ -22,11 +22,11 @@ def capture(wav, n, _events):
 synth.espeak_SetSynthCallback(capture)
 
 
-def render(lang, text):
+def render(lang, text, speed=135):
     chunks.clear()
     if synth.espeak_SetVoiceByName(lang.encode()):
         raise RuntimeError("Voice unavailable: " + lang)
-    synth.espeak_SetParameter(1, 135, 0)
+    synth.espeak_SetParameter(1, speed, 0)
     raw = text.encode("utf8")
     if synth.espeak_Synth(raw, c.c_size_t(len(raw)+1), 0, 1, 0, 1, None, None):
         raise RuntimeError("Synthesis failed")
