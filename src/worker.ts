@@ -38,7 +38,7 @@ function tick(){
  }else{
  history.end=engine.time
  const active=engine.calls.some(c=>c.status==='Responding'||c.status==='Transfer'||c.status==='On scene'||(c.status==='Complete'&&!c.base?.done))
- if(!active||engine.time>=14400)clock.pause()
+ if((!active&&!Object.keys(engine.lights).length)||engine.time>=14400)clock.pause()
  }
 }
 self.onmessage=async({data:m}:MessageEvent<Command>)=>{

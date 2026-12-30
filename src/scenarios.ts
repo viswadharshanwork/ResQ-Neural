@@ -10,7 +10,7 @@ export type Config=z.infer<typeof configSchema>
 export function scenario(index:number):Config{
  const reports=['Traffic collision at Jones Street & Ellis Street. 2 people affected. Ambulance requested.']
  if(index===1)reports.push('Fall at Mission Bay. 1 person affected.')
- if(index===6)reports.push('Fire at Jones Street & Ellis Street. Ambulance requested.')
+ if(index===6)reports.splice(0,1,'Collision at junction 334.','Medical incident at junction 334.')
  const offline=fleet.map(u=>u.offline)
  if(index===3)offline[0]=true
  return {index,seed:[42,23,51,42,42,62,42,42][index],load:index===2?.98:.53,cycle:40,closed:[],reports,capacity:index===5?[0,0,3,0]:[4,3,6,2],offline}

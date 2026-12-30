@@ -1,3 +1,4 @@
+import {coordinate, type Lights} from './corridor'
 import {recommend} from './agents'
 import {Graph,type Plan} from './graph'
 import {fleet,facilities,type Config,type Category} from './scenarios'
@@ -10,6 +11,7 @@ export const finished=(c:Call)=>['Cancelled','Complete','Rejected'].includes(c.s
 export type Action={type:'add',report:Report,reportStart?:number}|{type:'approve',id:number,unit:number,revision:number}|{type:'cancel'|'reject'|'reroute',id:number}|{type:'close',edge:number}|{type:'availability',unit:number}|{type:'capacity',hospital:number,value:number}
 export type Log={time:number,stage:number,input:string,output:string,ms:number,call:number}
 export class Engine{
+ lights:Lights={}
  time=0
  calls:Call[]=[]
  logs:Log[]=[]
@@ -18,6 +20,7 @@ export class Engine{
  graph:Graph
  constructor(graph:Graph,config:Config){
  this.graph=graph;this.config=structuredClone(config)
+ if(config.index===6){this.units[0].node=337;this.units[1].node=14808}
  this.units.forEach((u,i)=>u.offline=config.offline[i])
  }
  log(call:number,stage:number,input:string,output:string,since=performance.now()){
@@ -61,6 +64,7 @@ export class Engine{
  const u=this.units[c.unit];u.node=(c.transfer??c.car)!.node;u.assignment=0
  if(c.hospital>=0)cfg.capacity[c.hospital]++
  }
+ for(const light of Object.values(this.lights))if(light.owner===c.id){light.owner=0;light.phase=-1;light.until=this.time+2;light.conflict=false}
  c.status=a.type==='reject'?'Rejected':'Cancelled'
  this.log(c.id,4,'Operator',c.status);this.refresh()
  }
@@ -81,6 +85,16 @@ export class Engine{
  }
  tick(){
  this.time++
+ const moving:[number,Vehicle][]=[]
+ for(const c of this.calls)if(c.status==='Responding'||c.status==='Transfer')moving.push([c.id,(c.transfer??c.car)!])
+ const previous={...this.lights}
+ const start=performance.now()
+ coordinate(this.graph,moving,this.time,this.config,this.lights)
+ for(const [key,l] of Object.entries(this.lights)){
+ const last=previous[Number(key)]
+ if(l.owner!==last?.owner||l.conflict!==last?.conflict||l.phase!==last?.phase)this.log(l.owner||last?.owner||0,5,this.graph.label(+key),l.conflict?'Conflicting request queued':!l.owner?'Restoring normal cycle':l.phase===-1?'Priority requested • clearance':'Priority granted • '+(l.axis?'N/S':'E/W'),start)
+ }
+ const priority=(node:number,axis:number)=>(this.lights[node]?.phase??normal(node,this.time,this.config))===axis
  for(const c of this.calls){
  if(!c.car||!c.base||c.status==='Cancelled')continue
  const green=(node:number,axis:number)=>normal(node,this.time,this.config)===axis
@@ -91,11 +105,11 @@ export class Engine{
  if(this.config.index===4&&this.time===c.start+12){
  const id=c.car.plan.ids[c.car.index+3];if(id!==undefined)this.apply({type:'close',edge:id})
  }
- advance(this.graph,c.car,this.config,green)
+ advance(this.graph,c.car,this.config,priority)
  u.node=c.car.node
  if(c.car.done){c.arrival=this.time;c.status='On scene';this.log(c.id,7,u.id,'Arrived in '+c.car.elapsed+' s')}
  }else if(c.transfer){
- advance(this.graph,c.transfer,this.config,green);u.node=c.transfer.node
+ advance(this.graph,c.transfer,this.config,priority);u.node=c.transfer.node
  if(c.transfer.done){c.status='Complete';u.assignment=0;this.log(c.id,7,u.id,'Transfer complete • unit released');this.refresh()}
  }else if(this.time-c.arrival>=8){
  const hospital=this.hospitals(c)[0]
@@ -106,7 +120,7 @@ export class Engine{
  }
  }
  }
- snapshot(){return {time:this.time,calls:this.calls,logs:this.logs,units:this.units,config:this.config}}
+ snapshot(){return {lights:this.lights,time:this.time,calls:this.calls,logs:this.logs,units:this.units,config:this.config}}
 }
 export type State=ReturnType<Engine['snapshot']>
 
