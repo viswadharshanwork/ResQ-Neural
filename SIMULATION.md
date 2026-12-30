@@ -27,3 +27,27 @@ Run **Analytics → Run benchmarks**, approve the batch and export the JSON. The
 |Conflict, second|42|AMB-12|26 / 20|6 / 0|146 / 146|1|Conflicting approach queues|
 
 The conflict can resolve before the second ambulance reaches the line. Zero stopped seconds is consistent with an earlier queued request. For manual conflict reproduction, approve both calls while still near second zero. The benchmark always does this. These fixtures use idealized advance priority, static per-edge loads and no queue spillback. They measure the implemented model only. The saved time has no established predictive validity for real EMS.
+
+## v1.1.0 regression check
+
+The [v1.0.0 export](screenshots/v1.1.0/before/benchmarks.json) and [v1.1.0 export](screenshots/v1.1.0/after/benchmarks.json) match in every field across nine responses. Each time and wait pair shows standard / optimized seconds through scene arrival. Savings compare the two runs **within** a version. The update itself changed no response times. Both incidents appear separately for two-call scenarios.
+
+| Scenario and call | Seed | v1.0.0 | v1.1.0 | Saved (s) | Reduction | Wait (s) | Outcome | Verified condition |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| Road traffic accident | 42 | 265 / 212 | 265 / 212 | 53 | 20% | 53 / 0 | Complete | AMB-12 requires approval |
+| Simultaneous incidents 1 | 23 | 237 / 219 | 237 / 219 | 18 | 7.6% | 17 / 0 | Complete | AMB-12 assigned |
+| Simultaneous incidents 2 | 23 | 103 / 103 | 103 / 103 | 0 | 0% | 0 / 0 | Complete | AMB-09 assigned independently |
+| Heavy congestion | 51 | 325 / 316 | 325 / 316 | 9 | 2.8% | 9 / 0 | Complete | Load 0.98 |
+| Nearest unit unavailable | 42 | 310 / 236 | 310 / 236 | 74 | 23.9% | 66 / 0 | Complete | AMB-12 excluded, AMB-24 selected |
+| Road closure | 42 | 265 / 218 | 265 / 218 | 47 | 17.7% | 47 / 0 | Complete | Forward closure at second 12 |
+| Limited hospital capacity | 62 | 252 / 220 | 252 / 220 | 32 | 12.7% | 32 / 0 | Complete | Only Mission Health available |
+| Conflicting priorities 1 | 42 | 14 / 14 | 14 / 14 | 0 | 0% | 0 / 0 | Complete | One owner at junction 334 |
+| Conflicting priorities 2 | 42 | 26 / 20 | 26 / 20 | 6 | 23.1% | 6 / 0 | Complete | Opposing request queued |
+
+### Reading a mission record
+
+For the default scenario approved at 08:30:00, AMB-12 arrives at 08:33:32. The eight-second scene hold and 168-second transfer to North Medical finish at 08:36:28. Dispatch through vehicle release takes **388 seconds**. The standard comparison ends at the scene. Reduction is 53 ÷ 265 = 20% shorter response time.
+
+The worker stores unrounded leg distances. Rounding each displayed measurement independently gives 2,058 m for response, 1,284 m for transfer and 3,343 m for the total. The optimized unit waits zero seconds at signals. It receives priority at five distinct intersections during response and eight across the full mission. Unique counts use the union across legs. A cancelled mission keeps only its observed progress. Missing arrival times are left blank in the export.
+
+For compatibility, `meters`, `wait_s` and `prioritized` remain response-only fields. Use `response_m`, `transfer_m`, `mission_m`, `duration_s`, `total_wait_s` and `unique_priorities` for explicit scope. The `scene_at_s` and `hospital_at_s` values count seconds from the scenario start. Duration begins at dispatch.

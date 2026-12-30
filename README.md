@@ -1,8 +1,8 @@
-# ResQ Neural
+# ResQ Neural v1.1.0
 
 A local, map-first emergency response simulator for studying dispatch decisions and signal priority. **Educational use only.** It cannot contact emergency services, issue real assignments, provide a diagnosis or operate traffic infrastructure. Use synthetic reports.
 
-![San Francisco command center](screenshots/1440x900.png)
+![San Francisco command center](screenshots/v1.1.0/after/command-center.png)
 
 ## Run on Windows
 
@@ -24,6 +24,15 @@ Open [localhost](http://127.0.0.1:5173). With dependencies present, only the sec
 5. Use the map scenario menu for road closures, hospital constraints and multiple incidents. Switch calls with the incident selector in Mission control. Each assignment needs approval. Use the map layers and mouse wheel, or focus the map and use arrow keys and +/−. On a phone scroll past the map to inspect the full panel.
 6. For a custom call, click the map or choose **New incident**. Try “Collision at Union Square. Two people affected. Ambulance requested.” Choose a listed location if a report needs clarification. A new report joins the current exercise. Settings exports a fresh-start scenario of the reports, current restrictions, free capacity and availability. Import restarts from the scenario starting positions. Export results separately for recorded decisions.
 
+## Working with the updated console
+
+- Drag the desktop divider or focus it and use the left and right arrows. Double-click or press Home to reset its width. Collapse Mission control on smaller screens to see more of the map.
+- Use **Fit active route** to frame the remaining path. During dispatch, **Follow ambulance** tracks the vehicle. Toggle it off to return to the saved view. Pan or zoom to take manual control. Turn off **Automatic route framing** in Settings to keep the camera under manual control.
+- In **Traffic Network**, turn off **Show unrelated signals** to isolate the corridor. Zoom in for directional labels. Normal traffic alternates between axes. A priority request still has to clear the intersection before a grant.
+- Expand **Mission measurements** to inspect the two legs and total. The response comparison stops at the incident. The mission duration also includes the scene hold and transfer.
+- In **AI Agents**, select a stage to inspect its dependency and filter the event history. In **Analytics**, hover or focus a bar for details. Both workspaces expand alongside the map.
+- **Incidents**, **Fleet** and **Hospitals** link records to the map. Vehicle availability and synthetic capacity changes affect subsequent dispatch and transfer decisions.
+
 ## Optional assistance
 
 Settings can enable an already installed Ollama model on the local loopback endpoint at port 11434. Enter its installed name and use a new synthetic report. The browser must permit the local connection. A strict schema and matching category, service, location and count gate the advisory text. Missing essential inputs go through deterministic clarification first. An invalid or unavailable model falls back to local rules. Model prose requires operator review. Routing, resource constraints and approval remain in code. Voice input appears on browsers exposing webkitSpeechRecognition and may use the browser's online speech service. No audio is saved by the application.
@@ -43,9 +52,11 @@ With the preview running, use another PowerShell window in the same folder.
 $env:RESQ_URL = 'http://127.0.0.1:4173'
 npm.cmd run qa
 node scripts/accessibility.mjs
+node scripts/refinement.mjs
+node scripts/capture.mjs
 ```
 
-Chrome must be installed. QA refreshes screenshots. The initial 25 Vitest checks cover all scenarios, clocks and replay, parsing and injection attempts, unavailable resources, disconnected graphs, operator detours, cancellation, immediate arrival, simultaneous priority and model validation/failure. The end-to-end run exercises typed intake through replay and export, controls, approval, rejection, cancellation and import. Automated axe WCAG A/AA checks covered eight workspaces and the report dialog. The final production run reached its approval control in 1.63 s on the development machine. Each tested size had zero measured horizontal overflow on the body, workspace, sidebar, header and playback strip. Timing depends on local hardware. Browser checks used desktop Chrome with resized viewports. Live speech recognition and a real Ollama server were unverified. Vite can report harmless dependency annotation warnings in Zod.
+Chrome must be installed. The browser scripts refresh [v1.1.0 screenshots](screenshots/v1.1.0/after/) and compare the benchmark download with the saved v1.0.0 results. Run them in a separate checkout to preserve your release images. The 32 automated tests cover seven scenarios, clocks, replay, model validation and fallback, unreachable routes, operator changes, measurements and signal states. See the [verification record](PROGRESS.md) and [release notes with visual comparisons](CHANGELOG.md). Vite can report non-blocking dependency annotation warnings in Zod.
 
 ## Static release
 
@@ -57,5 +68,5 @@ The prototype covers central San Francisco. It uses a finite location vocabulary
 
 - [Design research](RESEARCH.md) · [Delivery plan](DEVELOPMENT_PLAN.md) · [Architecture](ARCHITECTURE.md) · [Milestones](PROGRESS.md)
 - [Algorithms and measured scenarios](SIMULATION.md) · [Data sources](DATA.md) · [Licenses and notices](THIRD_PARTY_NOTICES.md)
-- [1920×1080](screenshots/1920x1080.png) · [1440×900](screenshots/1440x900.png) · [1366×768](screenshots/1366x768.png) · [Tablet](screenshots/768x1024.png) · [Phone](screenshots/390x844.png)
-- [Active response](screenshots/response.png) · [Measured analytics](screenshots/analytics.png)
+- [1920×1080](screenshots/v1.1.0/after/1920x1080.png) · [1440×900](screenshots/v1.1.0/after/1440x900.png) · [1366×768](screenshots/v1.1.0/after/1366x768.png) · [Tablet](screenshots/v1.1.0/after/768x1024.png) · [Phone](screenshots/v1.1.0/after/390x844.png)
+- [Active response](screenshots/v1.1.0/after/response.png) · [Measured analytics](screenshots/v1.1.0/after/measured-analysis.png)

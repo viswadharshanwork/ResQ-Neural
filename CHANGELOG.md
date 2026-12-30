@@ -1,0 +1,47 @@
+# ResQ Neural changelog
+
+## 1.1.0 · Local refinement release
+
+All nine paired scene responses across seven scenarios match v1.0.0. In the default example, standard response takes 265 simulated seconds and optimized response takes 212. The 53-second saving means **20% shorter response time**. [Scenario results, invariants and exports](SIMULATION.md#v110-regression-check)
+
+### Improvements
+
+- Command Center adds a resizable desktop panel, a collapsible mobile panel, mission milestones, expandable activity and separate estimates and measurements.
+- The map distinguishes traveled and remaining paths, follows the active unit on request, fits the route and yields to manual navigation. Cached map rendering supports short pans. Signals gain compact markers, directional labels at close zoom, a corridor filter, a legend and a brief restored state.
+- AI Agents shows eight stages, dependencies, outcomes, recorded execution timings and searchable input and output history. Analytics compares responses, signal delays, mission stages, fleet use, outcomes and seeded runs. Each workspace can expand with the map still accessible.
+- Incidents adds history and map actions. Fleet adds capability filters, active assignments and remaining ETA. Hospitals explains synthetic capacity, eligibility and route time. Settings groups preferences and validates imported data before replacing a run.
+
+### Corrections
+
+- Distinguished response distance from transfer and total distance. Completion and cancellation freeze durations. Exported measurements use the same calculation as the panel.
+- Reduced overlapping traffic and route labels, kept selected-unit information visible at phone width and distinguished a queued approach from the signal owner. Preserved traveled segments across detours.
+- Added guards for malformed scenarios, invalid capacity edits and changes to assigned units. Added a local icon to eliminate a missing-resource console error.
+
+### Visual comparison
+
+| View | v1.0.0 | v1.1.0 |
+|---|---|---|
+| Command Center | [Before](screenshots/v1.1.0/before/command-center.png) | [After](screenshots/v1.1.0/after/command-center.png) |
+| Incidents | [Before](screenshots/v1.1.0/before/incidents.png) | [After](screenshots/v1.1.0/after/incidents.png) |
+| Fleet | [Before](screenshots/v1.1.0/before/fleet.png) | [After](screenshots/v1.1.0/after/fleet.png) |
+| Traffic Network | [Before](screenshots/v1.1.0/before/traffic-network.png) | [After](screenshots/v1.1.0/after/traffic-network.png) |
+| Hospitals | [Before](screenshots/v1.1.0/before/hospitals.png) | [After](screenshots/v1.1.0/after/hospitals.png) |
+| AI Agents | [Before](screenshots/v1.1.0/before/ai-agents.png) | [After](screenshots/v1.1.0/after/ai-agents.png) |
+| Analytics | [Before](screenshots/v1.1.0/before/analytics.png) | [After](screenshots/v1.1.0/after/analytics.png) |
+| Settings | [Before](screenshots/v1.1.0/before/settings.png) | [After](screenshots/v1.1.0/after/settings.png) |
+| 1920x1080 | [Before](screenshots/v1.1.0/before/1920x1080.png) | [After](screenshots/v1.1.0/after/1920x1080.png) |
+| 1440x900 | [Before](screenshots/v1.1.0/before/1440x900.png) | [After](screenshots/v1.1.0/after/1440x900.png) |
+| 1366x768 | [Before](screenshots/v1.1.0/before/1366x768.png) | [After](screenshots/v1.1.0/after/1366x768.png) |
+| 768x1024 | [Before](screenshots/v1.1.0/before/768x1024.png) | [After](screenshots/v1.1.0/after/768x1024.png) |
+| 390x844 | [Before](screenshots/v1.1.0/before/390x844.png) | [After](screenshots/v1.1.0/after/390x844.png) |
+| Response | [Before](screenshots/v1.1.0/before/response.png) | [After](screenshots/v1.1.0/after/response.png) |
+
+Additional views include [directional signals](screenshots/v1.1.0/after/traffic-detail.png), [hospital transfer](screenshots/v1.1.0/after/transfer.png), [final measurements](screenshots/v1.1.0/after/completed.png), [expanded pipeline](screenshots/v1.1.0/after/ai-agents-expanded.png), [expanded analytics](screenshots/v1.1.0/after/analytics-expanded.png), [compact results](screenshots/v1.1.0/after/measured-compact.png) and [expanded results](screenshots/v1.1.0/after/measured-analysis.png). Moving scenes may show different playback instants.
+
+### Scope and limitations
+
+See the [verification record](PROGRESS.md). The map and simulation remain local to central San Francisco. Capacity, fleet and traffic conditions are synthetic. The results describe this educational model only. Tests used desktop Chrome with resized viewports. Physical phones, a full accessibility audit, live Ollama inference and microphone input remain unverified. AI and voice verification are planned for v1.2.0. No public deployment or repository push is part of this release.
+
+## 1.0.0
+
+Initial local simulator with eight workspaces, seven seeded scenarios, operator approval, paired response simulation, hospital transfer, replay and optional local assistance.
