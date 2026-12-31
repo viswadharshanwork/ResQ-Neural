@@ -10,4 +10,4 @@ Started from clean release/v1.3.0 at 26bfd43. Local work only, ₹0. Keep the ol
 
 ## Dependency baseline
 
-Exact complete graph in package-lock.json at 26bfd43, Node 24.15.0. npm ls --depth=0 reported React and React DOM 19.3.1, Lucide React 0.577.0, Zod 4.6.7, Inter Variable 5.3.2, IBM Plex Mono 5.2.9. Development tools included React types 19.2.17, React DOM types 19.2.3, TypeScript 5.9.3, typescript-eslint 8.79.0, ESLint 9.39.5, Vite 7.3.8, Vitest 4.1.12, Playwright 1.66.1, axe-core/playwright 4.14.1 and Prettier 3.10.3.
+Exact complete graph in package-lock.json at 26bfd43, Node 24.15.0. npm ls --depth=0 reported React and React DOM 19.3.1, Lucide React 0.577.0, Zod 4.6.7, Inter Variable 5.3.2, IBM Plex Mono 5.3.2. Development tools included React types 19.3.4, React DOM types 19.3.0, TypeScript 5.9.3, typescript-eslint 8.79.0, ESLint 9.39.5, Vite 7.3.8, Vitest 4.1.12, Playwright 1.66.1, axe-core/playwright 4.14.1 and Prettier 3.10.3.

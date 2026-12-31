@@ -18,7 +18,7 @@ Only Qwen3 4B was downloaded. See [local measurements](AI_EVALUATION.md) for mem
 
 ## Reuse this installation
 
-The [official Windows portable archive v0.40.26](https://github.com/ollama/ollama/releases/tag/v0.40.26) was verified against the release SHA-256 before extraction. The 1,812,044,673-byte ZIP and its unpacked runtime are in `..\ResQ-Local-Models`. The ZIP digest is `29af00634c3e9122d0c48bc4973b96b5a1fd62ce359b0a25043c36c522bfc891`. The local store under `models` holds the 2,497,293,931-byte `qwen3:4b` tag with digest `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`. These downloads total 4.309 GB before extraction. All binaries and weights stay outside Git and the served site.
+The [official Windows portable archive v0.40.26](https://github.com/ollama/ollama/releases/tag/v0.40.26) was verified against the release SHA-256 before extraction. The 1,812,044,673-byte ZIP and its unpacked runtime are in `ResQ-Local-Models` alongside the project directory. Supply `-Root` to the launcher or measurement script for another installation path. The ZIP digest is `29af00634c3e9122d0c48bc4973b96b5a1fd62ce359b0a25043c36c522bfc891`. The local store under `models` holds the 2,497,293,931-byte `qwen3:4b` tag with digest `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`. These downloads total 4.309 GB before extraction. All binaries and weights stay outside Git and the served site.
 
 1. From the repository root in PowerShell, run the [portable launcher](scripts/start-ollama.ps1). It reuses an existing loopback listener with the tag or starts the installed executable in the foreground. It does not download files or register a startup service. Keep that terminal open. Use Ctrl+C to stop a foreground instance.
 

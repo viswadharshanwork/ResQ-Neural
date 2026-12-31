@@ -1,7 +1,8 @@
 param(
   [Parameter(Mandatory)]
   [ValidateSet("development","holdout")]
-  [string]$Run
+  [string]$Run,
+  [string]$Root=(Join-Path (Split-Path (Split-Path $PSScriptRoot)) 'ResQ-Local-Models')
 )
 # Run at the repository root. Only the explicitly selected local tag is queried.
 $ErrorActionPreference = "Stop"
@@ -13,7 +14,7 @@ $errFile = Join-Path $logPath "qwen-$Run-error.log"
 $watch = [System.Diagnostics.Stopwatch]::StartNew()
 function Measure-ResQResources {
   $processes = @(Get-Process -Name ollama,ollama_llama_server,llama-server -ErrorAction SilentlyContinue |
-    Where-Object { $_.Path -like '..\ResQ-Local-Models\ollama-0.40.26\*' })
+    Where-Object { $_.Path -eq (Join-Path $Root 'ollama-0.40.26\ollama.exe') })
   $mib = 1MB
   $gpu = (& nvidia-smi --id=0 --query-gpu=memory.used,utilization.gpu --format=csv,noheader,nounits) -split ','
   if($LASTEXITCODE -ne 0 -or $gpu.Count -ne 2){throw "NVIDIA resource counters unavailable"}

@@ -85,3 +85,11 @@ All Madurai cases use [the documented fleet, facilities and synthetic timing](MA
 - mdu-6 places the first two units at graph nodes 183 and 1982 approaching junction 182, Palmal Cross Street and Panthadi 1st Street. Two conflict log events occurred. The first response saw zero improvement. Both calls completed and the signal returned to normal.
 
 Networks, starting positions, scenarios and traffic assumptions differ between cities. These results describe the simulator only. Neither the simulated timings nor differences between cities measure real emergency service performance.
+
+## 1.4.0 regression
+
+The two detailed browser exports ([San Francisco](screenshots/v1.4.0/after/sf-benchmarks.json), [Madurai](screenshots/v1.4.0/after/mdu-benchmarks.json)) matched the baseline in every field across 18 pairs. All 14 city scenarios completed. The worker's clock, seeded conditions, eligibility rules, graph search and transfer algorithm are unchanged.
+
+For an independent check, choose the default Madurai collision with seed 42, reject the preset while time is zero and enter “அண்ணா நகர் அருகே கார் விபத்து. இரண்டு பேர் காயம்.” Confirm Anna Nagar, traffic collision and two affected people. Approve the first-ranked unit. In [Chrome](screenshots/v1.4.0/demo/verification.json), MDU-04 arrived at 243 s. Handoff completed at 321 s and released the unit. The slower paired run reached the scene at 375 s, a 132-second difference. Wait for the standard run before exporting a final comparison. The earlier temple and Anna Nagar scenario has different inputs and a different seed.
+
+The route bar tracks edges of the current leg. A completed leg with no edges now renders full. The footer timeline shows recorded history, so live playback is at its right edge even when the mission is still active. Replay moves within that history. A finished mission keeps its closure timestamp while comparisons or other incidents run.

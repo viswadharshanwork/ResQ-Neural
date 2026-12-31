@@ -21,3 +21,9 @@ The development build counted 32,619 road geometry points, 14,484 directed edges
 ## Rebuilding
 
 The runtime uses committed JSON. For maintainers, install Python and the osmium package, obtain the linked PBF, and run `py -3 scripts/extract.py SanFrancisco.osm.pbf` from the repository root in a scratch checkout with a public folder. New extracts change point indices and coastline ordering. Rebind scenario junctions, facilities and coast in the source and rerun tests before replacing this snapshot. Redistribution of modified data should retain attribution and the open database license.
+
+## 1.4.0 loading and redistribution
+
+The processed extracts and landmark records are unchanged. The [loader](src/dataset.ts) requests two files in parallel for the selected city, revalidates HTTP caches and aborts on unmount or a 30-second deadline. In addition to reference and coordinate validation it checks the counts of points, streets, buildings, coastline, parks, water and rivers. This catches swapped layers and many truncated files. Counts are a version check and cannot detect every altered coordinate. Update those expectations when intentionally replacing an extract.
+
+Keep the map attribution visible in derived screenshots and interactive maps. Include a link to the [contributors and terms](https://www.openstreetmap.org/copyright), [license](public/licenses/ODbL-1.0.txt) and downloadable [SF roads](public/roads.json), [SF land](public/land.json), [Madurai roads](public/madurai/roads.json), [Madurai land](public/madurai/land.json) and [landmark database](src/madurai-landmarks.json). The latter is bundled in the app. Provide its source alongside the other derived data when publishing. The [OSMF attribution guidance](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) and [third-party notices](THIRD_PARTY_NOTICES.md) apply.

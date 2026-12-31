@@ -1,5 +1,5 @@
 # Foreground, portable server. Never downloads, installs or changes the user's profile.
-param([string]$Root='..\ResQ-Local-Models')
+param([string]$Root=(Join-Path (Split-Path (Split-Path $PSScriptRoot)) 'ResQ-Local-Models'))
 $ErrorActionPreference = 'Stop'
 $exe = Join-Path $Root 'ollama-0.40.26\ollama.exe'
 $store = Join-Path $Root 'models'

@@ -1,5 +1,13 @@
 # ResQ Neural changelog
 
+## 1.4.0 · Guided simulations and release verification
+
+- Added first-visit guidance, a two-city Quick Demo, optional tour, keyboard dismissal, restart and a measured summary. Each demo runs through the existing worker with operator approval.
+- Replaced native city prompts with an in-app confirmation and checked cancellation, persistence, post-handoff changes, map mismatch rejection and recovery. Combined incident creation and its snapshot, refreshed panel and map state on reset, and corrected completed progress for empty routes.
+- Separated hosted rule processing from optional loopback model and voice input. Added a user-initiated Whisper connectivity check.
+- Cached viewport candidates and reduced redundant worker messages. [Performance results](RELEASE_CHECKLIST.md) include initial load and memory tradeoffs.
+- Added CI, release audit, public-origin Chrome tests, [portfolio materials](portfolio/) and [deployment guidance](DEPLOYMENT.md). All 18 benchmark rows were unchanged. No simulation algorithm or model changes.
+
 ## 1.3.0 · Multi-city mobility
 
 - Added [Madurai](MADURAI.md) with offline roads, mapped places, 18 landmark references, seven synthetic units and four fictional facilities. Added a city selector with a reset confirmation and a persisted preference.

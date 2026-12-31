@@ -64,3 +64,11 @@ M6 • Both per-city benchmark fixtures matched repeat runs. The original 388 s 
 M7 • Chrome passed the offline Madurai dispatch, transfer, restoration and replay, switch cancellation, city persistence, retry after a missing dataset and return to San Francisco. All 80 workspace and viewport combinations passed width checks. All 34 axe scans returned zero violations. Fixed the narrow SF selector. Served the static site under a simulated public origin and checked Romanized input. Rechecked English synthetic microphone capture and local playback start in both languages. No physical microphone or device test.
 
 M8 • Saved source and frozen evaluation at 64b70c4, implementation and QA at be445ca and documentation at a8c5715. Verified 153 local documentation links and the static data/license copies. Rechecked the local Qwen browser path with mixed Anna Nagar input. Chrome initially loaded in 1.51 s and switched in 1.04 s in the recorded layout run. These are individual desktop observations. After the clean acceptance checkpoint, advanced the application and lockfile to 1.3.0. All 68 tests, lint and production build passed again. The JS, worker and CSS hashes match the tested build. Local release only.
+
+## v1.4.0 release preparation
+
+Started at 26bfd43. Captured [baseline](screenshots/v1.4.0/before/) with 68 tests before editing, then added guided missions, city confirmation, renderer changes and six regression tests. The initial Madurai export check requested the SF-only Detailed JSON command. The profiler now uses Madurai's complete Export benchmarks file. Both city comparisons match their frozen data.
+
+A browser assertion read the previous incident immediately after Confirm incident. The worker had emitted creation and state in separate messages. It now sends them together and the browser waits for the new approval action. The existing Whisper server supports OPTIONS on its transcription route. The availability check uses that method and works without updating the running service.
+
+The first isolated test copy omitted the tracked legacy benchmark in screenshots/v1.1.0/before. Restoring the fixture made the independent install pass all 74 tests and produce matching JS. [Full evidence](RELEASE_CHECKLIST.md) and [release plan](RELEASE_PLAN.md). Local work only. No push or deployment.

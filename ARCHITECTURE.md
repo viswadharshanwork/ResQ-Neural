@@ -44,3 +44,131 @@ The [city registry](src/scenarios.ts) supplies resource and incident nodes, opti
 The shell keys the simulation by city and retry attempt. Confirmation terminates the old worker, cancels pending loads and resets the journal, local calls, settings forms and camera. A rejected switch continues the active worker. A failed load offers retry or another city. The preference key resq-city changes after a successful first snapshot. Shared presentation and provider preferences remain in resq1. No missions persist across reloads. City and dataset checks reject incompatible scenarios before engine reset. Legacy imports resolve to sf-261226.
 
 For a third city add a reviewed dataset and entry, unique unit identifiers, city landmarks, traffic parameters, scenarios and a benchmark fixture. The current schema uses seven fleet slots, four facilities and seven scenario templates plus custom intake. Keep that shape or update the configuration schema and corresponding UI controls. Validate feature attachments and conflict timing for each new network.
+
+## Release 1.4.0
+
+The opening diagram shows the system boundary. The six views below expand it. A first-visit prompt and the header demo picker both lead into the normal engine. Same-city restart reuses loaded data and resets the worker. A different city creates a fresh component tree and worker. The in-app confirmation keeps the current selection until acceptance, including after handoff. Unmount aborts loading and terminates the prior worker.
+
+### Eight software agents
+
+```mermaid
+flowchart LR
+  I[1 Emergency intake] --> A[2 Incident assessment]
+  A --> F[3 Fleet availability]
+  F --> R[4 Route intelligence]
+  R --> D[5 Dispatch ranking]
+  D --> O{Operator approves?}
+  O -->|Yes| C[6 Green corridor]
+  C --> H[7 Hospital coordination]
+  H -->|Transfer requests| C
+  H --> M[8 Analytics]
+  O -->|Reject| M
+  C -->|Progress and waits| M
+```
+
+These are roles in a shared deterministic state machine. Agent activity is logged throughout a mission. Analytics reads snapshots and reports both estimates and observations. Each of the first five roles can finish before the operator starts playback.
+
+### Emergency reports
+
+```mermaid
+flowchart TD
+  T[Typed turn] --> E[Rule extraction and city matches]
+  V[Optional local speech] --> U[Editable transcript] --> E
+  E --> Q{Local model enabled?}
+  Q -->|No| C[Merge facts and corrections]
+  Q -->|Yes| L[Ollama structured proposal]
+  L --> Z{Schema and evidence agree?}
+  Z -->|Yes| C
+  Z -->|No or timeout| B{Fallback allowed?}
+  B -->|Yes| C
+  B -->|No| X[Retry or choose rules]
+  C --> N{Missing or conflicting facts?}
+  N -->|Clarify| T
+  N -->|Review| O[Operator edits and confirms]
+  O --> W[Worker validates submission and checks duplicate ID]
+  W --> I[Canonical intake and ranking]
+  P[Preset synthetic text] --> I
+```
+
+The report acknowledgement includes its snapshot so selecting the new ID and reading the incident list happen together. A confirmed incident still requires dispatch approval.
+
+### Ambulance selection and routing
+
+```mermaid
+flowchart TD
+  A[City fleet] --> B[Filter offline, busy and insufficient capability]
+  B --> C[Skip closed directed edges]
+  C --> D[Heap Dijkstra with priority weights]
+  C --> E[Heap Dijkstra with standard weights]
+  D --> F{Both paths exist?}
+  E --> F
+  F -->|No| G[Exclude unit]
+  F -->|Yes| H[Forecast priority ETA with isolated signals]
+  H --> I[Rank by ETA]
+  I --> J[Operator selects unit]
+  J --> K{Revision and eligibility current?}
+  K -->|Yes| L[Start paired vehicles]
+  K -->|No| I
+```
+
+### Simulated traffic priority
+
+```mermaid
+flowchart TD
+  A[Current edge within ten seconds of a signal] --> B[Group requests by junction]
+  B --> C[Keep requesting owner or choose first request]
+  C --> D{Axis change?}
+  D -->|Yes| E[Two seconds clearance]
+  D -->|No| F[Continue phase timer]
+  E --> G[Grant axis and queue conflicting approaches]
+  F --> G
+  G --> H{Requests remain?}
+  H -->|Yes| B
+  H -->|No| I[Recovery clearance] --> J[Restore normal cycle]
+  S[Standard comparison] --> N[Normal seeded phase only]
+```
+
+### Hospital transfer
+
+```mermaid
+stateDiagram-v2
+  [*] --> Review
+  Review --> Rejected
+  Review --> Responding: Approved
+  Responding --> OnScene: Arrived
+  OnScene --> Check: Eight simulated seconds
+  Check --> Hold: No eligible route or capacity
+  Hold --> Check: Retry
+  Check --> Transfer: Reserve capacity by route ETA
+  Transfer --> Complete: Handoff and release
+  Responding --> Cancelled
+  OnScene --> Cancelled
+  Hold --> Cancelled
+  Transfer --> Cancelled: Return reserved capacity
+  Complete --> [*]
+```
+
+Mission duration freezes at closure. The standard response and signal recovery may continue before automatic pause. Seeking rebuilds the engine from the initial configuration and recorded commands. Returning live restores the saved engine paused.
+
+### Public and local modes
+
+```mermaid
+flowchart LR
+  A[Static Vite client] --> B{Loopback hostname?}
+  B -->|No| P[Public typed intake]
+  P --> R[Deterministic rules]
+  B -->|Yes| S[Local preferences]
+  S --> R
+  S -->|Explicit opt-in| O[Qwen3 via Ollama]
+  S -->|Explicit recording| W[Whisper helper]
+  W --> T[Editable text] --> R
+  O --> V[Validate and review]
+  R --> V
+  V --> E[Same simulation worker]
+```
+
+The public host can further restrict connections with a same-origin content security policy. On loopback the optional browser recognizer may involve a remote provider. The Whisper status check asks the existing transcription endpoint for its allowed methods, without microphone input. This tests reachability only.
+
+### Rendering
+
+The road layer retains its overscan cache. The overlay computes candidate street positions and a conservative set of potentially visible illustrative vehicles when the camera, size, graph or seed changes. Full edge arc length bounds each vehicle’s reach. Moving symbols, paths and collision reservations still update during animation. Initial speed travels with worker initialization, avoiding an immediate redundant snapshot. No road simplification or change to the simulation tick was needed.

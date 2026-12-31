@@ -1,88 +1,93 @@
-# ResQ Neural · v1.3.0 · San Francisco and Madurai
+# ResQ Neural · v1.4.0
 
-A local, map-first emergency response simulator for studying dispatch decisions and signal priority. **Educational use only.** It cannot contact emergency services, issue real assignments, provide a diagnosis or operate traffic infrastructure. Use synthetic reports.
+**Explore emergency dispatch decisions on a city map.** Compare two responses to the same fictional incident, watch a signal corridor form and follow the ambulance through hospital handoff. The simulator supports central San Francisco and a bounded Madurai urban extract.
 
-Choose **San Francisco, USA** or **Madurai, India** in the header or Settings. The browser remembers the last successfully loaded city. Confirming a switch clears the current incidents, replay and results. Export first if you need them. Cancelling keeps the active run.
+> **Educational simulation only.** Use synthetic reports. All vehicles, patients, facilities, availability, signals and traffic conditions are simulated. This application cannot contact emergency services, dispatch real vehicles, diagnose patients or control infrastructure.
 
-![Madurai command center](screenshots/v1.3.0/mdu/1440-command-center.png)
+![San Francisco guided mission with the selected route and paired estimates](screenshots/v1.4.0/demo/guided.png)
 
-## Try Madurai
+## Try a mission
 
-1. Select **Madurai, India**. The Temple road collision uses fictional unit MDU-01 on a mapped street near Meenakshi Amman Temple. Select **10×** and approve dispatch to watch the full 613-second simulation.
-2. For a separate example choose **New incident**. Type “மாட்டுத்தாவணி அருகே கார் விபத்து நடந்துள்ளது. இரண்டு பேர் காயமடைந்துள்ளனர். ஆம்புலன்ஸ் தேவை.” or “Mattuthavani pakkathula car accident aayiduchu. Rendu peru injured.”
-3. Check the suggested location, collision and two people. Confirm the incident, then approve the simulation separately. Ambiguous locations need clarification. Use typed Tamil for reliable review. [Coverage and access offsets](MADURAI.md) · [Live local model results](AI_EVALUATION.md#madurai-location-evaluation)
+1. Choose **Quick Demo** (**Demo** on phones) and select San Francisco or Madurai. Starting a preset discards the current run. The introduction can be dismissed, and the tour is always available again.
+2. Review the collision report, incident location and ranked units. Scroll the mission panel to **Approve dispatch** or select **Run scenario** and confirm the proposed unit. Playback starts at 10× for the tour.
+3. Pause or change speed in the footer. Follow the signal requests, arrival, eight simulated seconds on scene and transfer. **View analytics** opens the results. Try **Replay**, **Return live** or **Restart demo**.
+4. To try typed intake in Madurai, open **New incident** and enter “அண்ணா நகர் அருகே கார் விபத்து. இரண்டு பேர் காயம்.” Check the place and count, confirm the incident, then approve the dispatch separately. Ambiguous locations need clarification.
 
-## Run on Windows
+![Madurai command center with fictional fleet](screenshots/v1.4.0/after/mdu-desktop.png)
 
-Tested on Windows with Node.js 24.15 and Chrome. From PowerShell in this folder, use the following for a fresh checkout.
+[Phone layout](screenshots/v1.4.0/after/mdu-mobile.png) · [Demo picker](screenshots/v1.4.0/demo/mobile-tour.png) · [Typed Tamil](screenshots/v1.4.0/demo/tamil.png) · [Mission summary](screenshots/v1.4.0/demo/summary.png) · [Analytics](screenshots/v1.4.0/demo/anna-nagar.png)
 
-```powershell
-npm.cmd ci
-npm.cmd run dev
+## What the simulator tests
+
+How do road closures, traffic load, unit availability, limited beds and competing priority requests affect simulated response time? Explore seven scenarios per city across **Command Center, Incidents, Fleet, Traffic Network, Hospitals, AI Agents, Analytics and Settings**.
+
+- React, TypeScript and Vite power the interface. Canvas 2D draws local geography and live overlays. A dedicated Web Worker owns the clock, commands and replay. Vitest, Playwright and axe cover regression and browser checks.
+- [Eight software agents](ARCHITECTURE.md) coordinate intake, assessment, fleet filtering, route search, dispatch ranking, signal priority, hospital transfer and analytics. Decision logic is deterministic. Local model suggestions are optional.
+- A directed graph respects the extract’s travel directions and active closures. Heap-based Dijkstra search uses travel seconds plus signal penalties. Offline, busy and under-equipped units are excluded. The engine sorts reachable candidates by forecast priority ETA. Operator approval starts the selected unit and its paired comparison.
+- The clock advances in one-second steps. A simulated corridor handles conflicting approaches and restores normal timing. A reachable, capable hospital with capacity is selected by route cost. Handoff releases the unit.
+- Each city loads its own road and land files. Switching requires confirmation and clears the previous simulation. Export JSON or CSV before switching or refreshing. The last successfully loaded city and preferences persist when storage is available.
+
+## Measured simulation results
+
+Seconds from dispatch, with the same starting unit and seed within each pair. Standard and optimized times end at the incident. Mission time ends at hospital handoff for the priority run. Differences reflect both routing and signal assumptions. These are deterministic examples on fictional workloads, with no field validation.
+
+| Seed 42 example | Unit | Standard | Optimized | Difference | Mission |
+|---|---|---:|---:|---:|---:|
+| San Francisco collision | AMB-12 | 265 | 212 | 53 | 388 |
+| Madurai temple collision | MDU-01 | 247 | 191 | 56 | 613 |
+| Separate Tamil Anna Nagar report | MDU-04 | 375 | 243 | 132 | 321 |
+
+[All 18 benchmark pairs](SIMULATION.md) include ties and simultaneous incidents. [Anna Nagar evidence](screenshots/v1.4.0/demo/verification.json) shows why the standard comparison may outlast the actual simulated mission.
+
+## Language and speech
+
+**Public simulation** runs as static files. No backend, account, API key or payment is required. Deterministic rules parse supported English, Tamil, Romanized Tamil and mixed reports. Spelling variants, unfamiliar places, ambiguity and paraphrases can prevent a match. Local services are disabled on public origins.
+
+**Local AI** adds optional Qwen3 4B extraction through Ollama and optional Whisper Base input. Zod validates structured output. Evidence and agreement checks can reject model suggestions. The console labels validated inference, rule processing and fallback. An operator always reviews the facts. The simulation itself uses the same engine in either mode.
+
+| Documented synthetic evaluation | Raw Qwen | Rules | Assisted pipeline |
+|---|---:|---:|---:|
+| SF exact type, place and count, single reports for raw model, all cases for final fields | 12/24 | 25/32 | 25/32 |
+| Madurai exact location including unknowns | 17/24 | 23/24 | 23/24 |
+
+The SF raw and final denominators differ because final cases include conversations. Neither holdout demonstrated higher final accuracy with model assistance. Tamil speech was unreliable in synthetic tests. Use typed Tamil. See [AI evaluation](AI_EVALUATION.md) for validation, timings, speech limits and test design.
+
+## Run locally
+
+Use Node.js 24 and npm. From a checkout at the project root run
+
+```sh
+npm ci
+npm run dev
 ```
 
-Open [localhost](http://127.0.0.1:5173). With dependencies present, only the second command is needed. You can also double-click **start.cmd**. Stop the terminal with Ctrl+C. No environment file, cloud service, API key or tile server is required. Initial dependency installation needs npm connectivity. The static assets and simulation run locally after installation.
+Open [the development server](http://127.0.0.1:5173). For a production preview and local checks run
 
-## San Francisco demonstration
-
-1. Open the road traffic accident. Read the submitted report by expanding the affected count. Open the ranking explanation to see excluded units. Compare planned times and distances by expanding Response time.
-2. Select 10× and **Approve dispatch**. Follow AMB-12. Pause, inspect Traffic Network, then resume. The default response is 212 simulated seconds. The transfer ends at second 388. The paired baseline runs concurrently.
-3. In **AI Agents**, search for “priority” to inspect requests, direction grants and restoration. **Analytics** exports measured response records as CSV or as JSON with the event history. Select **Run benchmarks** and approve the batch for all seven seeded fixtures.
-4. Choose **Replay** or drag the timeline to inspect earlier state. Select **Return live** to restore the last operational snapshot. The bar represents recorded history. Replay is session-only.
-5. Use the map scenario menu for road closures, hospital constraints and multiple incidents. Switch calls with the incident selector in Mission control. Each assignment needs approval. Use the map layers and mouse wheel, or focus the map and use arrow keys and +/−. On a phone scroll past the map to inspect the full panel.
-6. For a custom call, click the map or choose **New incident**. Try “Collision at Union Square. Two people affected. Ambulance requested.” Choose a listed location if a report needs clarification. A new report joins the current exercise. Settings exports a fresh-start scenario of the reports, current restrictions, free capacity and availability. Import restarts from the scenario starting positions. Export results separately for recorded decisions.
-
-## Working with the updated console
-
-- Drag the desktop divider or focus it and use the left and right arrows. Double-click or press Home to reset its width. Collapse Mission control on smaller screens to see more of the map.
-- Use **Fit active route** to frame the remaining path. During dispatch, **Follow ambulance** tracks the vehicle. Toggle it off to return to the saved view. Pan or zoom to take manual control. Turn off **Automatic route framing** in Settings to keep the camera under manual control.
-- In **Traffic Network**, turn off **Show unrelated signals** to isolate the corridor. Zoom in for directional labels. Normal traffic alternates between axes. A priority request still has to clear the intersection before a grant.
-- Expand **Mission measurements** to inspect the two legs and total. The response comparison stops at the incident. The mission duration also includes the scene hold and transfer.
-- In **AI Agents**, select a stage to inspect its dependency and filter the event history. In **Analytics**, hover or focus a bar for details. Both workspaces expand alongside the map.
-- **Incidents**, **Fleet** and **Hospitals** link records to the map. Vehicle availability and synthetic capacity changes affect subsequent dispatch and transfer decisions.
-
-## Emergency Call Console in San Francisco
-
-Choose **New incident**. Try “Jones Street pakkathula accident aayiduchu. Rendu peru injured.” Click **Analyze report**. The console should show a collision and two affected people, then ask for an intersection. Reply “Jones and Ellis Street.” Check the structured details, correct them if needed and select **Confirm incident**. The recommendation appears for operator review. Dispatch still requires its own approval.
-
-- The console accepts up to ten synthetic turns of 500 characters each. It keeps the original text in session memory. If the count is genuinely unavailable, select **Count unknown**. Only listed places and valid map junctions can be confirmed.
-- Offline rules run by default. Optional local Ollama discovery and extraction require a compatible installed model. Qwen3 4B Q4_K_M was tested locally on an test GPU. The console matched 25 of 32 held-out cases with or without local AI. Keep fallback on and check all fields. See [AI setup](AI_SETUP.md) and [measured evaluation](AI_EVALUATION.md).
-- **Typing only** is the default. Optional Whisper and eSpeak NG run locally through a separate helper. The alternative browser recognizer may send audio online and asks before starting. Use typed Tamil because recognition performed poorly. See [voice setup](VOICE_SETUP.md).
-
-![Incident review](screenshots/v1.2.0/review.png)
-
-## Verification
-
-```powershell
-npm.cmd test
-npm.cmd run lint
-npm.cmd run build
-npm.cmd run preview
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-With the preview running, use another PowerShell window in the same folder.
+Open [the preview](http://127.0.0.1:4173). The static build is in `dist/`. After loading a city, simulation and typed intake work without connectivity. Refresh and first access to another city need the files again. There is no installed offline cache.
+
+### Optional local services
+
+Use only preinstalled local models. On the documented Windows setup run each required helper in its own PowerShell terminal if it is not already running.
 
 ```powershell
-$env:RESQ_URL = 'http://127.0.0.1:4173'
-npm.cmd run qa
-node scripts/accessibility.mjs
-node scripts/refinement.mjs
-node scripts/capture.mjs
-node scripts/intake.mjs
-node scripts/city-layout.mjs
-node scripts/city-workflow.mjs
+pwsh -NoProfile -File scripts/start-ollama.ps1
+pwsh -NoProfile -File scripts/voice-local.ps1
 ```
 
-Chrome must be installed. The two city scripts target the loopback preview on port 4173 and replace [city evidence](screenshots/v1.3.0/). Older scripts refresh [v1.2.0 screenshots](screenshots/v1.2.0/) and compare the benchmark download with the saved v1.1.0 results. Run them in a separate checkout to preserve your release images. The 68 automated tests cover fourteen scenarios, clocks, replay, model validation and fallback, unreachable routes, operator changes, measurements and signal states. See the [verification record](PROGRESS.md) and [release notes with visual comparisons](CHANGELOG.md). Vite can report non-blocking dependency annotation warnings in Zod.
+See [Ollama setup](AI_SETUP.md) for the portable installation path and [voice setup](VOICE_SETUP.md) for the Python environment and cached model. In Settings enable local Ollama, test the connection and select `qwen3:4b`. For speech, check Whisper, choose Local Whisper in New incident, select a language, record and stop, then edit before analysis. Browser recognition may send audio online. Leave it off for local processing. Never expose helper ports to a network.
 
-## Static release
+## Scope and attribution
 
-The Vite build produces **dist/**. Serve it at the site root over HTTP. Keep the two root JSON files, the madurai folder, licenses, worker and asset chunks together. The included Vercel configuration uses npm and the Vite output directory. The public build uses offline intake and requires no hosted backend. Local model and voice endpoints are restricted to loopback pages. Free hosting depends on the account and intended use under [Vercel Hobby](https://vercel.com/docs/plans/hobby) and its [fair use guidelines](https://vercel.com/docs/limits/fair-use-guidelines). The repository has local milestone commits. Publishing and deployment require separate authorization.
+The graph covers bounded extracts. Place references snap to junctions and may be hundreds of meters away. Congestion is synthetic and civilian motion illustrative. The simulator omits real queues, clinical triage and live hospital capacity. Each run allows 12 reports, 100 closure entries and four simulated hours. The canvas may omit crowded labels. Automated checks do not establish full accessibility.
 
-## Scope and evidence
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [BBBike](https://download.bbbike.org/osm/bbbike/SanFrancisco/) and [Geofabrik](https://download.geofabrik.de/asia/india/southern-zone.html). Derived databases are available under [ODbL 1.0](public/licenses/ODbL-1.0.txt). See [data and transformations](DATA.md), [Madurai sources](MADURAI.md) and [third-party notices](THIRD_PARTY_NOTICES.md). No separate project-wide source license has been granted.
 
-The prototype covers central San Francisco and a bounded Madurai extract. Each city loads its two static files on selection. The loaded simulation works offline. Reloading or switching requires access to the local server or hosted files. There is no installed offline cache. It uses a finite location vocabulary, map junctions, synthetic resources, fixed per-edge congestion and simplified intersection behavior. Civilian motion is illustrative. Real queues, driver behavior, clinical decisions and actual hospital capacity are outside the model. The demo supports up to 12 reports, 100 directed closure entries and four simulated hours per run. The map uses local Canvas layers. Labels can be omitted when crowded. Preferences are saved locally. Reloading clears mission history.
-
-- [Design research](RESEARCH.md) · [Delivery plan](DEVELOPMENT_PLAN.md) · [Architecture](ARCHITECTURE.md) · [Milestones](PROGRESS.md)
-- [Algorithms and measured scenarios](SIMULATION.md) · [Data sources](DATA.md) · [Licenses and notices](THIRD_PARTY_NOTICES.md)
-- [San Francisco screenshots](screenshots/v1.3.0/sf/) · [Madurai screenshots](screenshots/v1.3.0/mdu/) · [Tamil review through replay](screenshots/v1.3.0/workflow/)
+[Verification](RELEASE_CHECKLIST.md) · [Deployment](DEPLOYMENT.md) · [Project overview](portfolio/PROJECT_DESCRIPTION.md) · [Demo scripts](portfolio/DEMO_SCRIPT.md) · [Change history](CHANGELOG.md) · [Progress](PROGRESS.md)
