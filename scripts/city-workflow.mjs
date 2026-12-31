@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-const root = "screenshots/v1.4.0/workflow";
+const root = process.env.RESQ_CAPTURE || ".research/workflow14";
 fs.mkdirSync(root, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 try {

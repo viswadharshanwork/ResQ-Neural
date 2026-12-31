@@ -1,0 +1,964 @@
+{
+  "seed": 42,
+  "elapsed": 613,
+  "conditions": {
+    "city": "mdu",
+    "dataset": "mdu-261230",
+    "threshold": 2,
+    "index": 0,
+    "seed": 42,
+    "load": 0.62,
+    "cycle": 44,
+    "closed": [],
+    "reports": [
+      "Traffic collision at Meenakshi Amman Temple. 2 people affected. Ambulance requested."
+    ],
+    "capacity": [
+      2,
+      4,
+      5,
+      2
+    ],
+    "offline": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "results": [
+    {
+      "incident": "INC-001",
+      "city": "mdu",
+      "dataset": "mdu-261230",
+      "scenario": "mdu-0",
+      "type": "Traffic collision",
+      "response_m": null,
+      "transfer_m": null,
+      "mission_m": null,
+      "scene_at_s": null,
+      "hospital_at_s": null,
+      "duration_s": null,
+      "scene_s": null,
+      "transfer_s": null,
+      "total_wait_s": 0,
+      "unique_priorities": 0,
+      "reduction_pct": null,
+      "status": "Rejected",
+      "unit": "",
+      "dispatch_s": null,
+      "standard_s": null,
+      "response_s": null,
+      "saved_s": null,
+      "meters": 0,
+      "baseline_m": 0,
+      "wait_s": 0,
+      "baseline_wait_s": 0,
+      "prioritized": 0
+    },
+    {
+      "incident": "INC-002",
+      "city": "mdu",
+      "dataset": "mdu-261230",
+      "scenario": "mdu-0",
+      "type": "Traffic collision",
+      "response_m": 1394,
+      "transfer_m": 2563,
+      "mission_m": 3957,
+      "scene_at_s": 191,
+      "hospital_at_s": 613,
+      "duration_s": 613,
+      "scene_s": 8,
+      "transfer_s": 414,
+      "total_wait_s": 2,
+      "unique_priorities": 12,
+      "reduction_pct": 22.7,
+      "status": "Complete",
+      "unit": "MDU-01",
+      "dispatch_s": 0,
+      "standard_s": 247,
+      "response_s": 191,
+      "saved_s": 56,
+      "meters": 1394,
+      "baseline_m": 1394,
+      "wait_s": 2,
+      "baseline_wait_s": 58,
+      "prioritized": 9
+    }
+  ],
+  "events": [
+    {
+      "city": "mdu",
+      "time": 0,
+      "call": 1,
+      "stage": 0,
+      "input": "Offline rules",
+      "output": "Traffic collision • Meenakshi Amman Temple",
+      "ms": 0.19999999925494194,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 0,
+      "call": 1,
+      "stage": 1,
+      "input": "Traffic collision",
+      "output": "Advanced capability required",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "stage": 2,
+      "input": "Advanced required",
+      "output": "5 eligible units",
+      "time": 0,
+      "call": 1,
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "stage": 3,
+      "input": "Meenakshi Amman Temple",
+      "output": "5 reachable routes",
+      "time": 0,
+      "call": 1,
+      "ms": 45.5,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "stage": 4,
+      "input": "Road ETA",
+      "output": "MDU-01 fastest • 191 s",
+      "time": 0,
+      "call": 1,
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 0,
+      "call": 1,
+      "stage": 4,
+      "input": "Operator",
+      "output": "Rejected",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 0,
+      "call": 2,
+      "stage": 0,
+      "ms": 4.800000000745058,
+      "outcome": "Success",
+      "input": "Offline · Tamil · Rules checked",
+      "output": "Turn 1 · Traffic collision · Meenakshi Amman Temple"
+    },
+    {
+      "city": "mdu",
+      "time": 0,
+      "call": 2,
+      "stage": 1,
+      "input": "Traffic collision",
+      "output": "Advanced capability required",
+      "ms": 0.09999999776482582,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "stage": 2,
+      "input": "Advanced required",
+      "output": "5 eligible units",
+      "time": 0,
+      "call": 2,
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "stage": 3,
+      "input": "Meenakshi Amman Temple",
+      "output": "5 reachable routes",
+      "time": 0,
+      "call": 2,
+      "ms": 31.300000000745058,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "stage": 4,
+      "input": "Road ETA",
+      "output": "MDU-01 fastest • 191 s",
+      "time": 0,
+      "call": 2,
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 0,
+      "call": 2,
+      "stage": 4,
+      "input": "MDU-01",
+      "output": "Dispatch approved • MDU-01",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 25,
+      "call": 2,
+      "stage": 5,
+      "input": "Cochin – Madurai - Dhanushkodi Road (Old NH49) & 70 Feet Road",
+      "output": "Priority requested • clearance",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 27,
+      "call": 2,
+      "stage": 5,
+      "input": "Cochin – Madurai - Dhanushkodi Road (Old NH49) & 70 Feet Road",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 28,
+      "call": 2,
+      "stage": 5,
+      "input": "Cochin – Madurai - Dhanushkodi Road (Old NH49) & 70 Feet Road",
+      "output": "Restoring normal cycle",
+      "ms": 0.09999999776482582,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 30,
+      "call": 0,
+      "stage": 5,
+      "input": "Cochin – Madurai - Dhanushkodi Road (Old NH49) & 70 Feet Road",
+      "output": "Normal cycle restored",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 88,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 90,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0.09999999776482582,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 98,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 98,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 100,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 100,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 106,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 108,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 119,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 5.199999999254942,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 121,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 122,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 122,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0.09999999776482582,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 124,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 124,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 127,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 129,
+      "call": 2,
+      "stage": 5,
+      "input": "West Masi Street & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 129,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 131,
+      "call": 2,
+      "stage": 5,
+      "input": "West Masi Street & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 139,
+      "call": 2,
+      "stage": 5,
+      "input": "West Masi Street & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 141,
+      "call": 0,
+      "stage": 5,
+      "input": "West Masi Street & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 154,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0.09999999776482582,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 156,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 157,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 159,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 171,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & West Tower Street",
+      "output": "Priority requested • clearance",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 173,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & West Tower Street",
+      "output": "Priority granted • N/S",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 181,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & West Tower Street",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 182,
+      "call": 2,
+      "stage": 5,
+      "input": "West Avani Moola Street & West Tower Street",
+      "output": "Priority requested • clearance",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 183,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & West Tower Street",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 184,
+      "call": 2,
+      "stage": 5,
+      "input": "West Avani Moola Street & West Tower Street",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 191,
+      "call": 2,
+      "stage": 7,
+      "input": "MDU-01",
+      "output": "Arrived in 191 s",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 192,
+      "call": 2,
+      "stage": 5,
+      "input": "West Avani Moola Street & West Tower Street",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 194,
+      "call": 0,
+      "stage": 5,
+      "input": "West Avani Moola Street & West Tower Street",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 199,
+      "call": 2,
+      "stage": 6,
+      "input": "Open capacity",
+      "output": "Transfer to Sim · Lotus Care",
+      "ms": 25.199999999254942,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 219,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 221,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 226,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 228,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 239,
+      "call": 2,
+      "stage": 5,
+      "input": "West Masi Street & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 241,
+      "call": 2,
+      "stage": 5,
+      "input": "West Masi Street & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0.19999999925494194,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 244,
+      "call": 2,
+      "stage": 5,
+      "input": "West Masi Street & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 246,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 246,
+      "call": 0,
+      "stage": 5,
+      "input": "West Masi Street & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 248,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 256,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0.09999999776482582,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 256,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0.09999999776482582,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 258,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 258,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 261,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 263,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 271,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 273,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 275,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 275,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority requested • clearance",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 277,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 277,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 283,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 285,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Netaji Road",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 430,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & 70 Feet Road",
+      "output": "Priority requested • clearance",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 432,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & 70 Feet Road",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 440,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & 70 Feet Road",
+      "output": "Restoring normal cycle",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 442,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & 70 Feet Road",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 448,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & 70 Feet Road",
+      "output": "Priority requested • clearance",
+      "ms": 0.29999999701976776,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 450,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & 70 Feet Road",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 458,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & 70 Feet Road",
+      "output": "Restoring normal cycle",
+      "ms": 0.09999999776482582,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 460,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & 70 Feet Road",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 595,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Abdul Kalam 1st Street",
+      "output": "Priority requested • clearance",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 597,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Abdul Kalam 1st Street",
+      "output": "Priority granted • E/W",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 604,
+      "call": 2,
+      "stage": 5,
+      "input": "Local road & Abdul Kalam 1st Street",
+      "output": "Restoring normal cycle",
+      "ms": 0.10000000149011612,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 606,
+      "call": 0,
+      "stage": 5,
+      "input": "Local road & Abdul Kalam 1st Street",
+      "output": "Normal cycle restored",
+      "ms": 0,
+      "outcome": "Success"
+    },
+    {
+      "city": "mdu",
+      "time": 613,
+      "call": 2,
+      "stage": 7,
+      "input": "MDU-01",
+      "output": "Transfer complete • unit released",
+      "ms": 0.20000000298023224,
+      "outcome": "Success"
+    }
+  ]
+}
