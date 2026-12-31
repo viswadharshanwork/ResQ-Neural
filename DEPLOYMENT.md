@@ -1,6 +1,6 @@
 # Static deployment runbook
 
-**Prepared locally.** No repository creation, remote push or deployment has been authorized. The intended GitHub target is `viswadharshanwork/ResQ-Neural`. Keep the release branch and the hosting-only `cloud-deployment` branch separate.
+Use the cloud-deployment branch for hosting. No live deployment is implied.
 
 ## Candidate and constraints
 
@@ -27,12 +27,11 @@ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 
 The public script needs local Chrome. It intercepts an HTTPS test origin in Playwright, serves actual build files with the branch's common headers, records requests, and fails on unexpected origins, browser errors, benchmark differences or tagged accessibility violations. It exercises reload, both cities, offline playback, multilingual reports and exports. Its default output is under `.research/demo`. This is a static-host simulation. The Vite loopback preview intentionally permits optional local services. Neither test certifies a remote platform's header matching, caching, billing or traffic.
 
-## Publication gates
+## Deployment gates
 
-1. Review [the checklist](RELEASE_CHECKLIST.md), author email visibility in existing history, rights to publish the original code, all screenshots and third-party attribution. Confirm any intended project-wide code license separately. Never rewrite existing history without authorization.
-2. **After explicit GitHub approval**, create an empty repository under the intended account with the approved visibility. Leave automatic initialization off. Verify `git remote -v`, then add the approved URL as origin. Push `release/v1.4.0` as the initial default branch or map that exact tip to remote `main`. Push `cloud-deployment` separately if authorized. Verify Actions, relative links and source data access. A tag or GitHub Release can follow separate approval.
-3. **After explicit deployment approval**, import the approved repository into a personal Hobby project, choose `cloud-deployment` as production branch and verify the settings above. Import can trigger an immediate deployment. Avoid connecting the project beforehand. Use the original approved release commit to verify the hosting-only diff.
-4. On the authorized URL inspect the root, JS worker, fonts, JSON response types and cache headers. Verify CSP, no external requests, attribution, both benchmark downloads, tour replay and hard refresh. Inspect usage after the first visits and disable further deployments if the free allowance is at risk. For rollback, restore a previously verified deployment or take the demo offline if none exists.
+1. Obtain separate approval before linking Git or triggering a deployment. Select an eligible personal Hobby account and the project root.
+2. Use cloud-deployment for production. If importing would build the default branch first, create an unlinked project, configure the production branch and then connect Git. Check the build settings above. Leave environment variables empty.
+3. Verify the served headers, both city loads, attribution, replay and downloads. Monitor usage against the free allowance. Never proxy local services.
 
 ## Local hosting branch rehearsal
 

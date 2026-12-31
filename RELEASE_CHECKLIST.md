@@ -11,8 +11,8 @@
 - [x] [Local inference receipts](screenshots/v1.4.0/local-ai.json) include eight real Ollama responses, five accepted and three fallbacks. Verified clarification, corrections, schema checks and event counts. The local voice endpoint responded. [Synthetic speech results and prior holdouts](AI_EVALUATION.md) remain separate. No physical microphone test.
 - [x] Runtime licenses compared to installed LICENSE files, processed map files unchanged and linked. [Third-party notices](THIRD_PARTY_NOTICES.md) remain in force. The lockfile also records development-only licenses, including MPL, Apache, BSD, Python and Blue Oak. Development tools and optional model runtimes are outside the static artifact.
 - [x] `node scripts/release-audit.mjs` examined tracked paths and Git blobs reachable from local refs for key patterns, user paths, binary names and sizes. No flagged files. Largest current and historical blob was public/land.json at 5,955,985 bytes. This is a heuristic scan. It cannot prove that every file, screenshot or dependency is safe.
-- [ ] Existing author metadata contains a personal email. Review visibility before sharing history. No history was rewritten. A blanket source license is withheld until rights and licensing intent are confirmed. See [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
-- [ ] Approval for GitHub creation and push, followed by separate approval for an eligible personal deployment. Hosted CI, production URL, live response headers, account limits and traffic remain unverified. See [deployment runbook](DEPLOYMENT.md).
+- [x] Publication history uses GitHub no-reply attribution. The [MIT License](LICENSE) covers original ResQ Neural source code. Map databases and third-party components retain their separate licenses. See [third-party notices](THIRD_PARTY_NOTICES.md).
+- [ ] Public Vercel deployment requires separate approval.
 
 ## Profile
 
