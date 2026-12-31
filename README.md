@@ -1,5 +1,11 @@
 # ResQ Neural · v1.4.0
 
+**[🚀 Live Demo — https://resq-neural.vercel.app](https://resq-neural.vercel.app)**
+
+- **Public demo:** Explore both cities (San Francisco and Madurai), deterministic multilingual incident processing (English, Tamil, Romanized Tamil, and mixed input), and the complete simulated emergency-response workflow — no account or API key required.
+- **Local installation:** Optionally enable genuine local [Ollama](AI_SETUP.md) Qwen3 extraction and [Whisper](VOICE_SETUP.md) speech recognition on loopback (`127.0.0.1`).
+- **Simulation notice:** No actual emergency services are connected, no real ambulances are dispatched, and no real traffic signals are controlled.
+
 **Explore emergency dispatch decisions on a city map.** Compare two responses to the same fictional incident, watch a signal corridor form and follow the ambulance through hospital handoff. The simulator supports central San Francisco and a bounded Madurai urban extract.
 
 > **Educational simulation only.** Use synthetic reports. All vehicles, patients, facilities, availability, signals and traffic conditions are simulated. This application cannot contact emergency services, dispatch real vehicles, diagnose patients or control infrastructure.
