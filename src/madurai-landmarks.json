@@ -1,0 +1,164 @@
+{
+  "Meenakshi Amman Temple": {
+    "ref": "w782520828",
+    "source": "Meenakshi Amman Temple",
+    "lon": 78.1187807,
+    "lat": 9.9195766,
+    "node": 23297,
+    "offsetM": 191,
+    "road": "West Avani Moola Street & West Tower Street"
+  },
+  "Periyar Bus Stand": {
+    "ref": "n12882891478",
+    "source": "Periyar Bus Stand , Madurai",
+    "lon": 78.1111723,
+    "lat": 9.9160536,
+    "node": 32621,
+    "offsetM": 74,
+    "road": "Local road & West Veli Street"
+  },
+  "Madurai Junction": {
+    "ref": "n7078542805",
+    "source": "Madurai Junction",
+    "lon": 78.1102048,
+    "lat": 9.9192781,
+    "node": 714,
+    "offsetM": 215,
+    "road": "Cochin – Madurai - Dhanushkodi Road (Old NH49) & Travellers Bungalow Road"
+  },
+  "Mattuthavani": {
+    "ref": "n13784338433",
+    "source": "Mattuthavani",
+    "lon": 78.1568941,
+    "lat": 9.9477206,
+    "node": 1137,
+    "offsetM": 169,
+    "road": "120 Feet Road & Local road"
+  },
+  "Goripalayam": {
+    "ref": "n13784338436",
+    "source": "Goripalayam",
+    "lon": 78.1304604,
+    "lat": 9.932412,
+    "node": 21687,
+    "offsetM": 227,
+    "road": "Local road & Azhagarkovil Road"
+  },
+  "Anna Nagar": {
+    "ref": "n4621834759",
+    "source": "Anna Nagar",
+    "lon": 78.1481372,
+    "lat": 9.9216749,
+    "node": 5139,
+    "offsetM": 40,
+    "road": "Local road & Anna Nagar Main Road"
+  },
+  "KK Nagar": {
+    "ref": "n13784338434",
+    "source": "KK Nagar",
+    "lon": 78.1469303,
+    "lat": 9.934513,
+    "node": 610,
+    "offsetM": 184,
+    "road": "9th Main Rd & Local road"
+  },
+  "Tallakulam": {
+    "ref": "w807794474",
+    "source": "Tallakulam",
+    "lon": 78.1393754,
+    "lat": 9.9328211,
+    "node": 824,
+    "offsetM": 15,
+    "road": "Local road & Dr. Thangaraj Road"
+  },
+  "Albert Victor Bridge": {
+    "ref": "w116391303",
+    "source": "Albert Victor Bridge",
+    "lon": 78.1248253,
+    "lat": 9.9249013,
+    "node": 30761,
+    "offsetM": 88,
+    "road": "East Veli Street & Local road"
+  },
+  "Kamarajar Bridge": {
+    "ref": "w850533305",
+    "source": "Kamarajar Bridge",
+    "lon": 78.0987924,
+    "lat": 9.9410175,
+    "node": 31317,
+    "offsetM": 42,
+    "road": "Local road & Vaigai North Bank Road"
+  },
+  "Vandiyur": {
+    "ref": "n12015455474",
+    "source": "Vandiyur",
+    "lon": 78.1609778,
+    "lat": 9.9155465,
+    "node": 10355,
+    "offsetM": 433,
+    "road": "Vandiyur Main Road & Local road"
+  },
+  "Kalavasal": {
+    "ref": "n7934871410",
+    "source": "Kalavasal",
+    "lon": 78.0957002,
+    "lat": 9.9300999,
+    "node": 16973,
+    "offsetM": 11,
+    "road": "Theni Main Road & Local road"
+  },
+  "Sellur": {
+    "ref": "n13784338438",
+    "source": "Sellur",
+    "lon": 78.121833,
+    "lat": 9.9357398,
+    "node": 2990,
+    "offsetM": 374,
+    "road": "Local road & Kulamangalam Road"
+  },
+  "Palanganatham": {
+    "ref": "n7934871414",
+    "source": "Palanganatham",
+    "lon": 78.0911477,
+    "lat": 9.9038101,
+    "node": 8490,
+    "offsetM": 129,
+    "road": "Local road & Minor Thooppu, Pykara"
+  },
+  "Arappalayam": {
+    "ref": "n7934871411",
+    "source": "Arappalayam",
+    "lon": 78.1030286,
+    "lat": 9.9341877,
+    "node": 4531,
+    "offsetM": 74,
+    "road": "2nd Street & Local road"
+  },
+  "Villapuram": {
+    "ref": "n12015455472",
+    "source": "Villapuram",
+    "lon": 78.1207943,
+    "lat": 9.8973924,
+    "node": 1715,
+    "offsetM": 188,
+    "road": "Aruppukottai Road & Local road"
+  },
+  "Ellis Nagar": {
+    "ref": "n7934871413",
+    "source": "Ellis Nagar",
+    "lon": 78.1015782,
+    "lat": 9.9137361,
+    "node": 5816,
+    "offsetM": 49,
+    "road": "Local road & Abdul Kalam 1st Street"
+  },
+  "Anuppanadi": {
+    "ref": "n12015455470",
+    "source": "Anuppanadi",
+    "lon": 78.1393106,
+    "lat": 9.9045774,
+    "node": 9769,
+    "offsetM": 68,
+    "road": "Pagalavan Street & Local road"
+  }
+}
