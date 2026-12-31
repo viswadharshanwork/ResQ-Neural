@@ -39,13 +39,16 @@ export function InputProvider({ prefs: p, update }: Preferences) {
         <option value="local" disabled={!localPage()}>
           Local Whisper
         </option>
-        <option value="browser">Browser · may be online</option>
+        <option disabled={!localPage()} value="browser">
+          Browser · may be online
+        </option>
       </select>
     </label>
   );
 }
 export function ProviderSettings(props: Preferences) {
   const { prefs: p, update } = props;
+  const [voice, voiceStatus] = useState("");
   const [models, list] = useState<string[]>([]),
     [status, set] = useState(""),
     [feedback, notice] = useState(""),
@@ -84,7 +87,11 @@ export function ProviderSettings(props: Preferences) {
   return (
     <>
       <section className="provider">
-        <h4>AI provider</h4>
+        <h4>
+          {localPage()
+            ? "Local AI · optional"
+            : "Public simulation · offline rules"}
+        </h4>
         <label>
           <input
             type="checkbox"
@@ -151,11 +158,39 @@ export function ProviderSettings(props: Preferences) {
       </section>
       <section className="provider">
         <h4>Language & voice</h4>
+        {localPage() && (
+          <>
+            <button
+              onClick={async () => {
+                voiceStatus("Checking local voice…");
+                try {
+                  const r = await fetch("http://127.0.0.1:8765/transcribe", {
+                    method: "OPTIONS",
+                    signal: AbortSignal.timeout(5000),
+                    redirect: "error",
+                  });
+                  if (
+                    !r.ok ||
+                    !r.headers.get("content-type")?.includes("application/json")
+                  )
+                    throw Error();
+                  voiceStatus("Whisper endpoint reachable");
+                } catch {
+                  voiceStatus("Voice service unavailable · type instead");
+                }
+              }}
+            >
+              Check Whisper
+            </button>
+            <p role="status">{voice || "Voice service untested"}</p>
+          </>
+        )}
         <Language {...props} />
         <InputProvider {...props} />
         <p>
-          Local Whisper requires the optional voice service. Browser recognition
-          may send audio online. No automatic recording.
+          {localPage()
+            ? "Browser recognition may send audio online. Recording requires your action. Whisper Base is unreliable for Tamil. Type Tamil for review."
+            : "Use typed reports here. Whisper and microphone input are available on localhost only."}
         </p>
         <label>
           <input

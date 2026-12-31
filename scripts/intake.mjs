@@ -114,7 +114,7 @@ try {
     .getByText(/Service unavailable|Connected|HTTP|timed out/)
     .first()
     .waitFor();
-  await page.getByText("AI provider", { exact: true }).evaluate((e) => {
+  await page.getByText("Local AI · optional", { exact: true }).evaluate((e) => {
     e.scrollIntoView();
     e.closest("aside").scrollTop -= 90;
   });

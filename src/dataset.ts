@@ -2,9 +2,18 @@ import type { City } from "./scenarios";
 import { Graph, type Roads } from "./graph";
 import type { Land } from "./cartography";
 
+// Expected layer counts for the checked-in extracts, in display order.
+const layers: Record<string, number[]> = {
+  sf: [32619, 7106, 46903, 17, 1635, 0, 0],
+  mdu: [35381, 9280, 19051, 0, 65, 48, 6],
+};
 export async function loadCity(city: City, signal: AbortSignal) {
+  const deadline = AbortSignal.any([signal, AbortSignal.timeout(30000)]);
   const json = async (file: string) => {
-    const r = await fetch(city.root + "/" + file + ".json", { signal });
+    const r = await fetch(city.root + "/" + file + ".json", {
+      signal: deadline,
+      cache: "no-cache",
+    });
     if (!r.ok) throw Error("Map unavailable");
     return r.json();
   };
@@ -13,8 +22,15 @@ export async function loadCity(city: City, signal: AbortSignal) {
     json("land"),
   ]);
   if (
-    !roads.points.length ||
-    !roads.streets.length ||
+    [
+      roads.points,
+      roads.streets,
+      land.buildings,
+      land.coast,
+      land.parks,
+      land.water ?? [],
+      land.rivers ?? [],
+    ].some((a, i) => !Array.isArray(a) || a.length !== layers[city.id][i]) ||
     roads.points.some((p) => p.length !== 2 || !p.every(Number.isFinite)) ||
     roads.streets.some(
       ([level, one, name, ...ids]) =>

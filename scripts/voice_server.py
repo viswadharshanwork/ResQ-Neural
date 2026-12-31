@@ -93,6 +93,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    # Avoid duplicate listeners on Windows, where SO_REUSEADDR may share the port.
+    HTTPServer.allow_reuse_address = False
     server = HTTPServer(("127.0.0.1", 8765), Handler)
     server.model = WhisperModel("base", device="cpu", compute_type="int8", local_files_only=True, cpu_threads=4)
     print("Whisper Base ready at 127.0.0.1:8765", flush=True)

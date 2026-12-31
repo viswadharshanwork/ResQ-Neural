@@ -1,14 +1,14 @@
 import { benchmark, type Benchmarks } from "./benchmark";
 import { Graph, type Roads } from "./graph";
-import { Engine, type Action, type State } from "./engine";
+import { Engine, finished, type Action, type State } from "./engine";
 import { Clock, Recording } from "./clock";
 import { intake } from "./agents";
 import { reviewed, type Submission } from "./intake";
 const seen = new Set<string>();
 import { cityFor, verifyCity, configSchema, type Config } from "./scenarios";
 export type Command =
-  | { type: "init"; roads: Roads; config: Config }
-  | { type: "reset"; config: Config }
+  | { type: "init"; roads: Roads; config: Config; speed: number }
+  | { type: "reset"; config: Config; demo?: boolean }
   | { type: "report"; submission: Submission }
   | { type: "play" | "pause" | "live" | "benchmark" }
   | { type: "seek" | "speed"; value: number }
@@ -25,7 +25,7 @@ let benchmarks: Benchmarks | undefined;
 let graph: Graph, engine: Engine, initial: Config, live: Engine | undefined;
 let clock = new Clock(),
   history = new Recording<Action>();
-function publish() {
+function publish(created?: number, reset?: boolean) {
   const view: View = {
     benchmarks,
     ...engine.snapshot(),
@@ -35,7 +35,7 @@ function publish() {
     end: history.end,
     initial,
   };
-  self.postMessage({ view });
+  self.postMessage({ view, created, reset });
 }
 function act(a: Action) {
   if (live) throw Error("Return to live state before editing.");
@@ -100,9 +100,14 @@ self.onmessage = ({ data: m }: MessageEvent<Command>) => {
       case "init":
         graph = new Graph(m.roads, cityFor(m.config.city));
         reset(m.config);
+        clock.speed = m.speed;
         break;
       case "reset":
         reset(m.config);
+        if (m.demo) {
+          clock.speed = 10;
+          benchmarks = undefined;
+        }
         break;
       case "act":
         act(m.action);
@@ -118,8 +123,8 @@ self.onmessage = ({ data: m }: MessageEvent<Command>) => {
           reportStart: report.telemetry.reduce((total, e) => total + e.ms, 0),
         });
         seen.add(m.submission.id);
-        self.postMessage({ created: engine.calls.length });
-        break;
+        publish(engine.calls.length);
+        return;
       }
       case "speed":
         clock.speed = m.value;
@@ -129,7 +134,16 @@ self.onmessage = ({ data: m }: MessageEvent<Command>) => {
         break;
       case "play":
         if (live && engine.time >= history.end) seek(0);
-        clock.start(performance.now());
+        if (
+          live ||
+          engine.calls.some(
+            (c) =>
+              c.car &&
+              (!finished(c) || (c.status === "Complete" && !c.base?.done)),
+          ) ||
+          Object.keys(engine.lights).length
+        )
+          clock.start(performance.now());
         break;
       case "seek":
         seek(Math.min(history.end, Math.max(0, m.value)));
@@ -142,7 +156,7 @@ self.onmessage = ({ data: m }: MessageEvent<Command>) => {
         }
         break;
     }
-    publish();
+    publish(undefined, m.type === "reset");
   } catch (e) {
     const message = String(e instanceof Error ? e.message : e);
     if (m.type === "report" && !live) {

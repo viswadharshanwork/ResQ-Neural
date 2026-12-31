@@ -1,3 +1,4 @@
+import { localPage } from "./ollama";
 import { mission, reduction } from "./metrics";
 import { intake } from "./agents";
 import type { View } from "./worker";
@@ -177,6 +178,13 @@ export function readPrefs() {
     )
       next.timeout = 30000;
     if (next.rate < 0.6 || next.rate > 1.5) next.rate = 1;
+    if (!localPage()) {
+      next.enabled = false;
+      next.recognizer = "off";
+      next.speak = false;
+      next.taVoice = "";
+      next.enVoice = "";
+    }
     return next;
   } catch {
     return defaults;

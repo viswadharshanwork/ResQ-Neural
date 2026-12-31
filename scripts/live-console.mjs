@@ -82,6 +82,10 @@ async function verify() {
   await dialog.waitFor({ state: "hidden" });
   await click("Settings");
   await page.getByLabel("Local Ollama for new reports").check();
+  if (process.argv.includes("--voice")) {
+    await click("Check Whisper");
+    await page.getByText("Whisper endpoint reachable").waitFor();
+  }
   await click("Test connection");
   await page.getByText(/Connected · \d+ local model/).waitFor();
   await page
@@ -90,7 +94,7 @@ async function verify() {
   await page
     .getByRole("combobox", { name: "Request timeout" })
     .selectOption(String(timeout));
-  await page.getByText("AI provider", { exact: true }).evaluate((e) => {
+  await page.getByText("Local AI · optional", { exact: true }).evaluate((e) => {
     e.scrollIntoView();
     e.closest("aside").scrollTop -= 95;
   });

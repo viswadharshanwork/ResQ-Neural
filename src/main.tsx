@@ -15,6 +15,15 @@ import { finished } from "./engine";
 import type { Command, View } from "./worker";
 import { Play, Pause, RotateCcw, History, X } from "lucide-react";
 
+import {
+  Decision,
+  Guide,
+  Welcome,
+  DemoPicker,
+  firstVisit,
+  remember,
+} from "./Demo";
+import "./demo.css";
 import { Report } from "./Report";
 
 function Platform() {
@@ -28,35 +37,74 @@ function Platform() {
     }
   });
   const [attempt, retry] = useState(0);
+  const [pending, ask] = useState<City>();
+  const [guided, setGuided] = useState(false);
+  const start = (next: City, tour: boolean) => {
+    ask(undefined);
+    setGuided(tour);
+    change(next);
+    retry((n) => n + 1);
+  };
   return (
-    <App
-      key={city.id + attempt}
-      city={city}
-      retry={() => retry((n) => n + 1)}
-      switchCity={(next) => {
-        if (
-          next === city ||
-          !confirm(
-            "Switch to " +
-              next.name +
-              "? This ends the current simulation and clears its incidents, replay and results.",
-          )
-        )
-          return;
-        change(next);
-      }}
-    />
+    <>
+      <App
+        key={city.id + attempt}
+        city={city}
+        retry={() => retry((n) => n + 1)}
+        guided={guided}
+        setGuided={setGuided}
+        demo={(next) => start(next, true)}
+        switchCity={(next) => {
+          if (next !== city) ask(next);
+        }}
+      />
+      {pending && (
+        <Decision
+          title={"Switch to " + pending.name + "?"}
+          close={() => ask(undefined)}
+        >
+          <p>
+            This clears the current city’s incidents, fleet changes, routes,
+            replay and results. Export any results you need first.
+          </p>
+          <div className="row">
+            <button onClick={() => ask(undefined)}>Keep current city</button>
+            <button className="primary" onClick={() => start(pending, false)}>
+              Switch city
+            </button>
+          </div>
+        </Decision>
+      )}
+    </>
   );
 }
 function App({
+  guided,
+  setGuided,
+  demo,
   city,
   switchCity,
   retry,
 }: {
+  guided: boolean;
+  setGuided: (value: boolean) => void;
+  demo: (city: City) => void;
   city: City;
   switchCity: (c: City) => void;
   retry: () => void;
 }) {
+  const [welcome, introduce] = useState(firstVisit),
+    [picker, pickDemo] = useState(false);
+  const dismiss = () => {
+    remember();
+    introduce(false);
+  };
+  const quick = () => {
+    dismiss();
+    pickDemo(true);
+  };
+  const stopTour = () => setGuided(false);
+  const [run, newRun] = useState(0);
   const [worker] = useState(
     () =>
       new Worker(new URL("./worker.ts", import.meta.url), { type: "module" }),
@@ -97,6 +145,7 @@ function App({
         show(m.error);
         loading(false);
       }
+      if (m.reset) newRun((n) => n + 1);
       if (m.created) {
         select(m.created);
         loading(false);
@@ -109,8 +158,12 @@ function App({
       .then((data) => {
         if (abort.signal.aborted) return;
         setData(data);
-        send({ type: "init", roads: data.g.data, config: scenario(0, city) });
-        send({ type: "speed", value: prefs.speed });
+        send({
+          type: "init",
+          roads: data.g.data,
+          config: scenario(0, city),
+          speed: guided ? 10 : prefs.speed,
+        });
       })
       .catch(() => {
         if (!abort.signal.aborted)
@@ -150,7 +203,7 @@ function App({
             {cities
               .filter((c) => c !== city)
               .map((c) => (
-                <button key={c.id} onClick={() => switchCity(c)}>
+                <button key={run + "-" + c.id} onClick={() => switchCity(c)}>
                   {c.name}
                 </button>
               ))}
@@ -164,6 +217,19 @@ function App({
       0,
       c.rank.findIndex((r) => r.unit === (c.car ? c.unit : unit)),
     );
+  const startDemo = (next: City) => {
+    if (next !== city) {
+      demo(next);
+      return;
+    }
+    pickDemo(false);
+    show("");
+    select(1);
+    locate(null);
+    setEdge(0);
+    setGuided(true);
+    send({ type: "reset", config: scenario(0, city), demo: true });
+  };
   const reset = (config: Config) => {
     if (
       (v.replay ||
@@ -177,7 +243,9 @@ function App({
     )
       return;
     show("");
+    stopTour();
     select(1);
+    setEdge(0);
     locate(null);
     send({ type: "reset", config });
   };
@@ -186,6 +254,7 @@ function App({
   const active = v.calls.filter((a) => !finished(a)).length;
   const canPlay =
     v.replay ||
+    Object.keys(v.lights).length > 0 ||
     v.calls.some(
       (a) =>
         a.car && (!finished(a) || (a.status === "Complete" && !a.base?.done)),
@@ -229,6 +298,7 @@ function App({
   };
   return (
     <Shell
+      quick={quick}
       city={city}
       switchCity={switchCity}
       page={page}
@@ -255,6 +325,7 @@ function App({
         }
       >
         <CityMap
+          key={run}
           {...{ g, land, v, c, index, prefs, update, focus, select }}
           selectedEdge={edge}
           traffic={page === 3}
@@ -303,6 +374,18 @@ function App({
         )}
         {page === 0 ? (
           <Mission
+            guide={
+              v.replay ? null : guided && c.id === 1 ? (
+                <Guide
+                  v={v}
+                  stop={stopTour}
+                  restart={quick}
+                  analytics={() => go(6)}
+                />
+              ) : welcome && !v.time && c.status === "Review" ? (
+                <Welcome open={quick} dismiss={dismiss} />
+              ) : null
+            }
             key={c.id}
             {...{ v, g, c, index, send, create, go, select }}
             setIndex={(i) => chooseUnit(c.rank[i].unit)}
@@ -391,6 +474,7 @@ function App({
           ))}
         </div>
       </footer>
+      {picker && <DemoPicker close={() => pickDemo(false)} start={startDemo} />}
       {modal !== null && (
         <Report
           initial={modal}

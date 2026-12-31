@@ -87,6 +87,7 @@ export function Compare({
   );
 }
 type Props = {
+  guide: React.ReactNode;
   g: Graph;
   v: View;
   c: Call;
@@ -98,6 +99,7 @@ type Props = {
   go: (i: number) => void;
 };
 export function Mission({
+  guide,
   g,
   v,
   c,
@@ -149,6 +151,7 @@ export function Mission({
           New incident
         </button>
       </h2>
+      {guide}
       <section className="incident">
         <div className="row between">
           <span className="row red">
@@ -262,10 +265,10 @@ export function Mission({
                 <Ambulance />
                 <b>{unit.id}</b>
                 <code className="mint">
-                  {current?.blocked
-                    ? "Blocked"
-                    : done
-                      ? "Closed"
+                  {done
+                    ? "Closed"
+                    : current.blocked
+                      ? "Blocked"
                       : c.status === "On scene"
                         ? "Arrived"
                         : c.status === "Capacity hold"
@@ -280,7 +283,11 @@ export function Mission({
               <progress
                 aria-label="Route progress"
                 max={Math.max(1, current.plan.ids.length)}
-                value={current.index}
+                value={
+                  current.done
+                    ? Math.max(1, current.plan.ids.length)
+                    : current.index
+                }
               />
               <Measurements c={c} time={v.time} />
             </>

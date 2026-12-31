@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-const root = "screenshots/v1.3.0/workflow";
+const root = "screenshots/v1.4.0/workflow";
 fs.mkdirSync(root, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 try {
@@ -45,6 +45,7 @@ try {
     JSON.parse(fs.readFileSync("tests/sf-benchmarks.json", "utf8")),
   );
   await city.selectOption("mdu");
+  await click("Switch city");
   await button("Temple road collision").waitFor();
   assert.match(await page.locator(".credit").innerText(), /Geofabrik/);
   await page.reload();
@@ -81,6 +82,7 @@ try {
   await capture("response");
   accept = false;
   await city.selectOption("sf");
+  await click("Keep current city");
   accept = true;
   assert.equal(await city.inputValue(), "mdu");
   await page.waitForTimeout(2500);
@@ -121,6 +123,7 @@ try {
   await click("Return live");
   await context.setOffline(false);
   await city.selectOption("sf");
+  await click("Switch city");
   await button("Road traffic accident").waitFor();
   assert.match(await page.locator("aside").innerText(), /AMB-12/);
   assert.ok(await button("Replay").isDisabled());

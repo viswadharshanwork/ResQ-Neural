@@ -1,4 +1,5 @@
 import {
+  CirclePlay,
   Activity,
   MapPinned,
   Siren,
@@ -36,6 +37,7 @@ const icons = [
   Settings2,
 ];
 export function Shell({
+  quick,
   city,
   switchCity,
   page,
@@ -46,6 +48,7 @@ export function Shell({
   status,
   children,
 }: {
+  quick: () => void;
   city: City;
   switchCity: (city: City) => void;
   page: number;
@@ -95,7 +98,13 @@ export function Shell({
           <Clock3 />
           {time}
         </span>
+        <button aria-label="Quick Demo" className="quick" onClick={quick}>
+          <CirclePlay />
+          <span>Quick </span>Demo
+        </button>
         <button
+          aria-label="Simulation"
+          title="Educational simulation"
           className="mode"
           onClick={() =>
             alert(
@@ -104,7 +113,7 @@ export function Shell({
           }
         >
           <FlaskConical />
-          Simulation
+          <span>Simulation</span>
         </button>
       </header>
       <nav aria-label="Operations">

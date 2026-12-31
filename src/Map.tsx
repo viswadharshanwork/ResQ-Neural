@@ -1,4 +1,4 @@
-import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useEffect, useRef, useState, useMemo } from "react";
 import {
   Crosshair,
   ScanLine,
@@ -126,7 +126,44 @@ function ambulance(
   ctx.restore();
 }
 type Hit = { x: number; y: number; run: () => void };
+// Project only when the viewport moves. Reserve space against moving units on each frame.
+function viewport(g: Graph, cam: Camera, w: number, h: number, seed: number) {
+  const xy = project(cam, w, h),
+    point = (n: number) => xy(g.points[n]);
+  const labels = [];
+  for (const street of g.data.streets) {
+    const level = street[0],
+      name = street[2];
+    if (!name || level < (cam.z > 0.4 ? 1 : 3)) continue;
+    const [a, b] = point(street[3]),
+      [u, d] = point(street.at(-1) as number);
+    const x = (a + u) / 2,
+      y = (b + d) / 2;
+    if (x < 0 || y < 0 || x > w || y > h || Math.hypot(a - u, b - d) < 43)
+      continue;
+    const text = name
+      .replace(" Street", " St")
+      .replace(" Avenue", " Ave")
+      .replace(" Boulevard", " Blvd");
+    const angle = Math.atan((d - b) / (u - a)),
+      width = Array.from(text).length * 6.5;
+
+    labels.push({ name, text, x, y, angle, width });
+  }
+  const vehicles = [];
+  for (let i = 0; i < 1300; i++) {
+    const e = g.edges[Math.floor(random(i + seed) * g.edges.length)];
+    // An edge cannot reach the screen if even its full arc length falls short.
+    const [x, y] = point(e.a),
+      margin = e.length * cam.z;
+    if (x < -margin || x > w + margin || y < -margin || y > h + margin)
+      continue;
+    vehicles.push({ i, e, start: random(i) * e.length });
+  }
+  return { labels, vehicles };
+}
 function overlay(
+  visible: ReturnType<typeof viewport>,
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
@@ -142,9 +179,9 @@ function overlay(
     point = (n: number) => xy(g.points[n]),
     hits: Hit[] = [];
   const places: number[][] = [
-    [10, 10, 260, 64],
+    [6, 6, Math.min(265, w - 80), 65],
     [w - 128, 10, w, 68],
-    [w - 70, 76, w, 365],
+    [w - 70, 76, w, 395],
     [
       0,
       h - (p.traffic ? 112 : w <= 500 ? 65 : 85),
@@ -195,14 +232,9 @@ function overlay(
     }
   }
   if (prefs.vehicles)
-    for (let i = 0; i < 1300; i++) {
-      const e = g.edges[Math.floor(random(i + v.config.seed) * g.edges.length)];
+    for (const { i, e, start } of visible.vehicles) {
       if (v.config.closed.includes(e.id)) continue;
-      const loc = at(
-        g.points,
-        e,
-        (random(i) * e.length + t * e.speed * 0.58) % e.length,
-      );
+      const loc = at(g.points, e, (start + t * e.speed * 0.58) % e.length);
       const [x, y] = xy([loc.x, loc.y]);
       if (x < 0 || x > w || y < 0 || y > h) continue;
       ctx.save();
@@ -435,7 +467,7 @@ function overlay(
     for (const [a, b, name] of g.city.districts ?? districts) {
       const [x, y] = xy([a, b]);
       const size = cam.z > 0.24 ? 12 : 11;
-      if (!reserve(x, y, name.length * 9, 16)) continue;
+      if (!reserve(x, y, name.length * 10, 16)) continue;
       ctx.font = "650 " + size + "px Inter Variable";
       ctx.letterSpacing = "1.3px";
       ctx.fillStyle = "#8d9fba";
@@ -444,22 +476,8 @@ function overlay(
       ctx.letterSpacing = "0px";
     }
     const used = new Set<string>();
-    for (const street of g.data.streets) {
-      const level = street[0],
-        name = street[2];
-      if (!name || used.has(name) || level < (cam.z > 0.4 ? 1 : 3)) continue;
-      const [a, b] = point(street[3]),
-        [u, d] = point(street.at(-1) as number);
-      const x = (a + u) / 2,
-        y = (b + d) / 2;
-      if (x < 0 || y < 0 || x > w || y > h || Math.hypot(a - u, b - d) < 43)
-        continue;
-      const text = name
-        .replace(" Street", " St")
-        .replace(" Avenue", " Ave")
-        .replace(" Boulevard", " Blvd");
-      const angle = Math.atan((d - b) / (u - a)),
-        width = text.length * 5.7;
+    for (const { name, text, x, y, angle, width } of visible.labels) {
+      if (used.has(name)) continue;
       if (
         !reserve(
           x,
@@ -712,6 +730,10 @@ export function CityMap(p: Props) {
       ((origin.y - cam.y) * cam.z - gutter) +
       "px)";
   }, [cam, key]);
+  const visible = useMemo(
+    () => viewport(g, cam, w, h, v.config.seed),
+    [g, cam, w, h, v.config.seed],
+  );
   const last = useRef(v),
     prev = useRef(v),
     stamp = useRef(0);
@@ -732,6 +754,7 @@ export function CityMap(p: Props) {
             ? Math.min(1, ((now - stamp.current) * v.speed) / 1000)
             : 1;
         hits.current = overlay(
+          visible,
           ctx,
           w,
           h,
@@ -748,7 +771,7 @@ export function CityMap(p: Props) {
     };
     frame(performance.now());
     return () => cancelAnimationFrame(id);
-  }, [cam, w, h, p]);
+  }, [cam, w, h, v, c, p.index, prefs, p.traffic, p.selectedEdge, visible]);
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {

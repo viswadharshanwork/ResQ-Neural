@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-const root = "screenshots/v1.3.0";
+const root = ".research/layout14";
 const browser = await chromium.launch({ channel: "chrome" });
 const summary = { issues: [], timings: {}, screens: 0, scans: 0 };
 try {
@@ -29,6 +29,7 @@ try {
     if (id === "mdu") {
       const before = Date.now();
       await city.selectOption(id);
+      await button("Switch city").click();
       await button("Temple road collision").waitFor();
       summary.timings.switchMs = Date.now() - before;
     }

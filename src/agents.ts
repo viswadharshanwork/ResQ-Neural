@@ -154,8 +154,9 @@ const modelOutput = z
     explanation: z.string().max(200),
   })
   .strict();
+import { localPage } from "./ollama";
 export async function assist(report: Report, provider: Provider, best: string) {
-  if (!provider.enabled) return report;
+  if (!provider.enabled || !localPage()) return report;
   try {
     const response = await fetch("http://127.0.0.1:11434/api/generate", {
       method: "POST",
