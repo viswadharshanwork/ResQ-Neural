@@ -87,6 +87,7 @@ export function question(
   missing: (keyof typeof prompts)[],
   ta: boolean,
   conflict: boolean,
+  city?: string,
 ) {
   if (!missing.length)
     return ta
@@ -94,7 +95,13 @@ export function question(
       : "Ready for review. Confirm the location and details.";
   return [
     conflict ? (ta ? "தகவல்கள் முரண்படுகின்றன." : "Conflicting details.") : "",
-    ...missing.map((k) => prompts[k][ta ? 1 : 0]),
+    ...missing.map((k) =>
+      k === "location" && city
+        ? ta
+          ? city + " நகரில் எந்த இடம் அல்லது தெருச் சந்திப்பு?"
+          : "Which listed place or intersection in " + city + "?"
+        : prompts[k][ta ? 1 : 0],
+    ),
   ]
     .filter(Boolean)
     .join(" ");

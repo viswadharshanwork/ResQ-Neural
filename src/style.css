@@ -344,3 +344,52 @@ input[type="range"] {
     font-size: 12px;
   }
 }
+
+header .city {
+  display: flex;
+  min-width: 0;
+}
+.city select {
+  font: inherit;
+  color: #dce9f6;
+  background: #101c2d;
+  border: 1px solid #2a4057;
+  border-radius: 6px;
+  padding: 6px;
+  max-width: 100%;
+  cursor: pointer;
+}
+@media (max-width: 850px) {
+  header .city {
+    padding-left: 0;
+    border: 0;
+  }
+  .city svg {
+    display: none;
+  }
+  header {
+    gap: 8px;
+  }
+}
+@media (max-width: 700px) {
+  header .time,
+  header .engine {
+    display: none;
+  }
+  header .city {
+    margin: 0 auto;
+    flex: 1;
+    max-width: 160px;
+    font-size: 12px;
+  }
+  header .city select {
+    padding-inline: 2px;
+    font-size: 11.5px;
+  }
+  header .brand {
+    margin: 0;
+  }
+  header .mode {
+    flex: none;
+  }
+}

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Engine, finished, type Call } from "./engine";
 import { pages } from "./shell";
-import { facilities, scenario, type Config } from "./scenarios";
+import { cities, cityFor, scenario, type City, type Config } from "./scenarios";
 import {
   clock,
   remaining,
@@ -29,6 +29,7 @@ import type { Command, View } from "./worker";
 import type { Graph } from "./graph";
 
 type Props = {
+  switchCity: (city: City) => void;
   wide: boolean;
   expand: (value: boolean) => void;
   v: View;
@@ -424,14 +425,14 @@ export function Pages(p: Props) {
             <p>Spaces shown against the 20-space simulation limit.</p>
             <p>
               {c.hospital >= 0 && c.status !== "Cancelled"
-                ? "Assigned • " + facilities[c.hospital][0]
+                ? "Assigned • " + g.city.facilities[c.hospital][0]
                 : destinations.length
                   ? "Fastest eligible • " + destinations[0].name
                   : "No eligible destination"}{" "}
               · {incident(c.id)}
             </p>
           </section>
-          {facilities.map(([name, node], i) => {
+          {g.city.facilities.map(([name, node], i) => {
             const d = destinations.find((r) => r.i === i);
             return (
               <section
@@ -445,7 +446,10 @@ export function Pages(p: Props) {
                   </button>
                 </div>
                 <p>
-                  {i === 1 ? "Standard only" : "Advanced & standard"} ·{" "}
+                  {g.city.standardOnly.includes(i)
+                    ? "Standard only"
+                    : "Advanced & standard"}{" "}
+                  ·{" "}
                   {c.hospital === i && c.status !== "Cancelled" ? (
                     <b className="mint">
                       Assigned destination ·{" "}
@@ -459,7 +463,7 @@ export function Pages(p: Props) {
                     "Route ETA " + duration(d.plan.eta)
                   ) : !v.config.capacity[i] ? (
                     "No free spaces"
-                  ) : i === 1 && c.advanced ? (
+                  ) : g.city.standardOnly.includes(i) && c.advanced ? (
                     "Advanced capability required"
                   ) : (
                     "No open route"
@@ -536,6 +540,28 @@ export function Pages(p: Props) {
           </section>
           <section>
             <h4>Scenario data</h4>
+            <label>
+              Preferred city
+              <select
+                value={g.city.id}
+                onChange={(e) => p.switchCity(cityFor(e.target.value))}
+              >
+                {cities.map((city) => (
+                  <option key={city.id} value={city.id}>
+                    {city.name}, {city.country}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p>
+              {g.city.name}, {g.city.country} · {g.city.dataset} ·{" "}
+              {g.city.attribution} / OpenStreetMap
+            </p>
+            <p>
+              {g.edges.length.toLocaleString()} directed roads ·{" "}
+              {g.signals.size.toLocaleString()} simulated signals. Changes start
+              a fresh simulation.
+            </p>
             <p>
               Export includes free capacity, synthetic reports and current road
               restrictions. Import restarts from the initial fleet positions.
@@ -570,7 +596,7 @@ export function Pages(p: Props) {
               onClick={() => {
                 if (confirm("Reset all preferences and demonstration data?")) {
                   update(defaults);
-                  send({ type: "reset", config: scenario(0) });
+                  send({ type: "reset", config: scenario(0, g.city) });
                   p.select(1);
                 }
               }}

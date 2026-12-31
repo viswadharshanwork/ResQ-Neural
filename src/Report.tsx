@@ -11,7 +11,7 @@ import {
   RotateCcw,
   ClipboardList,
 } from "lucide-react";
-import { categories, sites, type Category } from "./scenarios";
+import { categories, type Category } from "./scenarios";
 import { analyze, conversation, type Submission, type Turn } from "./intake";
 import { summary } from "./language";
 import { InputProvider, Language, type Preferences } from "./ProviderSettings";
@@ -57,7 +57,7 @@ export function Report({
     [service, choose] = useState(""),
     [note, edit] = useState<string | null>(null);
   const [offline, manual] = useState(false);
-  const current = conversation(turns, p.language),
+  const current = conversation(turns, p.language, g.city),
     ta = current.tamil,
     last = turns.at(-1);
   const enabled = localPage() && p.enabled && !offline;
@@ -201,7 +201,7 @@ export function Report({
     speak(value, ta ? "ta" : "en", ta ? p.taVoice : p.enVoice, p.rate, warn);
   }
   const options = [
-    ...Object.keys(sites),
+    ...Object.keys(g.city.sites),
     ...new Set(
       turns
         .map((t) => t.facts.location)
@@ -224,7 +224,7 @@ export function Report({
           <Headset />
         </span>
         <div>
-          <small>NEW INCIDENT · SIMULATION ONLY</small>
+          <small>{g.city.name.toUpperCase()} · SIMULATION ONLY</small>
           <h2 id="call-title">Emergency Call Console</h2>
         </div>
         <button aria-label="Close console" disabled={busy} onClick={close}>
@@ -276,7 +276,10 @@ export function Report({
                 )}
                 <b>INTAKE · {t.meta.mode}</b>
                 <p lang={ta ? "ta" : "en"}>
-                  {conversation(turns.slice(0, i + 1), p.language).reply}
+                  {
+                    conversation(turns.slice(0, i + 1), p.language, g.city)
+                      .reply
+                  }
                 </p>
               </div>
             ))}
@@ -402,11 +405,17 @@ export function Report({
           </p>
           {last && (
             <p className="amber">
-              {current.hint && "Reported near " + current.hint + ". "}
+              {current.facts.location &&
+                "Suggested match · " + current.facts.location + ". "}
+              {current.hint && "Location needs review · " + current.hint + ". "}
               {current.conflicts.length > 0 &&
                 "Check conflicting " + current.conflicts.join(", ") + ". "}
               {current.missing.length
-                ? "Review missing fields or send a clarification."
+                ? current.missing.includes("location")
+                  ? "Choose a listed " +
+                    g.city.name +
+                    " location or clarify the report."
+                  : "Review missing fields or send a clarification."
                 : ""}
             </p>
           )}

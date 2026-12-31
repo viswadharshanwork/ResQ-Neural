@@ -5,7 +5,7 @@ import { Clock, Recording } from "./clock";
 import { intake } from "./agents";
 import { reviewed, type Submission } from "./intake";
 const seen = new Set<string>();
-import { configSchema, type Config } from "./scenarios";
+import { cityFor, verifyCity, configSchema, type Config } from "./scenarios";
 export type Command =
   | { type: "init"; roads: Roads; config: Config }
   | { type: "reset"; config: Config }
@@ -44,6 +44,7 @@ function act(a: Action) {
 }
 function reset(config: Config) {
   const valid = configSchema.parse(config);
+  verifyCity(valid, graph.city);
   if (valid.closed.some((i) => !graph.edges[i])) throw Error("Unknown road.");
   const reports = valid.reports.map((t) => {
     const t0 = performance.now();
@@ -94,10 +95,10 @@ self.onmessage = ({ data: m }: MessageEvent<Command>) => {
   try {
     switch (m.type) {
       case "benchmark":
-        benchmarks = benchmark(graph);
+        benchmarks = benchmark(graph, true);
         break;
       case "init":
-        graph = new Graph(m.roads);
+        graph = new Graph(m.roads, cityFor(m.config.city));
         reset(m.config);
         break;
       case "reset":

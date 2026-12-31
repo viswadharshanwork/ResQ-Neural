@@ -4,7 +4,7 @@ import type { View } from "./worker";
 import { forecast } from "./corridor";
 import { Graph, seconds, type Plan } from "./graph";
 import type { Call } from "./engine";
-import { configSchema } from "./scenarios";
+import { configSchema, verifyCity } from "./scenarios";
 export const pad = (n: number) => String(n).padStart(2, "0");
 export const duration = (n: number) =>
   pad(Math.floor(n / 60)) + ":" + pad(n % 60);
@@ -58,6 +58,9 @@ export const download = (file: string, value: unknown) => {
 export function exportResults(view: View, csv = false) {
   const results = view.calls.map((c) => ({
     incident: incident(c.id),
+    city: view.config.city,
+    dataset: view.config.dataset,
+    scenario: view.config.city + "-" + view.config.index,
     type: c.type,
     ...mission(c, view.time),
     reduction_pct:
@@ -96,6 +99,7 @@ export function exportResults(view: View, csv = false) {
 }
 export function importConfig(raw: string, g: Graph) {
   const config = configSchema.parse(JSON.parse(raw));
+  verifyCity(config, g.city);
   if (config.closed.some((e) => !g.edges[e])) throw Error("Unknown road");
   config.reports.forEach((text) => intake(text, g));
   return config;

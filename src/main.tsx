@@ -4,8 +4,8 @@ import "./style.css";
 import "./console.css";
 import "./refine.css";
 import { Shell } from "./shell";
-import { Graph } from "./graph";
-import type { Land } from "./cartography";
+import { loadCity } from "./dataset";
+import { cities, sf, type City } from "./scenarios";
 import { CityMap, type Target } from "./Map";
 import { Mission } from "./Mission";
 import { Pages } from "./Pages";
@@ -15,14 +15,55 @@ import { finished } from "./engine";
 import type { Command, View } from "./worker";
 import { Play, Pause, RotateCcw, History, X } from "lucide-react";
 
-const worker = new Worker(new URL("./worker.ts", import.meta.url), {
-  type: "module",
-});
-const send = (a: Command) => worker.postMessage(a);
 import { Report } from "./Report";
-function App() {
+
+function Platform() {
+  const [city, change] = useState(() => {
+    try {
+      return (
+        cities.find((c) => c.id === localStorage.getItem("resq-city")) ?? sf
+      );
+    } catch {
+      return sf;
+    }
+  });
+  const [attempt, retry] = useState(0);
+  return (
+    <App
+      key={city.id + attempt}
+      city={city}
+      retry={() => retry((n) => n + 1)}
+      switchCity={(next) => {
+        if (
+          next === city ||
+          !confirm(
+            "Switch to " +
+              next.name +
+              "? This ends the current simulation and clears its incidents, replay and results.",
+          )
+        )
+          return;
+        change(next);
+      }}
+    />
+  );
+}
+function App({
+  city,
+  switchCity,
+  retry,
+}: {
+  city: City;
+  switchCity: (c: City) => void;
+  retry: () => void;
+}) {
+  const [worker] = useState(
+    () =>
+      new Worker(new URL("./worker.ts", import.meta.url), { type: "module" }),
+  );
+  const send = (a: Command) => worker.postMessage(a);
   const [v, setView] = useState<View>(),
-    [data, setData] = useState<{ g: Graph; land: Land }>();
+    [data, setData] = useState<Awaited<ReturnType<typeof loadCity>>>();
   const [page, setPage] = useState(0),
     [selected, setSelected] = useState(1),
     [unit, chooseUnit] = useState(-1),
@@ -63,20 +104,32 @@ function App() {
       }
     };
     worker.onerror = () => show("Simulation worker failed. Reload to retry.");
-    const load = async (name: string) => {
-      const r = await fetch("/" + name + ".json");
-      if (!r.ok) throw Error();
-      return r.json();
-    };
-    Promise.all([load("roads"), load("land")])
-      .then(([roads, land]) => {
-        const g = new Graph(roads);
-        setData({ g, land });
-        send({ type: "init", roads, config: scenario(0) });
+    const abort = new AbortController();
+    loadCity(city, abort.signal)
+      .then((data) => {
+        if (abort.signal.aborted) return;
+        setData(data);
+        send({ type: "init", roads: data.g.data, config: scenario(0, city) });
         send({ type: "speed", value: prefs.speed });
       })
-      .catch(() => show("Map unavailable. Check local files and retry."));
+      .catch(() => {
+        if (!abort.signal.aborted)
+          show(city.name + " map unavailable. Check the local files.");
+      });
+    return () => {
+      abort.abort();
+      worker.terminate();
+    };
   }, []);
+  const ready = !!v;
+  useEffect(() => {
+    if (ready)
+      try {
+        localStorage.setItem("resq-city", city.id);
+      } catch {
+        show("City preference available for this session only.");
+      }
+  }, [ready, city]);
   const update = (patch: Partial<Prefs>) => {
     const next = { ...prefs, ...patch };
     setPrefs(next);
@@ -90,8 +143,19 @@ function App() {
   if (!v || !data)
     return (
       <div className="loading">
-        {error || "Loading San Francisco road network…"}
-        {error && <button onClick={() => location.reload()}>Retry</button>}
+        {error || "Loading " + city.name + " road network…"}
+        {error && (
+          <>
+            <button onClick={retry}>Retry</button>
+            {cities
+              .filter((c) => c !== city)
+              .map((c) => (
+                <button key={c.id} onClick={() => switchCity(c)}>
+                  {c.name}
+                </button>
+              ))}
+          </>
+        )}
       </div>
     );
   const { g, land } = data,
@@ -165,6 +229,8 @@ function App() {
   };
   return (
     <Shell
+      city={city}
+      switchCity={switchCity}
       page={page}
       go={go}
       active={active}
@@ -192,7 +258,7 @@ function App() {
           {...{ g, land, v, c, index, prefs, update, focus, select }}
           selectedEdge={edge}
           traffic={page === 3}
-          choose={(i) => (i === 7 ? create() : reset(scenario(i)))}
+          choose={(i) => (i === 7 ? create() : reset(scenario(i, city)))}
           pick={(n) => {
             if (page === 3) setEdge(g.out.get(n)![0].id);
             else if (!v.replay) {
@@ -243,6 +309,7 @@ function App() {
           />
         ) : (
           <Pages
+            switchCity={switchCity}
             wide={wide}
             expand={expand}
             key={page}
@@ -355,4 +422,4 @@ function App() {
     </Shell>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(<Platform />);

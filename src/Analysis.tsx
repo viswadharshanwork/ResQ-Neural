@@ -6,8 +6,25 @@ import { mission, reduction } from "./metrics";
 import type { View, Command } from "./worker";
 import type { Graph } from "./graph";
 import { Compare } from "./Mission";
-import { names } from "./scenarios";
+import { cityFor } from "./scenarios";
 
+// Keep the original SF file schema and property order for existing clients.
+function legacyResponse(r: NonNullable<View["benchmarks"]>[number]) {
+  return {
+    name: r.name,
+    index: r.index,
+    seed: r.seed,
+    id: r.id,
+    unit: r.unit,
+    standard: r.standard,
+    optimized: r.optimized,
+    standardWait: r.standardWait,
+    optimizedWait: r.optimizedWait,
+    priorities: r.priorities,
+    standardMeters: r.standardMeters,
+    optimizedMeters: r.optimizedMeters,
+  };
+}
 const sources = [
   "Caller report",
   "Emergency intake",
@@ -133,7 +150,10 @@ export function Agents({ v, search }: { v: View; search: string }) {
               <dl>
                 <div>
                   <dt>Source</dt>
-                  <dd>{l.call ? incident(l.call) : "Simulation"}</dd>
+                  <dd>
+                    {cityFor(l.city).name} ·{" "}
+                    {l.call ? incident(l.call) : "Simulation"}
+                  </dd>
                 </div>
                 <div>
                   <dt>Input</dt>
@@ -241,8 +261,9 @@ export function Analytics({
           <button onClick={() => exportResults(v, true)}>CSV</button>
         </div>
         <p>
-          {names[v.config.index]} · Seed {v.config.seed} · {v.config.cycle}s
-          cycle · {Math.round(v.config.load * 100)}% load
+          {cityFor(v.config.city).name} ·{" "}
+          {cityFor(v.config.city).names[v.config.index]} · Seed {v.config.seed}{" "}
+          · {v.config.cycle}s cycle · {Math.round(v.config.load * 100)}% load
         </p>
       </section>
       <section className="analysis">
@@ -309,14 +330,36 @@ export function Analytics({
             Run benchmarks
           </button>
           {v.benchmarks && (
-            <button onClick={() => download("benchmarks.json", v.benchmarks)}>
-              Export benchmarks
-            </button>
+            <>
+              <button
+                onClick={() =>
+                  download(
+                    "benchmarks.json",
+                    v.config.city === "sf"
+                      ? v.benchmarks?.map(legacyResponse)
+                      : v.benchmarks,
+                  )
+                }
+              >
+                Export benchmarks
+              </button>
+              {v.config.city === "sf" && (
+                <button
+                  onClick={() => download("sf-detailed.json", v.benchmarks)}
+                >
+                  Detailed JSON
+                </button>
+              )}
+            </>
           )}
         </div>
         {v.running && <p>Pause to run benchmarks.</p>}
         {v.benchmarks && (
           <div className="bench">
+            <p>
+              {cityFor(v.config.city).name} · {v.config.dataset} · Synthetic
+              traffic and resources
+            </p>
             {v.benchmarks.map((r) => (
               <div key={r.index + "-" + r.id}>
                 <strong>

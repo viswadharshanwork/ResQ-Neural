@@ -1,3 +1,4 @@
+import { sf, type City } from "./scenarios";
 export type XY = [number, number];
 export type Roads = {
   points: XY[];
@@ -84,7 +85,9 @@ export class Graph {
   points: XY[];
   junctions: number[] = [];
   data: Roads;
-  constructor(data: Roads) {
+  city: City;
+  constructor(data: Roads, city = sf) {
+    this.city = city;
     this.data = data;
     this.points = data.points;
     const count = new Uint16Array(this.points.length);
@@ -115,7 +118,7 @@ export class Graph {
             path: line,
             name: name || "Local road",
             length,
-            speed: [7, 10, 10, 12, 14, 16, 19, 23][level],
+            speed: city.speeds[level],
             axis: Number(Math.abs(y - v) > Math.abs(x - u)),
           };
           this.edges.push(edge);

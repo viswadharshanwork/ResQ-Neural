@@ -13,3 +13,5 @@ py -3 scripts/madurai_clip.py $source .research/mdu.json
 if ($LASTEXITCODE) { throw "Clip failed" }
 py -3 scripts/madurai_build.py .research/mdu.json
 if ($LASTEXITCODE) { throw "Build failed" }
+node scripts/madurai-landmarks.mjs
+if ($LASTEXITCODE) { throw "Landmark verification failed" }

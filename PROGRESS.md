@@ -44,3 +44,21 @@ Resumed from `2f42ce8` on `release/v1.2.0`. The original offline and failed-conn
 3. Checked the [development pilot](tests/qwen-pilot.json), improved the multilingual extraction instructions, rejected incomplete completions and measured both inference processes. Froze the prompt in `febaf4d`. The [held-out evaluation](AI_EVALUATION.md) records raw inference, validation losses, deterministic fallback, memory and timing separately. Results justify keeping offline rules as the default.
 4. Replayed the [console workflow](tests/browser-live.json) through Chrome with the real local API. Checked clarification, count corrections, manual approval, event history and export. The benchmark SHA-256 still matches the previous release, `d2e45977fb8bde46a0a412fd31245fbdf69f054a7a8d9edb77aa37f2ec885f32`.
 5. All 59 regression tests, lint, TypeScript and production build passed. The eight workspaces and expanded views passed at five desktop Chrome viewport sizes. Automated accessibility checks found no violations in the tested states. The synthetic English microphone input transcribed exactly on the repeat run. Tamil recognition, physical microphones and subjective playback quality remain limitations. No physical phone testing or manual accessibility audit was performed.
+
+## v1.3.0 multi-city update
+
+M0 • Verified clean release/v1.2.0 at e40b11c, version 1.2.0. All 59 tests passed. Captured Chrome baseline and matched nine responses in screenshots/v1.3.0/before. Created release/v1.3.0 from that commit.
+
+M1 • Geofabrik Southern Zone 261230 clipped and verified. 35,381 geometry points, 40,856 unique positive directed paths, 16,102 routing nodes reachable forward and backward, 3,683 selectable junctions and 18 verified feature references. See MADURAI.md.
+
+M2 • Added per-graph city configuration, lazy road and land validation, worker and import checks. Legacy scenario files default to San Francisco. Resource lookup now follows the graph.
+
+M3 • Ran seven scenarios per city. Adjusted the Madurai conflict approaches to trigger queueing and separated a facility from a co-located incident. All missions completed with measured transfer times. Saved the detailed runs under tests/.
+
+M4 • Confirmed Chrome load and city change, distinct Madurai camera, fleet, route and attribution. City change remounts the simulation with a fresh worker after confirmation. Dataset identity follows scenario exports, replay and event history.
+
+M5 • Frozen 24 cases at 64b70c4. Completed loopback Qwen3 inference on all 24 with the city schema, city vocabulary and operator review. Raw location matches 17/24, validated turns 14/24 and final location matches 23/24. Retained the unmatched transliteration.
+
+M6 • Both per-city benchmark fixtures matched repeat runs. The original 388 s release and nine paired responses passed. All 68 tests, lint, TypeScript and build passed. Checked two-way reachability, individual segment directions, feature offsets, import isolation, replay and routing.
+
+M7 • Chrome passed the offline Madurai dispatch, transfer, restoration and replay, switch cancellation, city persistence, retry after a missing dataset and return to San Francisco. All 80 workspace and viewport combinations passed width checks. All 34 axe scans returned zero violations. Fixed the narrow SF selector. Served the static site under a simulated public origin and checked Romanized input. Rechecked English synthetic microphone capture and local playback start in both languages. No physical microphone or device test.

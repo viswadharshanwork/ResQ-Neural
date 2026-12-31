@@ -2,7 +2,7 @@ import type { Telemetry } from "./intake";
 import { coordinate, type Lights } from "./corridor";
 import { recommend, assess } from "./agents";
 import { Graph, type Plan } from "./graph";
-import { fleet, facilities, type Config, type Category } from "./scenarios";
+import { verifyCity, type Config, type Category } from "./scenarios";
 import { advance, detour, normal, vehicle, type Vehicle } from "./motion";
 export type Report = {
   transcript?: string[];
@@ -64,6 +64,7 @@ export type Action =
   | { type: "availability"; unit: number }
   | { type: "capacity"; hospital: number; value: number };
 export type Log = {
+  city: string;
   time: number;
   stage: number;
   input: string;
@@ -78,15 +79,17 @@ export class Engine {
   time = 0;
   calls: Call[] = [];
   logs: Log[] = [];
-  units = fleet.map((u) => ({ ...u, assignment: 0 }));
+  units: (Graph["city"]["fleet"][number] & { assignment: number })[];
   config: Config;
   graph: Graph;
   constructor(graph: Graph, config: Config) {
+    verifyCity(config, graph.city);
+    this.units = graph.city.fleet.map((u) => ({ ...u, assignment: 0 }));
     this.graph = graph;
     this.config = structuredClone(config);
     if (config.index === 6) {
-      this.units[0].node = 337;
-      this.units[1].node = 14808;
+      this.units[0].node = graph.city.conflict[1];
+      this.units[1].node = graph.city.conflict[2];
     }
     this.units.forEach((u, i) => (u.offline = config.offline[i]));
   }
@@ -99,6 +102,7 @@ export class Engine {
     outcome: Log["outcome"] = "Success",
   ) {
     this.logs.push({
+      city: this.graph.city.id,
       time: this.time,
       call,
       stage,
@@ -123,6 +127,7 @@ export class Engine {
     ];
     outputs.forEach((output, i) =>
       this.logs.push({
+        city: this.graph.city.id,
         stage: i + 2,
         input: [
           c.advanced ? "Advanced required" : "Any ambulance",
@@ -162,6 +167,7 @@ export class Engine {
       if (c.telemetry?.length) {
         for (const [i, t] of c.telemetry.entries()) {
           this.logs.push({
+            city: this.graph.city.id,
             time: this.time,
             call: c.id,
             stage: 0,
@@ -221,7 +227,7 @@ export class Engine {
     if (a.type === "capacity") {
       if (
         !Number.isInteger(a.hospital) ||
-        !facilities[a.hospital] ||
+        !this.graph.city.facilities[a.hospital] ||
         !Number.isInteger(a.value) ||
         a.value < 0 ||
         a.value > 20
@@ -308,7 +314,9 @@ export class Engine {
     if (c.base && !c.base.done && !alternate)
       detour(this.graph, c.base, c.node, this.config, false);
     if (!v || v.done) return;
-    const destination = c.transfer ? facilities[c.hospital][1] : c.node;
+    const destination = c.transfer
+      ? this.graph.city.facilities[c.hospital][1]
+      : c.node;
     if (alternate && !v.blocked) {
       const trial = structuredClone(v);
       const skip = v.plan.ids[v.index + (v.spent ? 1 : 0)];
@@ -335,9 +343,13 @@ export class Engine {
     );
   }
   hospitals(c: Call) {
-    return facilities
+    return this.graph.city.facilities
       .flatMap(([name, n], i) => {
-        if (!this.config.capacity[i] || (c.advanced && i === 1)) return [];
+        if (
+          !this.config.capacity[i] ||
+          (c.advanced && this.graph.city.standardOnly.includes(i))
+        )
+          return [];
         const plan = this.graph.route(c.node, n, this.config);
         return plan ? [{ name, i, plan }] : [];
       })

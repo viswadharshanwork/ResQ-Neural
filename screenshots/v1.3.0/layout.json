@@ -1,0 +1,10 @@
+{
+  "issues": [],
+  "timings": {
+    "initialMs": 1512,
+    "switchMs": 1044,
+    "jsHeapMiB": 71
+  },
+  "screens": 24,
+  "scans": 34
+}

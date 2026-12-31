@@ -1,5 +1,5 @@
 import { forecast } from "./corridor";
-import { categories, sites, type Category } from "./scenarios";
+import { categories, type Category } from "./scenarios";
 import type { Graph } from "./graph";
 import type { Report, Candidate } from "./engine";
 import { z } from "zod";
@@ -37,7 +37,7 @@ export function intake(text: string, g: Graph): Report {
       .replace(/\band\b/g, "&")
       .replace(/\bst\.?(?=\s|$)/g, "street")
       .replace(/\s+/g, " ");
-  const locations = Object.entries(sites).filter(([name]) =>
+  const locations = Object.entries(g.city.sites).filter(([name]) =>
     simplified(text).includes(simplified(name)),
   );
   const pins = Array.from(text.matchAll(/\bjunction (\d+)\b/gi), (m) =>

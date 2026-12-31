@@ -23,7 +23,7 @@ import {
 import { Graph, random, at } from "./graph";
 import { signalState, keyColors } from "./signals";
 import { pose } from "./motion";
-import { facilities, names } from "./scenarios";
+
 import { duration, incident, remaining, type Prefs } from "./common";
 import { finished, type Call } from "./engine";
 import type { View } from "./worker";
@@ -209,7 +209,7 @@ function overlay(
       ctx.translate(x, y);
       ctx.rotate(loc.heading);
       ctx.fillStyle = i % 4 ? "#9cc4dcaf" : "#ffc677cf";
-      ctx.fillRect(-2, -1, 4, 2);
+      ctx.fillRect(-2, g.city.left ? -2 : -1, 4, 2);
       ctx.restore();
     }
   const candidate = c.rank[index] ?? c.rank[0];
@@ -327,7 +327,7 @@ function overlay(
     places.push([x - 18, y - 17, x + 18, y + 17]);
   };
   if (prefs.hospitals)
-    facilities.forEach(([, n], i) => {
+    g.city.facilities.forEach(([, n], i) => {
       const [x, y] = point(n);
       mark(x, y, () => p.hospital(i));
       box(
@@ -432,7 +432,7 @@ function overlay(
     ctx.textAlign = "center";
     ctx.lineWidth = 3;
     ctx.strokeStyle = "#0a1321";
-    for (const [a, b, name] of districts) {
+    for (const [a, b, name] of g.city.districts ?? districts) {
       const [x, y] = xy([a, b]);
       const size = cam.z > 0.24 ? 12 : 11;
       if (!reserve(x, y, name.length * 9, 16)) continue;
@@ -560,8 +560,8 @@ export function CityMap(p: Props) {
       z: Math.max(
         0.07,
         Math.min(
-          w / 3850,
-          h / 2900,
+          w / g.city.camera[0],
+          h / g.city.camera[1],
           (w - 90) / (Math.abs(center[0] - start[0]) + 50),
           (h - 145) / (Math.abs(center[1] - start[1]) + 50),
         ),
@@ -764,7 +764,7 @@ export function CityMap(p: Props) {
     <section
       ref={root}
       className={"map " + (full ? "full" : "")}
-      aria-label="San Francisco dispatch map"
+      aria-label={g.city.name + " dispatch map"}
     >
       <canvas ref={base} />
       <canvas
@@ -831,7 +831,7 @@ export function CityMap(p: Props) {
       <div className="top">
         <button onClick={() => toggle("scenario")}>
           <Route className="mint" />
-          {names[v.config.index]}
+          {g.city.names[v.config.index]}
           <ChevronDown />
         </button>
         <button aria-label="Layers" onClick={() => toggle("layers")}>
@@ -842,7 +842,7 @@ export function CityMap(p: Props) {
       {menu && (
         <div className={"popup float " + menu}>
           {menu === "scenario"
-            ? names.map((n, i) => (
+            ? g.city.names.map((n, i) => (
                 <button
                   key={n}
                   className={i === v.config.index ? "mint" : ""}
@@ -974,7 +974,7 @@ export function CityMap(p: Props) {
             Available
           </span>
           <span>
-            <b>H</b>Hospital
+            <b>H</b>Sim hospital
           </span>
           <span>
             <i className="line" />
@@ -1007,7 +1007,7 @@ export function CityMap(p: Props) {
           target="_blank"
           rel="noreferrer"
         >
-          © OpenStreetMap contributors
+          © OpenStreetMap contributors · {g.city.attribution}
         </a>
       </div>
     </section>

@@ -1,0 +1,783 @@
+{
+  "tag": {
+    "name": "qwen3:4b",
+    "model": "qwen3:4b",
+    "modified_at": "2026-12-30T21:43:19.2991857+05:30",
+    "size": 2497293931,
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "summary": {
+    "English": {
+      "total": 6,
+      "offline": 6,
+      "raw": 3,
+      "valid": 6,
+      "accepted": 2,
+      "review": 6
+    },
+    "Tamil": {
+      "total": 6,
+      "offline": 6,
+      "raw": 4,
+      "valid": 6,
+      "accepted": 4,
+      "review": 6
+    },
+    "Romanized": {
+      "total": 6,
+      "offline": 5,
+      "raw": 4,
+      "valid": 6,
+      "accepted": 3,
+      "review": 5
+    },
+    "Mixed": {
+      "total": 6,
+      "offline": 6,
+      "raw": 6,
+      "valid": 6,
+      "accepted": 5,
+      "review": 6
+    }
+  },
+  "rows": [
+    {
+      "group": "English",
+      "text": "A fall near Periyar Bus Stand. Three people.",
+      "expected": "Periyar Bus Stand",
+      "offline": "Periyar Bus Stand",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Fall",
+          "location": "Periyar Bus Stand",
+          "people": 3,
+          "evidence": "A fall"
+        },
+        "ms": 6466.6217,
+        "generatedTokens": 43,
+        "loadMs": 5031.6699,
+        "serverMs": 6452.6864,
+        "decodeMs": 850.202
+      },
+      "review": "Periyar Bus Stand",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 6485.1236,
+        "inference": 6466.6217,
+        "speech": null,
+        "language": "English"
+      }
+    },
+    {
+      "group": "English",
+      "text": "Smoke visible at Tallakulam.",
+      "expected": "Tallakulam",
+      "offline": "Tallakulam",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Fire",
+          "location": "Tallakulam",
+          "people": null,
+          "evidence": "Smoke"
+        },
+        "ms": 940.1315999999988,
+        "generatedTokens": 42,
+        "loadMs": 7.752,
+        "serverMs": 931.4683,
+        "decodeMs": 804.466
+      },
+      "review": "Tallakulam",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 957.8402000000006,
+        "inference": 940.1315999999988,
+        "speech": null,
+        "language": "English"
+      }
+    },
+    {
+      "group": "English",
+      "text": "Collision between Anna Nagar and KK Nagar.",
+      "expected": null,
+      "offline": null,
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "Anna Nagar",
+          "people": null,
+          "evidence": "Collision"
+        },
+        "ms": 763.316499999999,
+        "generatedTokens": 39,
+        "loadMs": 4.8758,
+        "serverMs": 756.3966,
+        "decodeMs": 690.627
+      },
+      "review": null,
+      "meta": {
+        "mode": "Offline fallback",
+        "model": "qwen3:4b",
+        "status": "Unverified location",
+        "ms": 776.8289000000004,
+        "inference": 763.316499999999,
+        "speech": null,
+        "language": "English"
+      }
+    },
+    {
+      "group": "English",
+      "text": "Fire near a bridge over the Vaigai.",
+      "expected": null,
+      "offline": null,
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Fire",
+          "location": "Albert Victor Bridge",
+          "people": null,
+          "evidence": "Fire"
+        },
+        "ms": 764.7080999999998,
+        "generatedTokens": 39,
+        "loadMs": 4.2502,
+        "serverMs": 758.3609,
+        "decodeMs": 688.4
+      },
+      "review": null,
+      "meta": {
+        "mode": "Offline fallback",
+        "model": "qwen3:4b",
+        "status": "Unverified location",
+        "ms": 774.0894000000008,
+        "inference": 764.7080999999998,
+        "speech": null,
+        "language": "English"
+      }
+    },
+    {
+      "group": "English",
+      "text": "Two patients at Madurai Junction.",
+      "expected": "Madurai Junction",
+      "offline": "Madurai Junction",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Medical assistance",
+          "location": "Madurai Junction",
+          "people": 2,
+          "evidence": "Two patients"
+        },
+        "ms": 819.4991000000009,
+        "generatedTokens": 42,
+        "loadMs": 5.3482,
+        "serverMs": 812.9758,
+        "decodeMs": 748.111
+      },
+      "review": "Madurai Junction",
+      "meta": {
+        "mode": "Offline fallback",
+        "model": "qwen3:4b",
+        "status": "Unverified type",
+        "ms": 829.6787000000004,
+        "inference": 819.4991000000009,
+        "speech": null,
+        "language": "English"
+      }
+    },
+    {
+      "group": "English",
+      "text": "Crash on Polk Street.",
+      "expected": null,
+      "offline": null,
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "Madurai Junction",
+          "people": null,
+          "evidence": "Crash"
+        },
+        "ms": 850.0852999999988,
+        "generatedTokens": 41,
+        "loadMs": 4.8117,
+        "serverMs": 844.533,
+        "decodeMs": 774.833
+      },
+      "review": null,
+      "meta": {
+        "mode": "Offline fallback",
+        "model": "qwen3:4b",
+        "status": "Unverified location",
+        "ms": 861.9065999999984,
+        "inference": 850.0852999999988,
+        "speech": null,
+        "language": "English"
+      }
+    },
+    {
+      "group": "Tamil",
+      "text": "கோரிப்பாளையம் பகுதியில் விபத்து. மூவர் காயம்.",
+      "expected": "Goripalayam",
+      "offline": "Goripalayam",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "Kamarajar Bridge",
+          "people": 3,
+          "evidence": "விபத்து"
+        },
+        "ms": 1067.2793999999994,
+        "generatedTokens": 48,
+        "loadMs": 6.3355,
+        "serverMs": 1062.0239,
+        "decodeMs": 986.523
+      },
+      "review": "Goripalayam",
+      "meta": {
+        "mode": "Offline fallback",
+        "model": "qwen3:4b",
+        "status": "Unverified location",
+        "ms": 1077.2140999999992,
+        "inference": 1067.2793999999994,
+        "speech": null,
+        "language": "Tamil"
+      }
+    },
+    {
+      "group": "Tamil",
+      "text": "அண்ணா நகர் அருகில் தீ.",
+      "expected": "Anna Nagar",
+      "offline": "Anna Nagar",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Fire",
+          "location": "Anna Nagar",
+          "people": null,
+          "evidence": "தீ"
+        },
+        "ms": 893.3675999999996,
+        "generatedTokens": 41,
+        "loadMs": 5.4188,
+        "serverMs": 880.4506,
+        "decodeMs": 807.038
+      },
+      "review": "Anna Nagar",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 903.3015999999989,
+        "inference": 893.3675999999996,
+        "speech": null,
+        "language": "Tamil"
+      }
+    },
+    {
+      "group": "Tamil",
+      "text": "மாட்டுத்தாவணியில் விபத்து. ஒருவர் காயம்.",
+      "expected": "Mattuthavani",
+      "offline": "Mattuthavani",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "Mattuthavani",
+          "people": 1,
+          "evidence": "விபத்து"
+        },
+        "ms": 979.2627999999986,
+        "generatedTokens": 48,
+        "loadMs": 8.5165,
+        "serverMs": 970.9371,
+        "decodeMs": 872.566
+      },
+      "review": "Mattuthavani",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 1001.197900000001,
+        "inference": 979.2627999999986,
+        "speech": null,
+        "language": "Tamil"
+      }
+    },
+    {
+      "group": "Tamil",
+      "text": "பெரியார் பேருந்து நிலையம் அருகே ஒருவர் விழுந்தார்.",
+      "expected": "Periyar Bus Stand",
+      "offline": "Periyar Bus Stand",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Fall",
+          "location": "Periyar Bus Stand",
+          "people": 1,
+          "evidence": "விழுந்தார்"
+        },
+        "ms": 1086.2446,
+        "generatedTokens": 53,
+        "loadMs": 13.3466,
+        "serverMs": 1079.6269,
+        "decodeMs": 975.538
+      },
+      "review": "Periyar Bus Stand",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 1101.400499999998,
+        "inference": 1086.2446,
+        "speech": null,
+        "language": "Tamil"
+      }
+    },
+    {
+      "group": "Tamil",
+      "text": "வைகை பாலம் பக்கத்தில் காயம்.",
+      "expected": null,
+      "offline": null,
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Medical assistance",
+          "location": "Vandiyur",
+          "people": null,
+          "evidence": "காயம்"
+        },
+        "ms": 994.2921000000024,
+        "generatedTokens": 46,
+        "loadMs": 6.2644,
+        "serverMs": 986.2526,
+        "decodeMs": 915.614
+      },
+      "review": null,
+      "meta": {
+        "mode": "Offline fallback",
+        "model": "qwen3:4b",
+        "status": "Unverified location",
+        "ms": 1005.9220000000023,
+        "inference": 994.2921000000024,
+        "speech": null,
+        "language": "Tamil"
+      }
+    },
+    {
+      "group": "Tamil",
+      "text": "மீனாட்சி அம்மன் கோவில் அருகில் தீ விபத்து.",
+      "expected": "Meenakshi Amman Temple",
+      "offline": "Meenakshi Amman Temple",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Fire",
+          "location": "Meenakshi Amman Temple",
+          "people": null,
+          "evidence": "தீ விபத்து"
+        },
+        "ms": 1006.2163,
+        "generatedTokens": 53,
+        "loadMs": 5.4352,
+        "serverMs": 999.9233,
+        "decodeMs": 922.497
+      },
+      "review": "Meenakshi Amman Temple",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 1018.9636999999966,
+        "inference": 1006.2163,
+        "speech": null,
+        "language": "Tamil"
+      }
+    },
+    {
+      "group": "Romanized",
+      "text": "Goripalayam la oru peru mayakkam.",
+      "expected": "Goripalayam",
+      "offline": "Goripalayam",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Medical assistance",
+          "location": "Goripalayam",
+          "people": 1,
+          "evidence": "mayakkam"
+        },
+        "ms": 939.4582999999984,
+        "generatedTokens": 46,
+        "loadMs": 5.3746,
+        "serverMs": 933.5645,
+        "decodeMs": 863.511
+      },
+      "review": "Goripalayam",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 953.9110000000001,
+        "inference": 939.4582999999984,
+        "speech": null,
+        "language": "Romanized Tamil"
+      }
+    },
+    {
+      "group": "Romanized",
+      "text": "Maatuthavani pakkam rendu peru kaayam.",
+      "expected": "Mattuthavani",
+      "offline": null,
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Fall",
+          "location": "Mattuthavani",
+          "people": 2,
+          "evidence": "kaayam"
+        },
+        "ms": 901.0650999999998,
+        "generatedTokens": 44,
+        "loadMs": 5.5742,
+        "serverMs": 895.6248,
+        "decodeMs": 824.525
+      },
+      "review": null,
+      "meta": {
+        "mode": "Offline fallback",
+        "model": "qwen3:4b",
+        "status": "Unverified type",
+        "ms": 912.6688000000031,
+        "inference": 901.0650999999998,
+        "speech": null,
+        "language": "Romanized Tamil"
+      }
+    },
+    {
+      "group": "Romanized",
+      "text": "Anna nagar la thee irukku.",
+      "expected": "Anna Nagar",
+      "offline": "Anna Nagar",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Fire",
+          "location": "Anna Nagar",
+          "people": null,
+          "evidence": "thee"
+        },
+        "ms": 762.9285000000018,
+        "generatedTokens": 39,
+        "loadMs": 5.4241,
+        "serverMs": 757.0123,
+        "decodeMs": 688.067
+      },
+      "review": "Anna Nagar",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 773.6057999999975,
+        "inference": 762.9285000000018,
+        "speech": null,
+        "language": "Romanized Tamil"
+      }
+    },
+    {
+      "group": "Romanized",
+      "text": "Sellur allathu Vandiyur la vibathu.",
+      "expected": null,
+      "offline": null,
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "Sellur",
+          "people": null,
+          "evidence": "vibathu"
+        },
+        "ms": 823.7501000000011,
+        "generatedTokens": 42,
+        "loadMs": 4.9759,
+        "serverMs": 818.152,
+        "decodeMs": 753.441
+      },
+      "review": null,
+      "meta": {
+        "mode": "Offline fallback",
+        "model": "qwen3:4b",
+        "status": "Unverified location",
+        "ms": 835.3371999999981,
+        "inference": 823.7501000000011,
+        "speech": null,
+        "language": "Romanized Tamil"
+      }
+    },
+    {
+      "group": "Romanized",
+      "text": "Kalavasal pakkathula vipathu.",
+      "expected": "Kalavasal",
+      "offline": "Kalavasal",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "Kalavasal",
+          "people": null,
+          "evidence": "vipathu"
+        },
+        "ms": 834.3463000000011,
+        "generatedTokens": 43,
+        "loadMs": 6.0475,
+        "serverMs": 827.9289,
+        "decodeMs": 759.839
+      },
+      "review": "Kalavasal",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 846.7657999999974,
+        "inference": 834.3463000000011,
+        "speech": null,
+        "language": "Romanized Tamil"
+      }
+    },
+    {
+      "group": "Romanized",
+      "text": "Bus stand pakkam vibathu.",
+      "expected": null,
+      "offline": null,
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "Periyar Bus Stand",
+          "people": null,
+          "evidence": "vibathu"
+        },
+        "ms": 878.2082000000009,
+        "generatedTokens": 45,
+        "loadMs": 5.656,
+        "serverMs": 872.69,
+        "decodeMs": 793.162
+      },
+      "review": null,
+      "meta": {
+        "mode": "Offline fallback",
+        "model": "qwen3:4b",
+        "status": "Unverified location",
+        "ms": 889.4210000000021,
+        "inference": 878.2082000000009,
+        "speech": null,
+        "language": "Romanized Tamil"
+      }
+    },
+    {
+      "group": "Mixed",
+      "text": "மதுரை சந்திப்பு near fire, two injured.",
+      "expected": "Madurai Junction",
+      "offline": "Madurai Junction",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "Madurai Junction",
+          "people": 2,
+          "evidence": "மதுரை சந்திப்பு"
+        },
+        "ms": 1074.338499999998,
+        "generatedTokens": 57,
+        "loadMs": 6.3281,
+        "serverMs": 1066.4592,
+        "decodeMs": 996.357
+      },
+      "review": "Madurai Junction",
+      "meta": {
+        "mode": "Offline fallback",
+        "model": "qwen3:4b",
+        "status": "Unverified type",
+        "ms": 1089.5846999999994,
+        "inference": 1074.338499999998,
+        "speech": null,
+        "language": "Mixed Tamil / English"
+      }
+    },
+    {
+      "group": "Mixed",
+      "text": "Crash near கேகே நகர். Rendu peru.",
+      "expected": "KK Nagar",
+      "offline": "KK Nagar",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "KK Nagar",
+          "people": 2,
+          "evidence": "Crash"
+        },
+        "ms": 807.1792999999998,
+        "generatedTokens": 41,
+        "loadMs": 5.4126,
+        "serverMs": 801.3728,
+        "decodeMs": 730.145
+      },
+      "review": "KK Nagar",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 821.3781999999992,
+        "inference": 807.1792999999998,
+        "speech": null,
+        "language": "Mixed Tamil / English"
+      }
+    },
+    {
+      "group": "Mixed",
+      "text": "Kamarajar Bridge அருகே accident.",
+      "expected": "Kamarajar Bridge",
+      "offline": "Kamarajar Bridge",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "Kamarajar Bridge",
+          "people": null,
+          "evidence": "accident"
+        },
+        "ms": 816.9920999999995,
+        "generatedTokens": 42,
+        "loadMs": 5.1473,
+        "serverMs": 811.2592,
+        "decodeMs": 742.288
+      },
+      "review": "Kamarajar Bridge",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 826.1196000000018,
+        "inference": 816.9920999999995,
+        "speech": null,
+        "language": "Mixed Tamil / English"
+      }
+    },
+    {
+      "group": "Mixed",
+      "text": "Chennai la accident. மூன்று பேர்.",
+      "expected": null,
+      "offline": null,
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": null,
+          "people": 3,
+          "evidence": "accident"
+        },
+        "ms": 820.8855999999978,
+        "generatedTokens": 40,
+        "loadMs": 4.9959,
+        "serverMs": 814.8222,
+        "decodeMs": 744.297
+      },
+      "review": null,
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 831.1733000000022,
+        "inference": 820.8855999999978,
+        "speech": null,
+        "language": "Mixed Tamil / English"
+      }
+    },
+    {
+      "group": "Mixed",
+      "text": "மாட்டுத்தாவணி near collision. Two people.",
+      "expected": "Mattuthavani",
+      "offline": "Mattuthavani",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Traffic collision",
+          "location": "Mattuthavani",
+          "people": 2,
+          "evidence": "near collision"
+        },
+        "ms": 835.8545999999988,
+        "generatedTokens": 43,
+        "loadMs": 5.3563,
+        "serverMs": 830.0699,
+        "decodeMs": 761.19
+      },
+      "review": "Mattuthavani",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 847.7520000000004,
+        "inference": 835.8545999999988,
+        "speech": null,
+        "language": "Mixed Tamil / English"
+      }
+    },
+    {
+      "group": "Mixed",
+      "text": "Medical help near ஆரப்பாளையம்.",
+      "expected": "Arappalayam",
+      "offline": "Arappalayam",
+      "generated": {
+        "data": {
+          "service": null,
+          "type": "Medical assistance",
+          "location": "Arappalayam",
+          "people": null,
+          "evidence": "Medical help"
+        },
+        "ms": 841.5564000000013,
+        "generatedTokens": 43,
+        "loadMs": 5.8831,
+        "serverMs": 835.9185,
+        "decodeMs": 766.552
+      },
+      "review": "Arappalayam",
+      "meta": {
+        "mode": "Ollama",
+        "model": "qwen3:4b",
+        "status": "Validated",
+        "ms": 850.3346999999994,
+        "inference": 841.5564000000013,
+        "speech": null,
+        "language": "Mixed Tamil / English"
+      }
+    }
+  ]
+}

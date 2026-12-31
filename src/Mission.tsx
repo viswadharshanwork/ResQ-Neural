@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { comparison, duration, km, incident, clock, remaining } from "./common";
 import { finished, type Call } from "./engine";
-import { categories, facilities } from "./scenarios";
+import { categories } from "./scenarios";
 import type { Graph } from "./graph";
 import type { Command, View } from "./worker";
 
@@ -128,7 +128,8 @@ export function Mission({
       send({ type: "act", action: { type, id: c.id } });
   };
   const current = c.transfer ?? c.car;
-  const destination = c.hospital >= 0 ? facilities[c.hospital][0] : c.location;
+  const destination =
+    c.hospital >= 0 ? g.city.facilities[c.hospital][0] : c.location;
   const signal = Object.values(v.lights).find((l) => l.owner === c.id);
   const queued = Object.values(v.lights).some((l) => l.queued?.includes(c.id));
   return (

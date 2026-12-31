@@ -3,6 +3,8 @@ export type Land = {
   buildings: number[][];
   parks: number[][];
   coast: number[][];
+  water?: number[][];
+  rivers?: number[][];
 };
 export type Camera = { x: number; y: number; z: number };
 export const districts: [number, number, string][] = [
@@ -66,10 +68,28 @@ export function drawBase(
     (_, i) =>
       land.coast[[4, 11, 10, 9, 5, 8, 7, 1, 0, 3, 15, 16, 2, 6, 12, 14, 13][i]],
   );
-  polygon([...coast, -6000, -5000, 6000, -5000, 6000, 5000]);
+  if (coast.length) polygon([...coast, -6000, -5000, 6000, -5000, 6000, 5000]);
   ctx.fillStyle = "#0b2c45";
   ctx.fill();
+  if (land.rivers) {
+    ctx.strokeStyle = "#10334c";
+    ctx.lineWidth = 28;
+    for (const path of land.rivers) {
+      ctx.beginPath();
+      ctx.moveTo(path[0], path[1]);
+      for (let i = 2; i < path.length; i += 2) ctx.lineTo(path[i], path[i + 1]);
+      ctx.stroke();
+    }
+    const [x, y, right, bottom] = g.city.bounds;
+    ctx.save();
+    ctx.strokeStyle = "#56748e";
+    ctx.lineWidth = 1 / z;
+    ctx.setLineDash([6 / z, 5 / z]);
+    ctx.strokeRect(x, y, right - x, bottom - y);
+    ctx.restore();
+  }
   for (const [shapes, color] of [
+    [land.water ?? [], "#0b2c45"],
     [land.parks, "#123031"],
     [land.buildings, bright ? "#23354a" : "#142132"],
   ] as const) {

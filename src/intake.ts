@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { intake } from "./agents";
-import { categories, sites, type Category } from "./scenarios";
+import { categories, cities, sf, type Category } from "./scenarios";
 import type { Graph } from "./graph";
 import { failure, infer, type Options, type Extraction } from "./ollama";
 import { detect, translate, question, clean } from "./language";
@@ -35,6 +35,27 @@ const words =
   "zero one two three four five six seven eight nine ten eleven twelve".split(
     " ",
   );
+function localMatches(raw: string, city: Graph["city"]) {
+  const normalize = (s: string) =>
+    s
+      .normalize("NFC")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
+      .trim();
+  const text = " " + normalize(raw) + " ";
+  return Object.keys(city.sites).filter((name) =>
+    [name, ...(city.aliases[name] ?? [])].some((alias) => {
+      const word = normalize(alias);
+      if (text.includes(" " + word + " ")) return true;
+      return (
+        /[\u0b80-\u0bff]/.test(word) &&
+        ["இல்", "யில்", "வில்", "க்கு", "யிலிருந்து"].some((suffix) =>
+          text.includes(" " + word + suffix + " "),
+        )
+      );
+    }),
+  );
+}
 export function extract(raw: string, g: Graph) {
   if (!raw.trim() || raw.length > 500)
     throw Error("Use 1–500 characters per turn.");
@@ -60,16 +81,29 @@ export function extract(raw: string, g: Graph) {
   if (pins.some((n) => !g.junctions.includes(n)))
     throw Error("Choose an existing map junction.");
   const places = distinct([
-    ...Object.keys(sites).filter((name) =>
-      new RegExp("\\b" + clean(name.toLowerCase()) + "\\b").test(s),
-    ),
+    ...(g.city === sf
+      ? Object.keys(g.city.sites).filter((name) =>
+          new RegExp("\\b" + clean(name.toLowerCase()) + "\\b").test(s),
+        )
+      : localMatches(raw, g.city)),
     ...pins.map((n) => "junction " + n),
   ]);
   const nearJones =
-    /\bjones\b/.test(s) && !places.includes("Jones Street & Ellis Street");
-  const hint = nearJones
-    ? "Jones Street"
-    : (s.match(/\b(?:near|at)\s+([a-z]+ street)\b/)?.[1] ?? "");
+    g.city === sf &&
+    /\bjones\b/.test(s) &&
+    !places.includes("Jones Street & Ellis Street");
+  const foreign = cities.some(
+    (city) => city !== g.city && localMatches(raw, city).length > 0,
+  );
+  const hint = foreign
+    ? "outside the active city"
+    : nearJones
+      ? "Jones Street"
+      : (s.match(/\b(?:near|at)\s+([a-z]+ street)\b/)?.[1] ??
+        (!places.length &&
+        /\b(?:at|near|pakkathula|pakkam)\b|அருகே|அருகில்/.test(s)
+          ? "unlisted place"
+          : ""));
   const countPattern = new RegExp(
     "\\b([+-]?\\d+(?:\\.\\d+)?|" +
       words.join("|") +
@@ -97,12 +131,12 @@ export function extract(raw: string, g: Graph) {
   const other = /police|fire (brigade|engine|service)/.test(s);
   const conflicts: Key[] = [];
   if (types.length > 1) conflicts.push("type");
-  if (places.length > 1 || (nearJones && places.length))
+  if (places.length > 1 || ((nearJones || foreign) && places.length))
     conflicts.push("location");
   if (counts.length > 1) conflicts.push("people");
   const facts: Facts = {
     type: types.length === 1 ? types[0] : null,
-    location: places.length === 1 && !nearJones ? places[0] : null,
+    location: places.length === 1 && !nearJones && !foreign ? places[0] : null,
     people: counts.length === 1 ? counts[0] : null,
     service: other
       ? "Other"
@@ -185,6 +219,7 @@ export async function analyze(
         raw,
         options.model,
         AbortSignal.any([signal, timeout]),
+        g.city,
       );
       observe?.(response);
       meta.inference = response.ms;
@@ -204,7 +239,7 @@ export async function analyze(
   return { ...r, raw, meta, originalSpeech: undefined as string | undefined };
 }
 export type Turn = Awaited<ReturnType<typeof analyze>>;
-export function conversation(turns: Turn[], lang: string) {
+export function conversation(turns: Turn[], lang: string, city = sf) {
   const facts = { ...empty },
     conflicts = new Set<Key>();
   let hint = "";
@@ -255,7 +290,12 @@ export function conversation(turns: Turn[], lang: string) {
     missing,
     conflicts: [...conflicts],
     tamil,
-    reply: question(missing, tamil, conflicts.size > 0),
+    reply: question(
+      missing,
+      tamil,
+      conflicts.size > 0,
+      city === sf ? undefined : city.name,
+    ),
   };
 }
 export const submission = z
@@ -278,7 +318,10 @@ export function reviewed(input: Submission, g: Graph, seen: Set<string>) {
   if (seen.has(d.id)) throw Error("This session was already submitted.");
   if (d.events.length !== d.transcript.length) throw Error("Invalid history");
   d.transcript.forEach((t) => extract(t, g));
-  if (!Object.hasOwn(sites, d.location) && !/^junction \d+$/.test(d.location))
+  if (
+    !Object.hasOwn(g.city.sites, d.location) &&
+    !/^junction \d+$/.test(d.location)
+  )
     throw Error("Select a listed place or map junction.");
   const text =
     d.type +

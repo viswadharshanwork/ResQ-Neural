@@ -13,6 +13,7 @@ import {
   Clock3,
   Radio,
 } from "lucide-react";
+import { cities, cityFor, type City } from "./scenarios";
 import type { ReactNode } from "react";
 export const pages = [
   "Command Center",
@@ -35,6 +36,8 @@ const icons = [
   Settings2,
 ];
 export function Shell({
+  city,
+  switchCity,
   page,
   go,
   time,
@@ -43,6 +46,8 @@ export function Shell({
   status,
   children,
 }: {
+  city: City;
+  switchCity: (city: City) => void;
   page: number;
   go: (i: number) => void;
   time: string;
@@ -62,7 +67,17 @@ export function Shell({
         </strong>
         <span className="city">
           <MapPin />
-          San Francisco, CA
+          <select
+            aria-label="City"
+            value={city.id}
+            onChange={(e) => switchCity(cityFor(e.target.value))}
+          >
+            {cities.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}, {c.country}
+              </option>
+            ))}
+          </select>
         </span>
         <span className="stat">
           <i className="dot red" />
