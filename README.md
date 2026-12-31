@@ -27,6 +27,25 @@ How do road closures, traffic load, unit availability, limited beds and competin
 - The clock advances in one-second steps. A simulated corridor handles conflicting approaches and restores normal timing. A reachable, capable hospital with capacity is selected by route cost. Handoff releases the unit.
 - Each city loads its own road and land files. Switching requires confirmation and clears the previous simulation. Export JSON or CSV before switching or refreshing. The last successfully loaded city and preferences persist when storage is available.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  UI[React controls] -->|commands| W[Dedicated worker]
+  W -->|snapshots| UI
+  UI --> Map[Canvas base and moving overlay]
+  Data[Local OSM graph] --> W
+  Data --> Map
+  W --> Intake --> Assessment --> Fleet --> Routing --> Ranking
+  Ranking --> Approval --> Corridor --> Hospital --> Analytics
+  UI --> Console[Call console and review]
+  Console -. local extraction .-> Ollama
+  Console -. optional local speech .-> Voice[Whisper and eSpeak]
+  Console -->|confirmed facts| W
+```
+
+[Agent pipeline, intake, routing, signals, transfer and operating modes](ARCHITECTURE.md)
+
 ## Measured simulation results
 
 Seconds from dispatch, with the same starting unit and seed within each pair. Standard and optimized times end at the incident. Mission time ends at hospital handoff for the priority run. Differences reflect both routing and signal assumptions. These are deterministic examples on fictional workloads, with no field validation.
@@ -88,6 +107,6 @@ See [Ollama setup](AI_SETUP.md) for the portable installation path and [voice se
 
 The graph covers bounded extracts. Place references snap to junctions and may be hundreds of meters away. Congestion is synthetic and civilian motion illustrative. The simulator omits real queues, clinical triage and live hospital capacity. Each run allows 12 reports, 100 closure entries and four simulated hours. The canvas may omit crowded labels. Automated checks do not establish full accessibility.
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [BBBike](https://download.bbbike.org/osm/bbbike/SanFrancisco/) and [Geofabrik](https://download.geofabrik.de/asia/india/southern-zone.html). Derived databases are available under [ODbL 1.0](public/licenses/ODbL-1.0.txt). See [data and transformations](DATA.md), [Madurai sources](MADURAI.md) and [third-party notices](THIRD_PARTY_NOTICES.md). No separate project-wide source license has been granted.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [BBBike](https://download.bbbike.org/osm/bbbike/SanFrancisco/) and [Geofabrik](https://download.geofabrik.de/asia/india/southern-zone.html). Derived databases are available under [ODbL 1.0](public/licenses/ODbL-1.0.txt). See [data and transformations](DATA.md), [Madurai sources](MADURAI.md) and [third-party notices](THIRD_PARTY_NOTICES.md). The [MIT License](LICENSE) covers original ResQ Neural source code. Map databases and third-party components retain their separate licenses. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 [Verification](RELEASE_CHECKLIST.md) · [Deployment](DEPLOYMENT.md) · [Project overview](portfolio/PROJECT_DESCRIPTION.md) · [Demo scripts](portfolio/DEMO_SCRIPT.md) · [Change history](CHANGELOG.md) · [Progress](PROGRESS.md)

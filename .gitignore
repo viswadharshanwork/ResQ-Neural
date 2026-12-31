@@ -51,3 +51,10 @@ raw/
 downloads/
 *.tar*
 *.7z
+
+*.bundle
+*.p12
+*.pfx
+*.sqlite*
+*.env
+*.log
