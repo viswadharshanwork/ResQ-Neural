@@ -1,5 +1,12 @@
 # ResQ Neural changelog
 
+## 1.3.0 · Multi-city mobility
+
+- Added [Madurai](MADURAI.md) with offline roads, mapped places, 18 landmark references, seven synthetic units and four fictional facilities. Added a city selector with a reset confirmation and a persisted preference.
+- Scoped the map, scenarios, aliases, Ollama schema, synthetic resources, event history, replay and exports by city. Legacy scenario imports default to San Francisco.
+- Ran all 14 scenarios and validated the original San Francisco benchmark export byte for byte. [Results](SIMULATION.md) · [Madurai dispatch](screenshots/v1.3.0/workflow/response.png) · [Tamil intake](screenshots/v1.3.0/workflow/review.png)
+- Tested 24 frozen location cases. The console retained 23 exact locations including appropriate unknowns. Local Qwen proposed a specific place for six of seven unknowns. Keep operator confirmation and typed Tamil review.
+
 ## 1.2.0 · Multilingual intake and voice
 
 - Added a multi-turn Emergency Call Console to New incident. English, Tamil, Romanized Tamil and mixed reports use bounded extraction, correction handling, explicit unknown counts, a map location selector and a separate confirmation step.

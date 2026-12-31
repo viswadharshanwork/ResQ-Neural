@@ -143,3 +143,19 @@ The original speech test process used 62.5 MiB resident before loading the model
 The [extended investigation](VOICE_SETUP.md#extended-tamil-investigation) adds 34 trials covering language selection, voice activity detection, prompting and speaking rate. Automatic detection missed all six synthetic Tamil clips. Explicit Tamil averaged 87.0% word error.
 
 **Use typed Tamil for this version.** The automatic detector missed both Tamil samples and forcing Tamil still produced substantial errors. The sample is too small to generalize to natural speech. Physical microphone quality, real acoustic conditions and external browser recognition were not tested. Synthesis playback checks verify that Chrome starts playing the local WAV. They cannot assess speaker audibility or pronunciation. See [voice setup and reproduction](VOICE_SETUP.md).
+
+## Madurai location evaluation
+
+The [24 held-out reports](tests/madurai-holdout.json) were frozen in commit 64b70c4 before the city alias implementation and first Madurai model evaluation. They were authored for this release using the available feature vocabulary. The sample includes seven cases requiring an unknown location. The task is exact place matching, including null. Earlier San Francisco results score three fields and use different corpora. They do not establish a comparable baseline for model improvement.
+
+| Six cases per group | Offline location | Raw Qwen location | Full proposals accepted | Final location |
+|---|---:|---:|---:|---:|
+| English | 6 | 3 | 2 | 6 |
+| Tamil | 6 | 4 | 4 | 6 |
+| Romanized Tamil | 5 | 4 | 3 | 5 |
+| Mixed | 6 | 6 | 5 | 6 |
+| Total | 23 | 17 | 14 | 23 |
+
+All 24 responses from local Qwen3 4B Q4_K_M passed structural checks. Ten used fallback after evidence or field disagreements. The model filled six of the seven expected unknowns. The review pipeline left all seven empty. The spelling “Maatuthavani” remained unresolved and needs operator input. No extra alias was fitted to that miss. The offline and assisted totals were equal. The [raw records](tests/madurai-results.json) include generated values, model digest, modes and timings. Run `node scripts/madurai-eval.mjs` with the local service available to repeat and overwrite the measurements. The [Chrome mixed-language example](screenshots/v1.3.0/workflow/qwen.png) independently confirmed a validated Anna Nagar extraction. [Typed Tamil review](screenshots/v1.3.0/workflow/review.png) used deterministic processing.
+
+The existing Tamil speech warning still applies. The 1.3 regression used generated English audio through a fake Chrome microphone and verified playback start for English and Tamil. Physical microphone quality and perceived pronunciation remain unverified.

@@ -1,8 +1,16 @@
-# ResQ Neural · v1.2.0 intake update
+# ResQ Neural · v1.3.0 · San Francisco and Madurai
 
 A local, map-first emergency response simulator for studying dispatch decisions and signal priority. **Educational use only.** It cannot contact emergency services, issue real assignments, provide a diagnosis or operate traffic infrastructure. Use synthetic reports.
 
-![San Francisco command center](screenshots/v1.2.0/after/command-center.png)
+Choose **San Francisco, USA** or **Madurai, India** in the header or Settings. The browser remembers the last successfully loaded city. Confirming a switch clears the current incidents, replay and results. Export first if you need them. Cancelling keeps the active run.
+
+![Madurai command center](screenshots/v1.3.0/mdu/1440-command-center.png)
+
+## Try Madurai
+
+1. Select **Madurai, India**. The Temple road collision uses fictional unit MDU-01 on a mapped street near Meenakshi Amman Temple. Select **10×** and approve dispatch to watch the full 613-second simulation.
+2. For a separate example choose **New incident**. Type “மாட்டுத்தாவணி அருகே கார் விபத்து நடந்துள்ளது. இரண்டு பேர் காயமடைந்துள்ளனர். ஆம்புலன்ஸ் தேவை.” or “Mattuthavani pakkathula car accident aayiduchu. Rendu peru injured.”
+3. Check the suggested location, collision and two people. Confirm the incident, then approve the simulation separately. Ambiguous locations need clarification. Use typed Tamil for reliable review. [Coverage and access offsets](MADURAI.md) · [Live local model results](AI_EVALUATION.md#madurai-location-evaluation)
 
 ## Run on Windows
 
@@ -15,7 +23,7 @@ npm.cmd run dev
 
 Open [localhost](http://127.0.0.1:5173). With dependencies present, only the second command is needed. You can also double-click **start.cmd**. Stop the terminal with Ctrl+C. No environment file, cloud service, API key or tile server is required. Initial dependency installation needs npm connectivity. The static assets and simulation run locally after installation.
 
-## Demonstration
+## San Francisco demonstration
 
 1. Open the road traffic accident. Read the submitted report by expanding the affected count. Open the ranking explanation to see excluded units. Compare planned times and distances by expanding Response time.
 2. Select 10× and **Approve dispatch**. Follow AMB-12. Pause, inspect Traffic Network, then resume. The default response is 212 simulated seconds. The transfer ends at second 388. The paired baseline runs concurrently.
@@ -33,7 +41,7 @@ Open [localhost](http://127.0.0.1:5173). With dependencies present, only the sec
 - In **AI Agents**, select a stage to inspect its dependency and filter the event history. In **Analytics**, hover or focus a bar for details. Both workspaces expand alongside the map.
 - **Incidents**, **Fleet** and **Hospitals** link records to the map. Vehicle availability and synthetic capacity changes affect subsequent dispatch and transfer decisions.
 
-## Emergency Call Console
+## Emergency Call Console in San Francisco
 
 Choose **New incident**. Try “Jones Street pakkathula accident aayiduchu. Rendu peru injured.” Click **Analyze report**. The console should show a collision and two affected people, then ask for an intersection. Reply “Jones and Ellis Street.” Check the structured details, correct them if needed and select **Confirm incident**. The recommendation appears for operator review. Dispatch still requires its own approval.
 
@@ -61,19 +69,20 @@ node scripts/accessibility.mjs
 node scripts/refinement.mjs
 node scripts/capture.mjs
 node scripts/intake.mjs
+node scripts/city-layout.mjs
+node scripts/city-workflow.mjs
 ```
 
-Chrome must be installed. The browser scripts refresh [v1.2.0 screenshots](screenshots/v1.2.0/) and compare the benchmark download with the saved v1.1.0 results. Run them in a separate checkout to preserve your release images. The 59 automated tests cover seven scenarios, clocks, replay, model validation and fallback, unreachable routes, operator changes, measurements and signal states. See the [verification record](PROGRESS.md) and [release notes with visual comparisons](CHANGELOG.md). Vite can report non-blocking dependency annotation warnings in Zod.
+Chrome must be installed. The two city scripts target the loopback preview on port 4173 and replace [city evidence](screenshots/v1.3.0/). Older scripts refresh [v1.2.0 screenshots](screenshots/v1.2.0/) and compare the benchmark download with the saved v1.1.0 results. Run them in a separate checkout to preserve your release images. The 68 automated tests cover fourteen scenarios, clocks, replay, model validation and fallback, unreachable routes, operator changes, measurements and signal states. See the [verification record](PROGRESS.md) and [release notes with visual comparisons](CHANGELOG.md). Vite can report non-blocking dependency annotation warnings in Zod.
 
 ## Static release
 
-The Vite build produces **dist/**. Serve it at the site root over HTTP. Keep both data files, licenses, worker and asset chunks together. The included Vercel configuration uses npm and the Vite output directory. The public build uses offline intake and requires no hosted backend. Local model and voice endpoints are restricted to loopback pages. Free hosting depends on the account and intended use under [Vercel Hobby](https://vercel.com/docs/plans/hobby) and its [fair use guidelines](https://vercel.com/docs/limits/fair-use-guidelines). The repository has local milestone commits. Publishing and deployment require separate authorization.
+The Vite build produces **dist/**. Serve it at the site root over HTTP. Keep the two root JSON files, the madurai folder, licenses, worker and asset chunks together. The included Vercel configuration uses npm and the Vite output directory. The public build uses offline intake and requires no hosted backend. Local model and voice endpoints are restricted to loopback pages. Free hosting depends on the account and intended use under [Vercel Hobby](https://vercel.com/docs/plans/hobby) and its [fair use guidelines](https://vercel.com/docs/limits/fair-use-guidelines). The repository has local milestone commits. Publishing and deployment require separate authorization.
 
 ## Scope and evidence
 
-The prototype covers central San Francisco. It uses a finite location vocabulary, map junctions, synthetic resources, fixed per-edge congestion and simplified intersection behavior. Civilian motion is illustrative. Real queues, driver behavior, clinical decisions and actual hospital capacity are outside the model. The demo supports up to 12 reports, 100 directed closure entries and four simulated hours per run. The map uses local Canvas layers. Labels can be omitted when crowded. Preferences are saved locally. Reloading clears mission history.
+The prototype covers central San Francisco and a bounded Madurai extract. Each city loads its two static files on selection. The loaded simulation works offline. Reloading or switching requires access to the local server or hosted files. There is no installed offline cache. It uses a finite location vocabulary, map junctions, synthetic resources, fixed per-edge congestion and simplified intersection behavior. Civilian motion is illustrative. Real queues, driver behavior, clinical decisions and actual hospital capacity are outside the model. The demo supports up to 12 reports, 100 directed closure entries and four simulated hours per run. The map uses local Canvas layers. Labels can be omitted when crowded. Preferences are saved locally. Reloading clears mission history.
 
 - [Design research](RESEARCH.md) · [Delivery plan](DEVELOPMENT_PLAN.md) · [Architecture](ARCHITECTURE.md) · [Milestones](PROGRESS.md)
 - [Algorithms and measured scenarios](SIMULATION.md) · [Data sources](DATA.md) · [Licenses and notices](THIRD_PARTY_NOTICES.md)
-- [1920×1080](screenshots/v1.2.0/after/1920x1080.png) · [1440×900](screenshots/v1.2.0/after/1440x900.png) · [1366×768](screenshots/v1.2.0/after/1366x768.png) · [Tablet](screenshots/v1.2.0/after/768x1024.png) · [Phone](screenshots/v1.2.0/after/390x844.png)
-- [Active response](screenshots/v1.2.0/after/response.png) · [Measured analytics](screenshots/v1.2.0/after/measured-analysis.png)
+- [San Francisco screenshots](screenshots/v1.3.0/sf/) · [Madurai screenshots](screenshots/v1.3.0/mdu/) · [Tamil review through replay](screenshots/v1.3.0/workflow/)

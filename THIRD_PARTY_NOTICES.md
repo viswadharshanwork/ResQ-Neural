@@ -17,3 +17,7 @@ The static build does not package model weights, the Python runtime, speech libr
 - [Ollama](https://github.com/ollama/ollama) exposes the optional local API. Candidate terms are listed in [AI setup](AI_SETUP.md). No Qwen or Gemma files are included.
 - [Faster Whisper](https://github.com/SYSTRAN/faster-whisper) and [Whisper Base](https://huggingface.co/Systran/faster-whisper-base) use MIT licenses. The evaluation used local CTranslate2, PyAV, NumPy and ONNX Runtime packages. Record exact components and their notices before distributing a separate runtime.
 - [eSpeak NG](https://github.com/espeak-ng/espeak-ng) is GPL-licensed. The optional Python helper uses an externally installed eSpeak NG library through espeakng-loader. The helper and evaluation scripts are outside the static build. Check the applicable source and redistribution obligations before packaging these tools. Generated speech in testing used fictional text. No raw recordings or binary speech assets are bundled.
+
+## Madurai map
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), supplied via [Geofabrik Southern Zone](https://download.geofabrik.de/asia/india/southern-zone.html). The derived Madurai road, land and landmark databases are available in this repository under [ODbL 1.0](public/licenses/ODbL-1.0.txt). [Modification and reproduction details](MADURAI.md). The offline processing tools [pyosmium](https://osmcode.org/pyosmium/) and [NetworkX](https://networkx.org/) are development dependencies only.

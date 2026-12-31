@@ -59,3 +59,29 @@ The new intake layer ends at operator confirmation. The [baseline](screenshots/v
 Two Chrome runs independently confirmed the full workflow. One used offline typed intake. The other used mixed Tamil and English, clarified the Jones and Ellis intersection and continued through visible fallback when Ollama was unavailable. Both measured 265 / 212 seconds through scene arrival and 388 seconds from dispatch to hospital release. Voice processing and model wall time are excluded from those measurements.
 
 A third [Chrome workflow with local Qwen3](tests/browser-live.json) recorded three fallback turns and one validated correction for the confirmed incident. Operator approval, the 265 / 212 second comparison and the 388-second mission all matched. The full seven-scenario, nine-response export was also checked again after the prompt change.
+
+## v1.3.0 city measurements
+
+[San Francisco detailed export](tests/sf-benchmarks.json) · [Madurai detailed export](tests/mdu-benchmarks.json) · [Original browser baseline](screenshots/v1.3.0/before/benchmarks.json)
+
+The two batches each run seven seeded scenarios and nine calls. All 18 calls completed. For San Francisco, **Export benchmarks** preserves the original fields and bytes. **Detailed JSON** includes city identifiers and transfer results. For Madurai, **Export benchmarks** includes the extended fields. The simulation starts both calls at second zero for paired scenarios. The comparison ends at scene arrival. Mission duration includes the optimized response, scene handling and transfer. Conflict counts represent scenario-wide queue log events repeated on each row. Avoid summing them across calls.
+
+All Madurai cases use [the documented fleet, facilities and synthetic timing](MADURAI.md#synthetic-operations) unless overridden below. Times and waits are simulated seconds. Distances are metres. Paired columns show standard / optimized.
+
+| Scenario | Seed | Response | Saved | Wait | Road distance | Transfer | Mission |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| mdu-0 · Temple collision | 42 | 247 / 191 | 56 (22.7%) | 58 / 2 | 1394 / 1394 | 414 | 613 |
+| mdu-1 · Temple | 23 | 266 / 220 | 46 (17.3%) | 47 / 2 | 1399 / 1394 | 423 | 651 |
+| mdu-1 · Anna Nagar | 23 | 308 / 242 | 66 (21.4%) | 67 / 1 | 1548 / 1548 | 68 | 318 |
+| mdu-2 · Peak traffic | 51 | 282 / 255 | 27 (9.6%) | 27 / 0 | 1394 / 1394 | 632 | 895 |
+| mdu-3 · Closest offline | 42 | 445 / 413 | 32 (7.2%) | 32 / 0 | 2814 / 2814 | 414 | 835 |
+| mdu-4 · Diversion | 42 | 797 / 645 | 152 (19.1%) | 157 / 5 | 4620 / 4620 | 414 | 1067 |
+| mdu-5 · Limited beds | 62 | 227 / 211 | 16 (7.0%) | 18 / 2 | 1409 / 1409 | 620 | 839 |
+| mdu-6 · Palmal first | 42 | 8 / 8 | 0 (0%) | 0 / 0 | 33 / 33 | 438 | 454 |
+| mdu-6 · Palmal second | 42 | 20 / 11 | 9 (45%) | 11 / 2 | 30 / 30 | 436 | 455 |
+
+- mdu-0 exercises a collision with two affected people near Meenakshi Amman Temple and dispatch of MDU-01. mdu-1 adds a simultaneous fall near Anna Nagar and must assign different units.
+- mdu-2 raises synthetic load to 0.96. mdu-3 disables MDU-01 and the ranking selects MDU-02. mdu-4 closes a segment ahead after 12 seconds and must recalculate the route. mdu-5 restricts capacity to two spaces at Jasmine Centre. Each must complete a transfer.
+- mdu-6 places the first two units at graph nodes 183 and 1982 approaching junction 182, Palmal Cross Street and Panthadi 1st Street. Two conflict log events occurred. The first response saw zero improvement. Both calls completed and the signal returned to normal.
+
+Networks, starting positions, scenarios and traffic assumptions differ between cities. These results describe the simulator only. Neither the simulated timings nor differences between cities measure real emergency service performance.

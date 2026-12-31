@@ -36,3 +36,11 @@ Use local metric coordinates and Canvas 2D for the bounded city extract. This av
 5. The worker remains the sole authority for simulation time, ranking, routing, signal control, transfer and replay. Scenario export uses canonical reviewed text so older imports remain compatible. Raw audio stays out of storage and downloads. Original submitted text and edited speech are session data. Result exports include event metadata. Use synthetic data only.
 
 The intake vocabulary is finite. Content checks can miss paraphrases. The important controls are restricted data types, deterministic eligibility, mandatory operator review and the separate dispatch action. The static build has no server credentials or generic proxy.
+
+## City isolation in 1.3.0
+
+The [city registry](src/scenarios.ts) supplies resource and incident nodes, optional aliases and district anchors, extent, framing, speeds, driving side, capacity, load, signal cycle and asset paths. A graph carries its city. Both worker and UI construct graphs using the same road records and registry ID. Each worker runs a single city. Landmark metadata ships with the application. [Dataset loading](src/dataset.ts) defers road and land fetches to the selected city and checks indices, geometry and synthetic resource references.
+
+The shell keys the simulation by city and retry attempt. Confirmation terminates the old worker, cancels pending loads and resets the journal, local calls, settings forms and camera. A rejected switch continues the active worker. A failed load offers retry or another city. The preference key resq-city changes after a successful first snapshot. Shared presentation and provider preferences remain in resq1. No missions persist across reloads. City and dataset checks reject incompatible scenarios before engine reset. Legacy imports resolve to sf-261226.
+
+For a third city add a reviewed dataset and entry, unique unit identifiers, city landmarks, traffic parameters, scenarios and a benchmark fixture. The current schema uses seven fleet slots, four facilities and seven scenario templates plus custom intake. Keep that shape or update the configuration schema and corresponding UI controls. Validate feature attachments and conflict timing for each new network.

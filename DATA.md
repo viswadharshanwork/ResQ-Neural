@@ -1,4 +1,13 @@
-# San Francisco offline data
+# Offline geographic data
+
+| Coverage | Dataset | Roads bytes | Context bytes | Geometry points | Directed edges | Selectable junctions | Synthetic signals |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Central San Francisco | sf-261226 | 798,917 | 5,955,985 | 32,619 | 14,484 | 3,201 | 1,072 |
+| Madurai urban extract | mdu-261230 | 977,289 | 1,655,593 | 35,381 | 40,856 | 3,683 | 1,172 |
+
+Sizes are uncompressed. Both [Madurai roads](public/madurai/roads.json) and [context](public/madurai/land.json) come from the Southern Zone PBF. The [Madurai build record](MADURAI.md) describes filtering, projection and coverage. The deployed frontend requests the selected city only. All roads and context use the same local metre projection within each city.
+
+## San Francisco
 
 The public JSON files are a derived OpenStreetMap database © OpenStreetMap contributors, distributed under [ODbL 1.0](public/licenses/ODbL-1.0.txt). [Attribution and upstream sources](https://www.openstreetmap.org/copyright). [BBBike San Francisco extract](https://download.bbbike.org/osm/bbbike/SanFrancisco/SanFrancisco.osm.pbf) acquired 2026-12-30 on the development machine. The origin reported a last-modified date of 2026-12-26.
 
@@ -7,7 +16,7 @@ The development build counted 32,619 road geometry points, 14,484 directed edges
 - [roads.json](public/roads.json) stores point pairs and streets as class index, one-way bit, name and ordered point indices. Reverse one-way geometry is flipped during extraction. Dijkstra and rendering use these same indices.
 - [land.json](public/land.json) stores flattened coordinate arrays for building, park and shoreline context. Small polygons are selectively retained. Coast ordering is specific to this snapshot. Labels, landmarks and district anchors are approximate.
 - The extract excludes many service and private roads. It lacks turn restrictions, lane models, temporary access restrictions and verified emergency permissions. The graph models a subset of one-way tags and vehicle classes. Distances use rounded metric coordinates. Coverage is unsuitable for navigation.
-- All units, facilities, signal placement, incidents, demand and speeds are synthetic. No hospital or caller database is included. Madurai was deferred after an unsuccessful Overpass request.
+- All units, facilities, signal placement, incidents, demand and speeds are synthetic. No hospital or caller database is included.
 
 ## Rebuilding
 
